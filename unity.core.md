@@ -94,6 +94,12 @@ user=> (objects-named "Main Camera(Clone)")
 
 user=> (count (objects-named "Main Camera(Clone)"))
 21
+
+user=> (count (objects-named #".*\(Clone\).*"))
+21
+
+user=> (count (objects-named #"Main.*"))
+22
 ```
 
 ## object-tagged
@@ -120,3 +126,17 @@ Returns a list of all active loaded objects of Type type. Wraps UnityEngine.Obje
 `([gameobject type])`
 
 Returns the component of Type type if the game object has one attached, nil if it doesn't.
+
+### Examples
+```clojure
+user=> (get-component (object-named "Main Camera") UnityEngine.Camera)
+#<Camera Main Camera (UnityEngine.Camera)>
+```
+
+```clojure
+(import 'UnityEngine.Transform)
+(.. (get-component
+      (object-named "Main Camera")
+      Transform)
+    (Translate 20 0 0))
+```
