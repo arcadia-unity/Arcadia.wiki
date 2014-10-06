@@ -5,8 +5,6 @@ Clones the object original and returns the clone. Wraps UnityEngine.Object.Insta
 
 ### Examples
 ```clojure
-user=> (use 'unity.core)
-nil
 user=> (instantiate (object-named "Main Camera"))
 #<GameObject Main Camera(Clone) (UnityEngine.GameObject)>
 ```
@@ -20,7 +18,6 @@ Supported values for `prim` are `:sphere` `:capsule` `:cylinder` `:cube` `:plane
 
 ### Examples
 ```clojure
-user=> (use 'unity.core)
 user=> (create-primitive :cube)
 #<GameObject Cube (UnityEngine.GameObject)>
 ```
@@ -30,20 +27,74 @@ user=> (create-primitive :cube)
 
 Removes a gameobject, component or asset. Wraps UnityEngine.Object.Destroy.
 
+This can only be done at play time. To destroy during edit time, use `destroy-immediate`.
+
 ## destroy-immediate
 `([obj allowDestroyingAssets] [obj])`
 
 Destroys the object obj immediately. You are strongly recommended to use Destroy instead. Wraps UnityEngine.Object.DestroyImmediate.
+
+### Examples
+```clojure
+user=> (def the-cube (create-primitive :cube))
+#'user/the-cube
+
+user=> the-cube
+#<GameObject Cube (UnityEngine.GameObject)>
+
+user=> (destroy-immediate the-cube)
+nil
+
+user=> the-cube
+#<GameObject null>
+```
 
 ## object-named
 `([name])`
 
 Finds a game object by name and returns it. Wraps GameObject.Find.
 
+### Examples
+```clojure
+user=> (object-named "Main Camera")
+#<GameObject Main Camera (UnityEngine.GameObject)>
+```
+
+```clojure
+user=> (object-named "The Cube")
+nil
+
+user=> (set! (.name (create-primitive :cube)) "The Cube")
+"The Cube"
+
+user=> (object-named "The Cube")
+#<GameObject The Cube (UnityEngine.GameObject)>
+```
+
 ## objects-named
 `([name])`
 
 Finds game objects by name. Name can be string or regex.
+
+### Examples
+```clojure
+user=> (objects-named "Main Camera")
+(#<GameObject Main Camera (UnityEngine.GameObject)>)
+```
+
+```clojure
+user=> (dotimes [n 20] (instantiate (object-named "Main Camera")))
+nil
+
+user=> (objects-named "Main Camera")
+(#<GameObject Main Camera (UnityEngine.GameObject)>)
+
+user=> (objects-named "Main Camera(Clone)")
+(#<GameObject Main Camera(Clone) (UnityEngine.GameObject)> #<GameObject Main Camera(Clone) ...)
+
+user=> (count (objects-named "Main Camera(Clone)"))
+21
+```
 
 ## object-tagged
 `([tag])`
