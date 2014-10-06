@@ -5,10 +5,15 @@ Clojure in Unity 3D
 # Documentation
 
 ## Overview
-Arcadia is the result of fusing two large, opinionated pieces of software. The result is a system 
+Arcadia is the result of fusing two large, opinionated pieces of software. The result is a system with a quite a few moving parts.
+
+* [Architecture and Vocabulary](architecture) – what everything is and how it fits together
+* [Caveats](caveats) – known issues that might violate some assumptions
 
 ## The REPL
-A simple interactive prompt is exposed as soon as Arcadia is added to your project.
+A simple interactive prompt is exposed as soon as Arcadia is added to your project. nREPL support is not finished.
+
+* [Design](repl-design) – how our REPL works
 
 ## Interop
 Clojure's support for accessing host (C#) methods and types is so good that a lot of Arcadia relies on plain interop.
