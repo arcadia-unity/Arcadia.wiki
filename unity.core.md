@@ -1,76 +1,54 @@
 ### instantiate
-```
-([original position rotation] [original] [original position])
+`([original position rotation] [original] [original position])`
 
 Clones the object original and returns the clone. Wraps UnityEngine.Object.Instantiate.
-```
 
 ### create-primitive
-```
-([prim])
+`([prim])`
 
 Creates a game object with a primitive mesh renderer and appropriate collider.
-```
 
 ### destroy
-```
-([obj t] [obj])
+`([obj t] [obj])`
 
 Removes a gameobject, component or asset. Wraps UnityEngine.Object.Destroy.
-```
 
 ### destroy-immediate
-```
-([obj allowDestroyingAssets] [obj])
+`([obj allowDestroyingAssets] [obj])`
 
 Destroys the object obj immediately. You are strongly recommended to use Destroy instead. Wraps UnityEngine.Object.DestroyImmediate.
-```
 
 ### object-named
-```
-([name])
+`([name])`
 
 Finds a game object by name and returns it. Wraps GameObject.Find.
-```
 
 ### objects-named
-```
-([name])
+`([name])`
 
 Finds game objects by name. Name can be string or regex.
-```
 
 ### object-tagged
-```
-([tag])
+`([tag])`
 
 Returns one active GameObject tagged tag. Returns null if no GameObject was found. Wraps GameObject.FindWithTag.
-```
 
 ### objects-tagged
-```
-([tag])
+`([tag])`
 
 Returns a list of active GameObjects tagged tag. Returns empty array if no GameObject was found. Wraps GameObject.FindGameObjectsWithTag.
-```
 
 ### object-typed
-```
-([type])
+`([type])`
 
 Returns the first active loaded object of Type type. Wraps UnityEngine.Object.FindObjectOfType.
-```
 
 ### objects-typed
-```
-([type])
+`([type])`
 
 Returns a list of all active loaded objects of Type type. Wraps UnityEngine.Object.FindObjectsOfType.
-```
 
 ### get-component
-```
-([gameobject type])
+`([gameobject type])`
 
 Returns the component of Type type if the game object has one attached, nil if it doesn't.
-```
