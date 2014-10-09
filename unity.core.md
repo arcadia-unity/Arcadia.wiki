@@ -1,40 +1,53 @@
-## instantiate
-`([original position rotation] [original] [original position])`
+### instantiate
+```
+([original position rotation] [original] [original position])
+  Clones the object original and returns the clone.
+  
+  original - the object to clone, GameObject or Component
+  position - the position to place the clone in space, a Vector3
+  rotation - the rotation to apply to the clone, a Quaternion
+```
 
-Clones the object original and returns the clone. Wraps UnityEngine.Object.Instantiate.
-
-### Examples
+#### Examples
 ```clojure
 user=> (instantiate (object-named "Main Camera"))
 #<GameObject Main Camera(Clone) (UnityEngine.GameObject)>
 ```
 
-## create-primitive
-`([prim])`
+### create-primitive
+```
+([prim])
+  Creates a game object with a primitive mesh renderer and appropriate collider.
+  
+  prim - the kind of primitive to create, a Keyword or a PrimitiveType.
+         Keyword can be one of :sphere :capsule :cylinder :cube :plane :quad
+```
 
-Creates a game object with a primitive mesh renderer and appropriate collider.
-
-Supported values for `prim` are `:sphere` `:capsule` `:cylinder` `:cube` `:plane` `:quad`
-
-### Examples
+#### Examples
 ```clojure
 user=> (create-primitive :cube)
 #<GameObject Cube (UnityEngine.GameObject)>
 ```
 
-## destroy
-`([obj t] [obj])`
+### destroy
+```
+([obj t] [obj])
+  Removes a gameobject, component or asset.
+  
+  obj - the object to destroy, a GameObject, Component, or Asset
+  t   - timeout before destroying object, a float
+```
 
-Removes a gameobject, component or asset. Wraps UnityEngine.Object.Destroy.
+### destroy-immediate
+```
+([obj allowDestroyingAssets] [obj])
+  Destroys the object obj immediately. You are strongly recommended to use Destroy instead.
+  
+  obj - the object to destroy, a GameObject, Component, or Asset
+  allowDestroyingAssets - true to allow Assets to be deleted from disk, a bool   
+```
 
-This can only be done at play time. To destroy during edit time, use `destroy-immediate`.
-
-## destroy-immediate
-`([obj allowDestroyingAssets] [obj])`
-
-Destroys the object obj immediately. You are strongly recommended to use Destroy instead. Wraps UnityEngine.Object.DestroyImmediate.
-
-### Examples
+#### Examples
 ```clojure
 user=> (def the-cube (create-primitive :cube))
 #'user/the-cube
@@ -49,12 +62,15 @@ user=> the-cube
 #<GameObject null>
 ```
 
-## object-named
-`([name])`
+### object-named
+```
+([name])
+  Finds a game object by name and returns it.
+  
+  name - The name of the object to find, a String
+```
 
-Finds a game object by name and returns it. Wraps GameObject.Find.
-
-### Examples
+#### Examples
 ```clojure
 user=> (object-named "Main Camera")
 #<GameObject Main Camera (UnityEngine.GameObject)>
@@ -71,12 +87,15 @@ user=> (object-named "The Cube")
 #<GameObject The Cube (UnityEngine.GameObject)>
 ```
 
-## objects-named
-`([name])`
+### objects-named
+```
+([name])
+  Finds game objects by name.
+  
+  name - the name of the objects to find, can be A String or regex
+```
 
-Finds game objects by name. Name can be string or regex.
-
-### Examples
+#### Examples
 ```clojure
 user=> (objects-named "Main Camera")
 (#<GameObject Main Camera (UnityEngine.GameObject)>)
@@ -102,32 +121,45 @@ user=> (count (objects-named #"Main.*"))
 22
 ```
 
-## object-tagged
-`([tag])`
+### object-tagged
+```
+([tag])
+  Returns one active GameObject tagged tag. Returns null if no GameObject was found.
+  
+  tag - the tag to seach for, a String
+```
 
-Returns one active GameObject tagged tag. Returns null if no GameObject was found. Wraps GameObject.FindWithTag.
+### objects-tagged
+```
+([tag])
+  Returns a list of active GameObjects tagged tag. Returns empty array if no GameObject was found.
+  
+  tag - the tag to seach for, a String
+```
 
-## objects-tagged
-`([tag])`
+### object-typed
+```
+([type])
+  Returns the first active loaded object of Type type.
+  
+  type - The type to search for, a Type
+```
 
-Returns a list of active GameObjects tagged tag. Returns empty array if no GameObject was found. Wraps GameObject.FindGameObjectsWithTag.
+### objects-typed
+```
+([type])
+  Returns a list of all active loaded objects of Type type.
+  
+  type - The type to search for, a Type
+```
 
-## object-typed
-`([type])`
+### get-component
+```
+([gameobject type])
+  Returns the component of Type type if the game object has one attached, nil if it doesn't.
+```
 
-Returns the first active loaded object of Type type. Wraps UnityEngine.Object.FindObjectOfType.
-
-## objects-typed
-`([type])`
-
-Returns a list of all active loaded objects of Type type. Wraps UnityEngine.Object.FindObjectsOfType.
-
-## get-component
-`([gameobject type])`
-
-Returns the component of Type type if the game object has one attached, nil if it doesn't.
-
-### Examples
+#### Examples
 ```clojure
 user=> (get-component (object-named "Main Camera") UnityEngine.Camera)
 #<Camera Main Camera (UnityEngine.Camera)>
