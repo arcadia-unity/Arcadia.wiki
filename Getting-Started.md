@@ -27,6 +27,6 @@ When you tab back into Unity, it will take a moment to import the new assets.
 If you see "Starting UDP REPL..." in the lower left hand corner of your screen, you're all set!
 
 ### REPL
-Our REPL client can be found at Extra/REPL/SublimeText/client.rb. You can use it from the terminal, or interface it with anything that supports standard input and output.
+Our REPL client can be found at Clojure/Editor/repl-client.rb. You can use it from the terminal, or interface it with anything that supports standard input and output.
 
 We also have prebuilt support for [SublimeText](https://github.com/clojure-unity/repl-sublimetext).
