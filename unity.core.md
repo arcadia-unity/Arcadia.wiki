@@ -1,3 +1,60 @@
+### defcomponent
+
+```
+Defines a new component.
+  
+  name          - name of the component, a Symbol
+  fields        - the fields of the component, a vector. all are public and
+                  mutable by default to interact with Unity more seamlessly.
+                  typehint them with primitive types to get them to show up
+                  in the inspector.
+  methods-impls - method implementation forms in the style of deftype, forms.
+                  the exception is that Unity native messages do not need
+                  protocol declarations. These are added for you.
+```
+
+#### Examples
+
+```clj
+;; http://docs.unity3d.com/ScriptReference/MonoBehaviour.OnMouseEnter.html
+(import 'UnityEngine.Color)
+(defcomponent ExampleClass []
+  (OnMouseEnter [this]
+    (set! (.. this renderer material color)
+          Color/red)))
+```
+
+```clj
+;; http://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html
+(defcomponent ExampleClass []
+  (Update [this]
+    (.. this transform (Translate 0 0 (* Time/deltaTime 1)))))
+```
+
+```clj
+;; http://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html
+(defcomponent ExampleClass []
+  (Update [this]
+    (.. this transform (Translate 0 0 (* Time/deltaTime 1)))))
+```
+
+```clj
+;; http://docs.unity3d.com/ScriptReference/MonoBehaviour.OnCollisionEnter2D.html
+(defcomponent ExampleClass []
+  (OnCollisionEnter2D [this coll]
+    (if (= "Enemy" (.. coll gameObject tag))
+      (.. coll gameObject (SendMessage "ApplyDamage" 10)))))
+```
+
+```clj
+;; http://docs.unity3d.com/ScriptReference/MonoBehaviour.OnCollisionStay2D.html
+(defcomponent ExampleClass [^float rechargeRate
+                            ^float batteryLevel]
+  (OnCollisionStay2D [this coll]
+    (if (= "RechargePoint" (.. coll gameObject tag))
+      (set! batteryLevel (float (min 100 (+ batteryLevel (* rechargeRate Time/deltaTime))))))))
+```
+
 ### instantiate
 ```
 ([original position rotation] [original] [original position])
