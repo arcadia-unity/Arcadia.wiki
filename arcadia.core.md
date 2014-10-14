@@ -1,3 +1,18 @@
+* [add-component](#add-component)
+* [create-primitive](#create-primitive)
+* [defcomponent](#defcomponent)
+* [defwrapper](#defwrapper)
+* [destroy](#destroy)
+* [editor?](#editor?)
+* [get-component](#get-component)
+* [instantiate](#instantiate)
+* [object-named](#object-named)
+* [objects-named](#objects-named)
+* [objects-tagged](#objects-tagged)
+* [objects-typed](#objects-typed)
+* [object-tagged](#object-tagged)
+* [object-typed](#object-typed)
+
 add-component
 -------------
 ```clj
