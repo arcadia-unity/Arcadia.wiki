@@ -2,7 +2,7 @@
 The latest version is always available from http://unity3d.com/download. Any version of Unity past 4.3.x should work. Unity is closed source, but free to use. 
 
 ### Create a New Project
-When you launch Unity, it loads a demo project by default. To start with Clojure-Unity, create a new project.
+When you launch Unity, it loads a demo project by default. To start with Arcadia, create a new project.
 
 ![](http://cl.ly/XxhP/.png)
 
