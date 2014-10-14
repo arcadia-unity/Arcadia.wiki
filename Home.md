@@ -6,5 +6,6 @@ Functional video game development using Clojure in Unity 3D
 * [Getting Started](getting-started)
 * [The REPL](repl)
 * [Components](components)
+* [Folder Structure](folders)
 * Reference
   * [arcadia.core](arcadia.core)
