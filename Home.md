@@ -4,7 +4,7 @@ Functional video game development using Clojure in Unity 3D
 
 * [Overview](overview)
 * [Getting Started](getting-started)
-* [The REPL](repl)
+* [The REPL](the-repl)
 * [Components](components)
 * [Folder Structure](folders)
 * Reference
