@@ -40,60 +40,6 @@ defcomponent
 ```
   Defines a new component.
 
-### Examples
-
-```clj
-(defcomponent
- ExampleClass
- []
- (OnMouseEnter
-  [this]
-  (set! (.. this renderer material color) Color/red)))
-```
-
-```clj
-(defcomponent
- ExampleClass
- []
- (Update
-  [this]
-  (.. this transform (Translate 0 0 (* Time/deltaTime 1)))))
-```
-
-```clj
-(defcomponent
- ExampleClass
- []
- (Update
-  [this]
-  (.. this transform (Translate 0 0 (* Time/deltaTime 1)))))
-```
-
-```clj
-(defcomponent
- ExampleClass
- []
- (OnCollisionEnter2D
-  [this coll]
-  (if
-   (= "Enemy" (.. coll gameObject tag))
-   (.. coll gameObject (SendMessage "ApplyDamage" 10)))))
-```
-
-```clj
-(defcomponent
- ExampleClass
- [^float rechargeRate ^float batteryLevel]
- (OnCollisionStay2D
-  [this coll]
-  (if
-   (= "RechargePoint" (.. coll gameObject tag))
-   (set!
-    batteryLevel
-    (float
-     (min 100 (+ batteryLevel (* rechargeRate Time/deltaTime))))))))
-```
-
 defwrapper
 ----------
 ```clj
@@ -217,13 +163,3 @@ object-typed
   * type - The type to search for, a Type
 
 See also [Object.FindObjectOfType](http://docs.unity3d.com/ScriptReference/Object.FindObjectOfType.html) in Unity's reference.
-
-### Examples
-
-```clj
-(object-typed UnityEngine.BoxCollider)
-```
-
-```clj
-(object-typed nil)
-```
