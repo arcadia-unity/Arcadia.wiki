@@ -5,8 +5,8 @@ add-component
 ```
   Add a component to a gameobject
   
-  gameobject - the GameObject recieving the component, a GameObject
-  type       - the type of the component, a Type
+  * gameobject - the GameObject recieving the component, a GameObject
+  * type       - the type of the component, a Type
 
 create-primitive
 ----------------
@@ -15,8 +15,8 @@ create-primitive
 ```
   Creates a game object with a primitive mesh renderer and appropriate collider.
   
-  prim - the kind of primitive to create, a Keyword or a PrimitiveType.
-         Keyword can be one of :sphere :capsule :cylinder :cube :plane :quad
+  * prim - the kind of primitive to create, a Keyword or a PrimitiveType.
+           Keyword can be one of :sphere :capsule :cylinder :cube :plane :quad
 
 defcomponent
 ------------
@@ -33,6 +33,13 @@ defwrapper
 (defwrapper name class method docstring & body)
 ```
   Wrap static methods of C# classes
+  
+  * class - the C# class to wrap, a Symbol
+  * method - the C# method to wrap, a Symbol
+  * docstring - the documentation for the wrapped method, a String
+  * name - the name of the corresponding Clojure function, a Symbol
+  
+  Used internally to wrap parts of the Unity API, but generally useful.
 
 destroy
 -------
@@ -42,8 +49,8 @@ destroy
 ```
   Removes a gameobject, component or asset.
   
-  obj - the object to destroy, a GameObject, Component, or Asset
-  t   - timeout before destroying object, a float
+  * obj - the object to destroy, a GameObject, Component, or Asset
+  * t   - timeout before destroying object, a float
 
 editor?
 -------
@@ -60,8 +67,8 @@ get-component
 ```
   Returns the component of Type type if the game object has one attached, nil if it doesn't.
   
-  gameobject - the GameObject to query, a GameObject
-  type - the type of the component to get, a Type or String
+  * gameobject - the GameObject to query, a GameObject
+  * type - the type of the component to get, a Type or String
 
 instantiate
 -----------
@@ -85,7 +92,7 @@ object-named
 ```
   Finds a game object by name and returns it.
   
-  name - The name of the object to find, a String
+  * name - The name of the object to find, a String
 
 See also [GameObject.Find](http://docs.unity3d.com/ScriptReference/GameObject.Find.html) in Unity's reference.
 
@@ -96,7 +103,7 @@ objects-named
 ```
   Finds game objects by name.
   
-  name - the name of the objects to find, can be A String or regex
+  * name - the name of the objects to find, can be A String or regex
 
 objects-tagged
 --------------
@@ -105,7 +112,7 @@ objects-tagged
 ```
   Returns a list of active GameObjects tagged tag. Returns empty array if no GameObject was found.
   
-  tag - the tag to seach for, a String
+  * tag - the tag to seach for, a String
 
 See also [GameObject.FindGameObjectsWithTag](http://docs.unity3d.com/ScriptReference/GameObject.FindGameObjectsWithTag.html) in Unity's reference.
 
@@ -116,7 +123,7 @@ objects-typed
 ```
   Returns a list of all active loaded objects of Type type.
   
-  type - The type to search for, a Type
+  * type - The type to search for, a Type
 
 See also [Object.FindObjectsOfType](http://docs.unity3d.com/ScriptReference/Object.FindObjectsOfType.html) in Unity's reference.
 
@@ -127,7 +134,7 @@ object-tagged
 ```
   Returns one active GameObject tagged tag. Returns null if no GameObject was found.
   
-  tag - the tag to seach for, a String
+  * tag - the tag to seach for, a String
 
 See also [GameObject.FindWithTag](http://docs.unity3d.com/ScriptReference/GameObject.FindWithTag.html) in Unity's reference.
 
@@ -138,6 +145,6 @@ object-typed
 ```
   Returns the first active loaded object of Type type.
   
-  type - The type to search for, a Type
+  * type - The type to search for, a Type
 
 See also [Object.FindObjectOfType](http://docs.unity3d.com/ScriptReference/Object.FindObjectOfType.html) in Unity's reference.
