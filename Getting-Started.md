@@ -10,10 +10,10 @@ Enter the name of a new folder you want to store your project in. I am using `/U
 
 ![](http://cl.ly/Xxcc/.png)
 
-### Download Clojure-Unity
-*We are working to get clojure-unity into the Unity Asset Store to make this process smoother. Not there yet.*
+### Download Arcadia
+*We are working to get Arcadia into the Unity Asset Store to make this process smoother. Not there yet.*
 
-Grab [our zip file](https://github.com/clojure-unity/clojure-unity/archive/develop.zip) and extract it. The `Clojure` folder contains all the relevant files.
+Grab [our zip file](https://github.com/arcadia-unity/arcadia/archive/develop.zip) and extract it. The `Clojure` folder contains all the relevant files.
 
 Copy this folder into your unity project's `Assets` folder. Mine is at `/Users/nasser/NewClojureProject/Assets`, so it looks like this.
 
