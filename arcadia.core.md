@@ -83,7 +83,7 @@ defcomponent
 ```clj
 (defcomponent
  ExampleClass
- [rechargeRate batteryLevel]
+ [^float rechargeRate ^float batteryLevel]
  (OnCollisionStay2D
   [this coll]
   (if
