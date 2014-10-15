@@ -17,7 +17,7 @@ At some point we'll probably write ```arcadia-mode.el```, in the meantime suppor
 (defun arcadia-repl ()
   "Start repl"
   (interactive)
-  (run-lisp unity-repl-command))
+  (run-lisp arcadia-repl-command))
 ```
 
 Then from ```Assets/Clojure/Editor``` run ```M-x arcadia-repl```. 
