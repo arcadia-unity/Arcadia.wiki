@@ -1,7 +1,6 @@
 * [add-component](#add-component)
 * [create-primitive](#create-primitive)
 * [defcomponent](#defcomponent)
-* [defwrapper](#defwrapper)
 * [destroy](#destroy)
 * [editor?](#editor?)
 * [get-component](#get-component)
@@ -39,22 +38,6 @@ defcomponent
 (defcomponent name fields & method-impls)
 ```
   Defines a new component.
-
-defwrapper
-----------
-```clj
-(defwrapper class)
-(defwrapper class method docstring)
-(defwrapper name class method docstring & body)
-```
-  Wrap static methods of C# classes
-  
-  * class - the C# class to wrap, a Symbol
-  * method - the C# method to wrap, a Symbol
-  * docstring - the documentation for the wrapped method, a String
-  * name - the name of the corresponding Clojure function, a Symbol
-  
-  Used internally to wrap parts of the Unity API, but generally useful.
 
 destroy
 -------
