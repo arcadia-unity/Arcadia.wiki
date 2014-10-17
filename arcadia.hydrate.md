@@ -70,7 +70,7 @@ Aspires to be idempotent with hydrate, ie,
 
 hydrate
 -------------
-Constructs object from Clojure data (spec). Interpretation of spec depends
+Constructs object from Clojure data. Interpretation of spec depends
  on context and type-flag, if present.
 
 * spec - Clojure data specifying construction of object for some type
