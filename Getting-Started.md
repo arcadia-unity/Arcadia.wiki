@@ -13,9 +13,7 @@ Enter the name of a new folder you want to store your project in. I am using `/U
 ### Download Arcadia
 *We are working to get Arcadia into the Unity Asset Store to make this process smoother. Not there yet.*
 
-Grab [our zip file](https://github.com/arcadia-unity/arcadia/archive/develop.zip) and extract it. The `Clojure` folder contains all the relevant files.
-
-Copy this folder into your unity project's `Assets` folder. Mine is at `/Users/nasser/NewClojureProject/Assets`, so it looks like this.
+Grab [our zip file](https://github.com/arcadia-unity/arcadia/archive/develop.zip) and extract it into a folder named `Arcadia` in your Assets folder.  Mine is at `/Users/nasser/NewClojureProject/Assets`, so it looks like this.
 
 ![](http://cl.ly/Xxc8/.png)
 
@@ -25,3 +23,6 @@ When you tab back into Unity, it will take a moment to import the new assets.
 ![](http://cl.ly/XxP5/.png)
 
 If you see "Starting REPL..." in the lower left hand corner of your screen, you're all set!
+
+### Writing Clojure Code
+All of your Clojure code goes into the `Arcadia/Scripts` folder. Standard Clojure folder naming practices apply, meaning your folder structure should reflect your namespaces. In order to interact with Unity at runtime, you need to define [components](components).
