@@ -60,7 +60,7 @@ out: {:box-collider [{:extents [0 0 0],
 
 dehydrate
 -------------
-Converts Unity object (x) to Clojure data. 
+Converts Unity object to Clojure data. 
 
 Aspires to be idempotent with hydrate, ie, 
 ```
