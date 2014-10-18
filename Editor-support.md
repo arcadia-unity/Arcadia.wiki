@@ -4,7 +4,7 @@ Arcadia exposes a continually-running networked REPL (not nREPL, yet). It can be
 
 ## Terminal
 
-From the terminal, cd to ```Assets/Clojure/Editor``` and run ```$ ruby repl-client.rb```.
+From the terminal, cd to ```Assets/Arcadia/Editor``` and run ```$ ruby repl-client.rb```.
 
 ## Emacs
 
