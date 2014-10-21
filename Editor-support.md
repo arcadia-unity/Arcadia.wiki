@@ -1,6 +1,6 @@
 # Editor Support
 
-Arcadia exposes a continually-running networked REPL (not nREPL, yet). It can be used from several clients, inluding the terminal, Emacs, and Sublime Text.
+Arcadia exposes a continually-running networked REPL (not nREPL, yet). It can be used from several clients, including the terminal, Emacs, and Sublime Text.
 
 ## Terminal
 
