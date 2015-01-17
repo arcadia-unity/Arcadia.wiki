@@ -25,7 +25,7 @@ Then from ```Assets/Clojure/Editor``` run ```M-x arcadia-repl```.
 ## Vim
 
 1. Install [vimproc](http://github.com/Shougo/vimproc) (vimshell dependency)
-2. Install [vimshell](https://github.com/Shougo/vimshell.vim/blob/master/doc/vimshell.txt)
+2. Install [vimshell](https://github.com/Shougo/vimshell.vim)
 3. Open Vim
 4. Execute `:VimShellInteractive ruby Assets/Arcadia/Editor/repl-client.rb` from your project root
 
