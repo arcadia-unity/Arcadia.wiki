@@ -20,7 +20,25 @@ At some point we'll probably write ```arcadia-mode.el```, in the meantime suppor
   (run-lisp arcadia-repl-command))
 ```
 
-Then from ```Assets/Clojure/Editor``` run ```M-x arcadia-repl```. 
+Then from ```Assets/Clojure/Editor``` run ```M-x arcadia-repl```.
+
+## Vim
+
+1. Install [vimproc](http://github.com/Shougo/vimproc) (vimshell dependency)
+2. Install [vimshell](https://github.com/Shougo/vimshell.vim/blob/master/doc/vimshell.txt)
+3. Open Vim
+4. Execute `:VimShellInteractive ruby Assets/Arcadia/Editor/repl-client.rb` from your project root
+
+Now you have an interactive buffer running the Arcadia REPL. You should see something like this:
+
+```
+; Arcadia REPL
+; Clojure 1.7.0-master-SNAPSHOT
+; Unity 4.6.1f1 (d1db7a1b5196)
+; Mono 2.6.5 (tarball)
+
+user=> 
+```
 
 ## Sublime
 Please see see [https://github.com/arcadia-unity/repl-sublimetext](https://github.com/arcadia-unity/repl-sublimetext).
