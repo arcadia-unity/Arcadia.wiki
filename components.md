@@ -42,4 +42,4 @@ There are a few ways to attach your component to a GameObject.
 
 ![](http://cl.ly/Y1ii/.gif)
 
-* **NOT SUPPORTED** With C# components, you can drag the file from the Project tab onto a GameObject and it will attache the Component associated with that script. Arcadia *does not* support this behavior yet.
+* **NOT SUPPORTED** With C# components, you can drag the file from the Project tab onto a GameObject and it will attach the Component associated with that script. Arcadia *does not* support this behavior yet.
