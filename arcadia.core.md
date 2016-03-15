@@ -56,7 +56,7 @@ editor?
 (editor?)
 ```
   Returns true if called from within the editor. Notably, calls
-  from the REPL are considered to be form within the editor
+  from the REPL are considered to be from within the editor
 
 get-component
 -------------
