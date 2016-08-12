@@ -4,7 +4,7 @@ The most important functions are [hydrate](#hydrate), [dehydrate](#dehydrate), a
 * [deep-merge-mv](#deep-merge-mv)
 * [dehydrate](#dehydrate)
 * [hydrate](#hydrate)
-* [populate!](#populate!)
+* [populate!](#populate)
 * [register-type](#register-type)
 * [select-paths-mv](#select-paths-mv)
 * [unregister-type](#unregister-type)
