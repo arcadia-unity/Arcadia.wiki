@@ -9,4 +9,3 @@
 
 ## Community
 * [Forum](https://gitter.im/arcadia-unity/Arcadia)
-* [Made In Arcadia](#)
