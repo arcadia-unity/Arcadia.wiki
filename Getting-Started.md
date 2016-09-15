@@ -95,9 +95,9 @@ The current protocol aims to be straightforward:
 Arcadia becomes most powerful when you can integrate the REPL into your coding editor. This is an area we are actively working on and has not settled down completely. We currently have a number of solutions, and you find what works best for you, your workflow, your editor, and your OS.
 
 #### Command Line
-We include two REPL clients `Editor/repl-client.rb` and `Editor/repl-client.javascript`. Running these from the command line via `ruby` or `node` will connect you to a listening Arcadia REPL and present you with a prompt at where you can evaluate code. Any editor that has facilities for interactive command line script integration can use these, too. You will need [Node.js](https://nodejs.org) or [Ruby](https://www.ruby-lang.org) installed to use these scripts (Ruby is installed by default on OSX).
+Our included REPL client is `Infrastructure/Repl.exe`. It is written in C#, maintained in its [own repository](https://github.com/arcadia-unity/Repl.exe), and designed to run on Mono and .NET. The associated `Infrastructure/repl` shell script will locate Unity's Mono VM on your system and launch `Repl.exe` using it. OSX and Linux users should use the shell script, and Windows users should be able to launch `Repl.exe` like any other .NET binary.
 
-They both do the same thing, though the node REPL is somewhat more robust. Use whichever works best for you.
+`Repl.exe` eliminates the dependency on external scripting languages (past REPL clients were written in Ruby and JavaScript) and uses Clojure's reader to check for balanced forms, making it more robust.
 
 #### Emacs
 [Emacs support](https://github.com/arcadia-unity/arcadia-dot-el) uses the included Ruby and Node REPL clients.
