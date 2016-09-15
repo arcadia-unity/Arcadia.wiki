@@ -7,7 +7,7 @@ Getting started with Arcadia involves:
 
 Building and exporting games are covered in other sections of the wiki.
 
-### Unity Projects
+## Unity Projects
 *These steps are not Arcadia specific.*
 
 Arcadia is installed on a per-project basis. It is primarily developed and tested on OSX with Unity 5.4.x.
@@ -26,24 +26,24 @@ Unity creates four folders to manage each project: Temp, Assets, Library, Projec
 
 You now have a new Unity project, almost ready for Arcadia.
 
-### Unity Configuration
+## Unity Configuration
 *We are trying to automate this step, and it may disappear in the future*
 
 By default, Unity is configured in a way that does not allow Arcadia to run well.
 
-#### Mono Runtime
+### Mono Runtime
 Unity uses a subset of the .NET 2.0 framework by default, which prevents any Clojure code from running. To change this to the full framework, select from the main menu Edit → Project Settings → Player. This will open the Player inspector in your inspector tab. In the Player inspector, locate Other Settings → Optimization → Api Compatibility Level and set that to .NET 2.0
 
 ![](http://imgur.com/ixba13Y.png)
 
-#### Running in the Background
+### Running in the Background
 Unity will stop executing code if its application does not have focus. This is an optimization that gets in the way of live coding, where having Unity in the background while you send code to it from your editor is typical. To change this, in the Player inspector locate Resolution and Presentation → Run in Background and make sure the box is checked.
 
 ![](http://imgur.com/XmjGkAe.png)
 
 Unity is now ready for Arcadia.
 
-### Cloning Arcadia
+## Cloning Arcadia
 As Arcadia has not been released, the only way to use it at the moment is by cloning the git repository. In the future, Arcadia builds will be available from the Unity Asset store, but the repository cloning path will remain useful for developers who need the most bleeding edge features and fixes.
 
 Git clients work differently, but the basic task is to
@@ -70,7 +70,7 @@ To confirm Arcadia's installation, check your Unity console. If it is not open, 
 
 ![](http://imgur.com/PrWoc0P.png)
 
-### Livecoding and the REPL
+## Livecoding and the REPL
 One of Arcadia's most exciting features is it's ability to livecode Unity. This is enabled by Clojure which, as a member of the Lisp family of programming languages, is designed with a Read Evaluate Print Loop (or REPL) in mind. The function of a REPL is to
 
 1. **Read incoming source code**, turning text into expressions
@@ -80,7 +80,7 @@ One of Arcadia's most exciting features is it's ability to livecode Unity. This 
 
 The evaluated code can be as large as a whole file, or as small as an individual expression. The REPL is used to incrementally sculpt your game while developing it, to query the state of things while debugging, to put on livecoding performances, and much more. 
 
-#### Under the Hood
+### Under the Hood
 Arcadia uses a custom UDP socket REPL listening on port 11211. *It does not use nREPL*, though it may move to the built in Clojure socket REPL at some point in the future.
 
 The current protocol aims to be straightforward:
@@ -91,18 +91,18 @@ The current protocol aims to be straightforward:
 4. Meanwhile, on a regular interval, the contents of the queue are evaluated on the *main thread*
 5. The results of the evaluation are sent back over the socket
 
-#### Editor Integration
+### Editor Integration
 Arcadia becomes most powerful when you can integrate the REPL into your coding editor. This is an area we are actively working on and has not settled down completely. We currently have a number of solutions, and you find what works best for you, your workflow, your editor, and your OS.
 
-##### Command Line
+#### Command Line
 We include two REPL clients `Editor/repl-client.rb` and `Editor/repl-client.javascript`. Running these from the command line via `ruby` or `node` will connect you to a listening Arcadia REPL and present you with a prompt at where you can evaluate code. Any editor that has facilities for interactive command line script integration can use these, too. You will need [Node.js](https://nodejs.org) or [Ruby](https://www.ruby-lang.org) installed to use these scripts (Ruby is installed by default on OSX).
 
 They both do the same thing, though the node REPL is somewhat more robust. Use whichever works best for you.
 
-##### Emacs
+#### Emacs
 [Emacs support](https://github.com/arcadia-unity/arcadia-dot-el) uses the included Ruby and Node REPL clients.
 
-##### SumblimeText
+#### SumblimeText
 Our [current SumblimeText support](https://github.com/arcadia-unity/repl-sublimetext) builds on [SublimeREPL](http://sublimerepl.readthedocs.io/en/latest/), which you will have to install first. It uses copies of the Ruby and Node REPL clients.
 
 Work has started on an [alternative SumblimeText REPL integration](https://github.com/nasser/pipe) that does not depend on the script clients.
