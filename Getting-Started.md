@@ -1,11 +1,11 @@
-The basic Arcadia workflow is:
+Getting started with Arcadia involves:
 
-1. Start a Unity project
-2. Configure Unity to work with Arcadia
-3. Clone Arcadia repository into project
-4. Connect to the REPL
-5. Build your game
-8. Export your project
+1. [Starting a Unity project](#unity-projects)
+2. [Configuring Unity to work with Arcadia](#unity-configuration)
+3. [Cloning Arcadia repository into project](#cloning-arcadia)
+4. [Connecting to the REPL](#livecoding-and-the-repl)
+
+Building and exporting games are covered in other sections of the wiki.
 
 ### Unity Projects
 *These steps are not Arcadia specific.*
