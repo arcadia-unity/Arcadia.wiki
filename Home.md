@@ -1,13 +1,1 @@
-Functional video game development using Clojure in Unity 3D
-
-# Contents
-
-* [Overview](overview)
-* [Getting Started](getting-started)
-* [The REPL](the-repl)
-* [Components](components)
-* [Folder Structure](folders)
-* [Editor Support](Editor support)
-* Reference
-  * [arcadia.core](arcadia.core)
-  * [arcadia.hydrate](arcadia.hydrate)
+Arcadia is the integration of the [Clojure programming language](http://clojure.org/) and the [Unity 3D game engine](http://unity3d.com). Bringing the expressive, live-coded power of a modern Lisp to the industry standard game development platform has made our own work a lot more powerful and we hope it can do the same for you.
