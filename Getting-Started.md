@@ -10,7 +10,7 @@ The basic Arcadia workflow is:
 ### Unity Projects
 *These steps are not Arcadia specific.*
 
-Arcadia is installed on a per-project basis. It is developed and tested on Unity 5.4.x.
+Arcadia is installed on a per-project basis. It is primarily developed and tested on OSX with Unity 5.4.x.
 
 Launch Unity and select *NEW* to start a new project
 
