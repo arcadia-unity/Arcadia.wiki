@@ -106,3 +106,14 @@ Our included REPL client is `Infrastructure/Repl.exe`. It is written in C#, main
 Our [current SumblimeText support](https://github.com/arcadia-unity/repl-sublimetext) builds on [SublimeREPL](http://sublimerepl.readthedocs.io/en/latest/), which you will have to install first. It uses copies of the Ruby and Node REPL clients.
 
 Work has started on an [alternative SumblimeText REPL integration](https://github.com/nasser/pipe) that does not depend on the script clients.
+
+## hello world
+
+Once you have a repl you're ready to start interacting with Unity's scenegraph.  Enter play mode and try the following commands:
+
+```clj
+(use 'arcadia.core)
+(log "hello")
+(create-primitive :cube)
+(destroy (object-named "Cube")
+```
