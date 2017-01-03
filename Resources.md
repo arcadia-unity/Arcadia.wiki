@@ -1,22 +1,22 @@
-## repl clients
+## REPL Clients
 
 
 * https://github.com/nasser/Socket 
 * https://github.com/selfsame/arcadia-repl
 * https://github.com/spacepluk/arcadia.nrepl
 
-## tutorials
+## Tutorials
 
 * https://github.com/mlakewood/roll-a-ball
 * https://github.com/LispEngineer/arcadia-hw
 
-## libs
+## Libraries
 
 * https://github.com/selfsame/core.match
 * https://github.com/selfsame/tween
 * https://github.com/selfsame/hard
 
-## arcadia projects
+## Arcadia Projects
 
 * https://github.com/LispEngineer/aiband
 * https://github.com/selfsame/procadia2016
