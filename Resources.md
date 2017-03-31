@@ -14,7 +14,7 @@
   * https://www.youtube.com/watch?v=2g50JwPpbKE part 2 - 1hr 
 
 ## Libraries
-
+* https://github.com/selfsame/core.logic
 * https://github.com/selfsame/core.match
 * https://github.com/selfsame/tween
 * https://github.com/selfsame/hard
