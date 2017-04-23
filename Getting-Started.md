@@ -1,3 +1,5 @@
+***NOTE** Until our documentation settles down, [USAGE.md](https://github.com/arcadia-unity/Arcadia/blob/develop/USAGE.md) is a better source of up to date information*
+
 Getting started with Arcadia involves:
 
 1. [Starting a Unity project](#unity-projects)
