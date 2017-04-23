@@ -1,3 +1,5 @@
+***NOTE** Until our documentation settles down, [USAGE.md](https://github.com/arcadia-unity/Arcadia/blob/develop/USAGE.md) is a better source of up to date information*
+
 Arcadia is the result of fusing two large, opinionated pieces of software. 
 
 ### Clojure
