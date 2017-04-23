@@ -1,3 +1,5 @@
+***NOTE** Until our documentation settles down, [USAGE.md](https://github.com/arcadia-unity/Arcadia/blob/develop/USAGE.md) is a better source of up to date information*
+
 # Arcadia's Hello World
 
 1. Create a new, blank Unity 2D game, using Unity 5.4.0f3.
