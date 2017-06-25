@@ -8,16 +8,16 @@
 
 ## create-primitive
 
-### Syntax
+#### Syntax
 `(create-primitive prim)`
 
-### Arguments
+#### Arguments
 * `prim` a `PrimitiveType` or one of `:sphere` `:capsule` `:cylinder` `:cube` `:plane` `:quad`. 
 
-### Description
+#### Description
 Creates a game object with a primitive mesh renderer and appropriate collider. Wraps GameObject/CreatePrimitive.
 
-### Examples
+#### Examples
 ```clojure
 ;; create the default Unity cube
 (create-primitive :cube)
@@ -25,20 +25,20 @@ Creates a game object with a primitive mesh renderer and appropriate collider. W
 
 ## destroy
 
-### Syntax
+#### Syntax
 `(destroy obj)`  
 `(destroy obj t)`  
 
-### Arguments
+#### Arguments
 * `obj` `UnityEngine.Object` Object to destroy
 * `t` `Double` Seconds in the future to destroy the object
 
-### Description
+#### Description
 Removes a gameobject, component or asset. When called with t, the removal happens after t seconds. Wraps UnityEngine.Object/Destroy.
 
 The difference between destroy and destroy-immediate is still being worked out.
 
-### Examples
+#### Examples
 ```clojure
 ;; remove the default camera
 (destroy (object-named "Main Camera"))
@@ -78,20 +78,20 @@ The difference between destroy and destroy-immediate is still being worked out.
 
 ## instantiate
 
-### Syntax
+#### Syntax
 `(instantiate original)`  
 `(instantiate original position)`  
 `(instantiate original position rotation)`
 
-### Arguments
+#### Arguments
 * `original` `UnityEngine.Object` Object to clone
 * `position` `Vector3` Position in world coordinates to place new clone
 * `rotation` `Quaternion` Rotation to apply to new clone
 
-### Description
+#### Description
 Clones the original object and returns the clone. The clone can optionally be given a new position or rotation as well. Wraps UnityEngine.Object/Instantiate.
 
-### Examples
+#### Examples
 ```clojure
 ;; create a new camera identical to the default camera   
 (let [new-camera (instantiate (object-named "Main Camera"))]
@@ -118,16 +118,16 @@ Clones the original object and returns the clone. The clone can optionally be gi
 
 ## log
 
-### Syntax
+#### Syntax
 `(log & args)`
 
-### Arguments
+#### Arguments
 * `args` Values to log
 
-### Description
+#### Description
 Log message to the Unity console. Arguments are combined into a string.
 
-### Examples
+#### Examples
 ```clojureclojure
 ;; strings work
 (log "Hello, Arcadia!")
@@ -141,18 +141,18 @@ Log message to the Unity console. Arguments are combined into a string.
 
 ## null-obj?
 
-### Syntax
+#### Syntax
 `(null-obj? x)`
 
-### Arguments
+#### Arguments
 * `x` Object to test
 
-### Description
+#### Description
 Is x nil?
 
 This test is complicated by the fact that Unity uses a custom null object that evaluates to true in normal circumstances. null-obj? will return true if x is nil or Unity's null object.
 
-### Examples
+#### Examples
 
 ```clojure
 ;; Unity interop calls will return Unity's null object
@@ -180,13 +180,13 @@ This test is complicated by the fact that Unity uses a custom null object that e
 
 ## obj-nil
 
-### Syntax
+#### Syntax
 `(obj-nil x)`
 
-### Description
+#### Description
 Inlined version of null-obj? Could be merged in the future.
 
-### Arguments
+#### Arguments
 * `x` Object to test
 
 ## parent
