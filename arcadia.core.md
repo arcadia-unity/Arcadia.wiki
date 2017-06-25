@@ -7,7 +7,7 @@
 Log message to the Unity console. Arguments are combined into a string.
 
 ### Arguments
-* `args`
+* `args` Values to log
 
 ### Examples
 ```clojureclojure
@@ -16,25 +16,9 @@ Log message to the Unity console. Arguments are combined into a string.
 ```
 
 ```clojure
-;; strings work
-(log "Hello, Arcadia!")
-```
-
-```clojure
 ;; arguments are combined as in str
 (let [n (rand)]
   (log "Want a number? " n ". Done!"))
-```
-
-```clojure
-;; arguments are combined as in str
-(let [n (rand)]
-  (log "Want a number? " n ". Done!"))
-```
-
-```clojure
-;; log can also be used as quick debug hook
-(hook+ (object-named "Main Camera") :update log)
 ```
 
 ## null-obj?
@@ -49,7 +33,7 @@ This test is complicated by the fact that Unity uses a custom null object that e
 
 
 ### Arguments
-* x `Object`
+* `x` Object to test
 
 ### Examples
 
@@ -79,7 +63,7 @@ This test is complicated by the fact that Unity uses a custom null object that e
 Inlined version of null-obj? Could be merged in the future.
 
 ### Arguments
-* x
+* `x` Object to test
 
 ## instantiate
 
@@ -91,11 +75,10 @@ Inlined version of null-obj? Could be merged in the future.
 ### Description
 Clones the original object and returns the clone. The clone can optionally be given a new position or rotation as well. Wraps UnityEngine.Object/Instantiate.
 
-
 ### Arguments
-* original `Object`
-* position `Vector3`
-* rotation `Quaternion`
+* `original` `UnityEngine.Object` Object to clone
+* `position` `Vector3` Position in world coordinates to place new clone
+* `rotation` `Quaternion` Rotation to apply to new clone
 
 ### Examples
 ```clojure
@@ -126,10 +109,10 @@ Clones the original object and returns the clone. The clone can optionally be gi
 `(create-primitive prim)`
 
 ### Description
-Creates a game object with a primitive mesh renderer and appropriate collider. prim can be a PrimitiveType or one of :sphere :capsule :cylinder :cube :plane :quad. Wraps GameObject/CreatePrimitive.
+Creates a game object with a primitive mesh renderer and appropriate collider. Wraps GameObject/CreatePrimitive.
 
 ### Arguments
-* prim
+* `prim` a `PrimitiveType` or one of `:sphere` `:capsule` `:cylinder` `:cube` `:plane` `:quad`. 
 
 ### Examples
 ```clojure
@@ -148,10 +131,9 @@ Removes a gameobject, component or asset. When called with t, the removal happen
 
 The difference between destroy and destroy-immediate is still being worked out.
 
-
 ### Arguments
-* obj `Object`
-* t `Double`
+* `obj` `UnityEngine.Object` Object to destroy
+* `t` `Double` Seconds in the future to destroy the object
 
 ### Examples
 ```clojure
