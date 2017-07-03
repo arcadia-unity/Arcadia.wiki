@@ -1,9 +1,12 @@
 ## REPL Clients
 
-
+#### Sublime Text
 * https://github.com/nasser/Socket 
 * https://github.com/selfsame/arcadia-repl
 * https://github.com/spacepluk/arcadia.nrepl
+
+#### VS Code
+* https://github.com/worrel/vscode-arcadia
 
 ## Tutorials
 
