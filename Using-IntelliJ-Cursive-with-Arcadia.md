@@ -27,3 +27,10 @@
 2. See the magic at work!  In your clojure code, require the arcadia project and you should see intelliJ suggest autocompletion options for you.
 ![require arcadia](http://i.imgur.com/ekXU4IE.png)
 ![function autocomplete](http://i.imgur.com/vHBMIYZ.png)
+
+
+# GETTING THE REPL WORKING
+
+## GIVEN...
+* You have completed the steps above
+   - Specifically, you need to have an intelliJ project that contains the Assets directory of your Unity Project.
