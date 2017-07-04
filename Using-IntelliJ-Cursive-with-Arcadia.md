@@ -7,5 +7,6 @@
    - For demonstration purposes, I have named my project CursiveArcadia in the examples that follow
 # WHEN...
 
-1. In IntelliJ, File > Open... Select your Unity Project:
+1. In IntelliJ, File > Open... Select your Unity Project
 
+![Select your project's containing folder](http://imgur.com/a/hh2dt)
