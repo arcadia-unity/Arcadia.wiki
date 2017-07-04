@@ -60,4 +60,8 @@ echo 7888 > arcadia.nrepl/.nrepl-port
 
 ### THEN...
 ***
-* 
+* With your Unity project open, run the Start Arcadia REPL configuration, wait for it to start up, and then run your Connect to Arcadia REPL config.
+* you'll see the terminal output showing the nREPL bridge starting up (mine shows some kind of irrelevant error), and you'll see the REPL window appear on the left.  Evaluate the arcadia require statement, then eval a log statement and see it show up in the Unity console!
+![eval log statement with repl running](http://i.imgur.com/NFJA1TH.png)
+![observe output in repl window](http://i.imgur.com/TNwKJe0.jpg)
+![success!](http://i.imgur.com/er11mIo.png)
