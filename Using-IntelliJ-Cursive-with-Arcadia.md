@@ -9,4 +9,4 @@
 
 1. In IntelliJ, File > Open... Select your Unity Project
 
-![Select your project's containing folder](http://imgur.com/a/hh2dt)
+![Select your project's containing folder](http://imgur.com/RL2NkpU)
