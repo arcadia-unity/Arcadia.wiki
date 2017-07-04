@@ -25,9 +25,9 @@
 
 ### THEN...
 ***
-1. To get IntelliSense running against your project and its dependencies, refresh your leiningen projects (double tapping shift and searching for `Refresh Leiningen Projects`) or restart Intellij.  You will need to do this again whenever you add new external clojure files to the project.
+* To get IntelliSense running against your project and its dependencies, refresh your leiningen projects (double tapping shift and searching for `Refresh Leiningen Projects`) or restart Intellij.  You will need to do this again whenever you add new external clojure files to the project.
 ![refresh projects](http://i.imgur.com/C3Ecq5f.png)
-2. See the magic at work!  In your clojure code, require the arcadia project and you should see intelliJ suggest autocompletion options for you.
+* See the magic at work!  In your clojure code, require the arcadia project and you should see intelliJ suggest autocompletion options for you.
 ![require arcadia](http://i.imgur.com/ekXU4IE.png)
 ![function autocomplete](http://i.imgur.com/vHBMIYZ.png)
 
@@ -47,4 +47,17 @@ cd path/to/your/unity/project/Assets
 git clone git@github.com:spacepluk/arcadia.nrepl.git
 echo 7888 > arcadia.nrepl/.nrepl-port
 ```
-2. 
+2. In your IntelliJ project Panel, navigate to the project.clj of the newly cloned project and right click.  Select "Add as Leiningen Project"
+![add leiningger project](http://i.imgur.com/0BYths4.png)
+3. You'll need to create 2 new run configurations.  One to start the nREPL bridge, and one to connect to it.  In the toolbar, select Edit Configurations (if your toolbar isn't displayed, just google how to edit run configurations in IntelliJ)
+![edit configurations](http://i.imgur.com/ATxR4Fq.png)
+4. Create your first run configuration.  Select the Leiningen configuration from the drop down, ensure the settings match up with the picture shown below, and click "apply" before proceeding to the next step:
+![select leiningen run config](http://i.imgur.com/gHl9LKk.png)
+![name it, set arguments to "run"](http://i.imgur.com/jRfPEHw.png)
+5. Create your second run configuration.  Select the Clojure REPL > Remote configuration from the drop down,  ensure the settings match up with the picture shown below, and click "apply"
+![remote clojure repl](http://i.imgur.com/s1tWpuZ.png)
+![set to localhost on port 7888](http://i.imgur.com/e11aJGv.png)
+
+### THEN...
+***
+* 
