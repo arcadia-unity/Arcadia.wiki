@@ -4,7 +4,7 @@
 
 ***
 
-* IntelliJ and Cursive Are installed
+* IntelliJ and Cursive are installed
    - https://www.jetbrains.com/idea/
    - https://cursive-ide.com/
 * Unity is installed and you have set up the project according to the Usage guide.  You now have an Assets folder with Arcadia in it.
@@ -42,7 +42,7 @@
 #### WHEN...
 ***
 1. Clone the [The Arcadia nREPL project](https://github.com/spacepluk/arcadia.nrepl) into your Assets folder and, per the docs, place a .nrepl-port file into the project directory:
-```
+```shell
 cd path/to/your/unity/project/Assets
 git clone git@github.com:spacepluk/arcadia.nrepl.git
 echo 7888 > arcadia.nrepl/.nrepl-port
