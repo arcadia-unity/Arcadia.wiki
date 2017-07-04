@@ -1,13 +1,13 @@
 # GETTING AUTOCOMPLETE WORKING
 
-## GIVEN...
+### GIVEN...
 
 * IntelliJ and Cursive Are installed
    - https://www.jetbrains.com/idea/
    - https://cursive-ide.com/
 * Unity is installed and you have set up the project according to the Usage guide.  You now have an Assets folder with Arcadia in it.
    - For demonstration purposes, I have named my project CursiveArcadia in the examples that follow
-## WHEN...
+### WHEN...
 
 1. In IntelliJ, File > Open... Select your Unity Project
 ![Select your project's containing folder](http://i.imgur.com/RL2NkpU.jpg)
@@ -21,7 +21,7 @@
 ![setup sdk](http://i.imgur.com/IC7Kn5e.png)
 ![default IDE SDK](http://i.imgur.com/JYbrH1t.png)
 
-## THEN...
+### THEN...
 1. To get IntelliSense running against your project and its dependencies, refresh your leiningen projects (double tapping shift and searching for `Refresh Leiningen Projects`) or restart Intellij.  You will need to do this again whenever you add new external clojure files to the project.
 ![refresh projects](http://i.imgur.com/C3Ecq5f.png)
 2. See the magic at work!  In your clojure code, require the arcadia project and you should see intelliJ suggest autocompletion options for you.
@@ -31,6 +31,6 @@
 
 # GETTING THE REPL WORKING
 
-## GIVEN...
+### GIVEN...
 * You have completed the steps above
    - Specifically, you need to have an intelliJ project that contains the Assets directory of your Unity Project.
