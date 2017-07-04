@@ -1,7 +1,6 @@
 ### GETTING AUTOCOMPLETE WORKING
 
 #### GIVEN...
-
 ***
 
 * IntelliJ and Cursive are installed
@@ -9,6 +8,7 @@
    - https://cursive-ide.com/
 * Unity is installed and you have set up the project according to the Usage guide.  You now have an Assets folder with Arcadia in it.
    - For demonstration purposes, I have named my project CursiveArcadia in the examples that follow
+
 #### WHEN...
 ***
 1. In IntelliJ, File > Open... Select your Unity Project
@@ -25,9 +25,9 @@
 
 #### THEN...
 ***
-* To get IntelliSense running against your project and its dependencies, refresh your leiningen projects (double tapping shift and searching for `Refresh Leiningen Projects`) or restart Intellij.  You will need to do this again whenever you add new external clojure files to the project.
+* To get autocompletion running against your project and its dependencies, refresh your leiningen projects (double tapping shift and searching for `Refresh Leiningen Projects`) or restart Intellij.  You will need to do this again whenever you add new external clojure files to the project.
 ![refresh projects](http://i.imgur.com/C3Ecq5f.png)
-* See the magic at work!  In your clojure code, require the arcadia project and you should see intelliJ suggest autocompletion options for you.
+* See the magic at work!  In your Clojure code, require the Arcadia project and you should see IntelliJ suggest autocompletion options for you.
 ![require arcadia](http://i.imgur.com/ekXU4IE.png)
 ![function autocomplete](http://i.imgur.com/vHBMIYZ.png)
 
@@ -37,15 +37,15 @@
 #### GIVEN...
 ***
 * You have completed the steps above
-   - Specifically, you need to have an intelliJ project that contains the Assets directory of your Unity Project.
+   - Specifically, you need to have an IntelliJ project that contains the Assets directory of your Unity Project.
 
 #### WHEN...
 ***
 1. Clone the [The Arcadia nREPL project](https://github.com/spacepluk/arcadia.nrepl) into your Assets folder and, per the docs, place a .nrepl-port file into the project directory:
 ```shell
-cd path/to/your/unity/project/Assets
-git clone git@github.com:spacepluk/arcadia.nrepl.git
-echo 7888 > arcadia.nrepl/.nrepl-port
+$ cd path/to/your/unity/project/Assets
+$ git clone git@github.com:spacepluk/arcadia.nrepl.git
+$ echo 7888 > arcadia.nrepl/.nrepl-port
 ```
 2. In your IntelliJ project Panel, navigate to the project.clj of the newly cloned project and right click.  Select "Add as Leiningen Project"
 ![add leiningger project](http://i.imgur.com/0BYths4.png)
@@ -61,7 +61,7 @@ echo 7888 > arcadia.nrepl/.nrepl-port
 #### THEN...
 ***
 * With your Unity project open, run the Start Arcadia REPL configuration, wait for it to start up, and then run your Connect to Arcadia REPL config.
-* you'll see the terminal output showing the nREPL bridge starting up (mine shows some kind of irrelevant error), and you'll see the REPL window appear on the left.  Evaluate the arcadia require statement, then eval a log statement and see it show up in the Unity console!
+* You'll see the terminal output showing the nREPL bridge starting up (mine shows some kind of irrelevant error), and you'll see the REPL window appear on the left.  Evaluate the arcadia require statement, then eval a log statement and see it show up in the Unity console!
 ![eval log statement with repl running](http://i.imgur.com/NFJA1TH.png)
 ![observe output in repl window](http://i.imgur.com/TNwKJe0.jpg)
 ![success!](http://i.imgur.com/er11mIo.png)
