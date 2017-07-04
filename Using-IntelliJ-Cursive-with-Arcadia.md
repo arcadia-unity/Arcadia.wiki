@@ -1,6 +1,6 @@
-# GETTING AUTOCOMPLETE WORKING
+### GETTING AUTOCOMPLETE WORKING
 
-### GIVEN...
+#### GIVEN...
 
 ***
 
@@ -9,7 +9,7 @@
    - https://cursive-ide.com/
 * Unity is installed and you have set up the project according to the Usage guide.  You now have an Assets folder with Arcadia in it.
    - For demonstration purposes, I have named my project CursiveArcadia in the examples that follow
-### WHEN...
+#### WHEN...
 ***
 1. In IntelliJ, File > Open... Select your Unity Project
 ![Select your project's containing folder](http://i.imgur.com/RL2NkpU.jpg)
@@ -23,7 +23,7 @@
 ![setup sdk](http://i.imgur.com/IC7Kn5e.png)
 ![default IDE SDK](http://i.imgur.com/JYbrH1t.png)
 
-### THEN...
+#### THEN...
 ***
 * To get IntelliSense running against your project and its dependencies, refresh your leiningen projects (double tapping shift and searching for `Refresh Leiningen Projects`) or restart Intellij.  You will need to do this again whenever you add new external clojure files to the project.
 ![refresh projects](http://i.imgur.com/C3Ecq5f.png)
@@ -32,14 +32,14 @@
 ![function autocomplete](http://i.imgur.com/vHBMIYZ.png)
 
 
-# GETTING THE REPL WORKING
+### GETTING THE REPL WORKING
 
-### GIVEN...
+#### GIVEN...
 ***
 * You have completed the steps above
    - Specifically, you need to have an intelliJ project that contains the Assets directory of your Unity Project.
 
-### WHEN...
+#### WHEN...
 ***
 1. Clone the [The Arcadia nREPL project](https://github.com/spacepluk/arcadia.nrepl) into your Assets folder and, per the docs, place a .nrepl-port file into the project directory:
 ```
@@ -58,7 +58,7 @@ echo 7888 > arcadia.nrepl/.nrepl-port
 ![remote clojure repl](http://i.imgur.com/s1tWpuZ.png)
 ![set to localhost on port 7888](http://i.imgur.com/e11aJGv.png)
 
-### THEN...
+#### THEN...
 ***
 * With your Unity project open, run the Start Arcadia REPL configuration, wait for it to start up, and then run your Connect to Arcadia REPL config.
 * you'll see the terminal output showing the nREPL bridge starting up (mine shows some kind of irrelevant error), and you'll see the REPL window appear on the left.  Evaluate the arcadia require statement, then eval a log statement and see it show up in the Unity console!
