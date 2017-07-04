@@ -35,5 +35,10 @@
 # GETTING THE REPL WORKING
 
 ### GIVEN...
+***
 * You have completed the steps above
    - Specifically, you need to have an intelliJ project that contains the Assets directory of your Unity Project.
+
+### WHEN...
+***
+1. Clone the [The Arcadia nREPL project](https://github.com/spacepluk/arcadia.nrepl) into your Assets folder
