@@ -41,4 +41,10 @@
 
 ### WHEN...
 ***
-1. Clone the [The Arcadia nREPL project](https://github.com/spacepluk/arcadia.nrepl) into your Assets folder
+1. Clone the [The Arcadia nREPL project](https://github.com/spacepluk/arcadia.nrepl) into your Assets folder and, per the docs, place a .nrepl-port file into the project directory:
+```
+cd path/to/your/unity/project/Assets
+git clone git@github.com:spacepluk/arcadia.nrepl.git
+echo 7888 > arcadia.nrepl/.nrepl-port
+```
+2. 
