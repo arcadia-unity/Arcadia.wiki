@@ -16,7 +16,7 @@
 2. In the Project Panel on the left, select the Assets directory
 ![assets directory](http://i.imgur.com/S9aOAiw.png)
 3. Right click, mark the directory as Sources Root
-![Mark as sources Root](http://i.imgur.com/undefined.png)
+![Mark as sources Root](http://i.imgur.com/WI7OSzm.png)
 4. Create a new Clojure Namespace within the Assets directory, name it anything you want.
 ![new namespace](http://i.imgur.com/GQ947H8.png)
 5. At the top, you'll get a warning that no Project SDK is defined.  Click the suggested link, and choose the default IDE jdk (unless you have some other jdk you would prefer)
