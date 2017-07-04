@@ -8,6 +8,9 @@
 #### VS Code
 * https://github.com/worrel/vscode-arcadia
 
+#### Intellij+Cursive
+* [Using-IntelliJ-Cursive-with-Arcadia](Using-IntelliJ-Cursive-with-Arcadia)
+
 ## Tutorials
 
 * https://github.com/mlakewood/roll-a-ball
