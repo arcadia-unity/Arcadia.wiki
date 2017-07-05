@@ -182,8 +182,8 @@ Divide a vector's components by a scalar. Not that this is not variadic and the 
 `(v3scale a b)`  
 
 #### Arguments
-* `a` vector to scale
-* `b` vector to scale
+* `a` `Vector3` vector to scale
+* `b` `Vector3` vector to scale
 
 #### Description
 Perform component-wise vector multiplication. Not that this is not variadic.
