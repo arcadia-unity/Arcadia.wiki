@@ -350,6 +350,8 @@ Perform component-wise vector multiplication. Note that this is not variadic.
 #### Description
 Construct a [Vector4][v4]. Passing one argument constructs a vector where all coordinates are equal. Passing in four arguments is equivalent to the normal `Vector4` constructor except that higher order usage is possible.
 
+Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+
 #### Examples
 ```clojure
 (v4)
@@ -381,12 +383,23 @@ Construct a [Vector4][v4]. Passing one argument constructs a vector where all co
 `(v4- & vs)`
 
 #### Arguments
-* `vs` one or more [`Vector4`][v4]s
+* `vs` two or more [`Vector4`][v4]s
 
 #### Description
-Subtract [Vector4][v4]s. **Buggy**
+Subtract [Vector4][v4]s.
 
-<!-- #### Examples -->
+Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+
+#### Examples
+```clojure
+(v4- (v4 1 2 3 4) (v4 9 8 7 6))
+;; #unity/Vector4 [-2.0 -8.0 -6.0 -4.0]
+```
+
+```clojure
+(v4- (v4 1 2 3 4) (v4 9 8 7 6) (v4 10))
+;; #unity/Vector4 [-12.0 -18.0 -16.0 -14.0]
+```
 
 ## v4*
 #### Syntax
@@ -397,9 +410,16 @@ Subtract [Vector4][v4]s. **Buggy**
 * `x` `float` the scalar to multiply
 
 #### Description
-Multiplies a [Vector4][v4]'s components by a scalar. Note that this is not variadic and that the vector must be the first argument. **Buggy**
+Multiplies a [Vector4][v4]'s components by a scalar. Note that this is not variadic and that the vector must be the first argument.
 
-<!-- #### Examples -->
+Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+
+#### Examples
+```clojure
+(v4* (v4 1 2 3 4) 10)
+;; #unity/Vector4 [40.0 10.0 20.0 30.0]
+```
+
 
 ## v4+
 #### Syntax
@@ -409,9 +429,30 @@ Multiplies a [Vector4][v4]'s components by a scalar. Note that this is not varia
 * `vs` zero or more [`Vector4`][v4]s
 
 #### Description
-Add [Vector4][v4]s. **Buggy**
+Add [Vector4][v4]s.
 
-<!-- #### Examples -->
+Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+
+#### Examples
+```clojure
+(v4+)
+;; #unity/Vector4 [0.0 0.0 0.0 0.0]
+```
+
+```clojure
+(v4+ (v4 1 2 3 4))
+;; #unity/Vector4 [4.0 1.0 2.0 3.0]
+```
+
+```clojure
+(v4+ (v4 1 2 3 4) (v4 5 6 7 8))
+;; #unity/Vector4 [12.0 6.0 8.0 10.0]
+```
+
+```clojure
+(v4+ (v4 1 2 3 4) (v4 5 6 7 8) (v4 9 10 11 12))
+;; #unity/Vector4 [24.0 15.0 18.0 21.0]
+```
 
 ## v4div
 #### Syntax
@@ -422,9 +463,15 @@ Add [Vector4][v4]s. **Buggy**
 * `x` `float` scalar to divide by
 
 #### Description
-Divide a [Vector4][v4]'s components by a scalar. Note that this is not variadic and the first argument must be a vector. **Buggy**
+Divide a [Vector4][v4]'s components by a scalar. Note that this is not variadic and the first argument must be a vector.
 
-<!-- #### Examples -->
+Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+
+#### Examples
+```clojure
+(v4div (v4 2 4 6 8) 2)
+;; #unity/Vector4 [4.0 1.0 2.0 3.0]
+```
 
 ## v4scale
 #### Syntax
@@ -435,9 +482,25 @@ Divide a [Vector4][v4]'s components by a scalar. Note that this is not variadic 
 * `b` [`Vector4`][v4] vector to scale
 
 #### Description
-Perform component-wise vector multiplication. Note that this is not variadic. **Buggy**
+Perform component-wise vector multiplication. Note that this is not variadic.
 
-<!-- #### Examples -->
+Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+
+#### Examples
+```clojure
+(v4scale (v4 1 2 3 4) (v4 5 6 7 8))
+;; #unity/Vector4 [32.0 5.0 12.0 21.0]
+```
+
+```clojure
+(v4scale (v4 1 2 3 4) (v4 10))
+;; #unity/Vector4 [40.0 10.0 20.0 30.0]
+```
+
+```clojure
+(v4scale (v4 2) (v4 3))
+;; #unity/Vector4 [6.0 6.0 6.0 6.0]
+```
 
 [v2]: https://docs.unity3d.com/ScriptReference/Vector2.html
 [v3]: https://docs.unity3d.com/ScriptReference/Vector3.html
