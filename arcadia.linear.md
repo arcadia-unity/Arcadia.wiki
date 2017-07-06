@@ -75,10 +75,10 @@ Construct a [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html). Pa
 `(v3- & vs)`
 
 #### Arguments
-* `vs` one or more [`Vector3`](https://docs.unity3d.com/ScriptReference/Vector3.html)s.
+* `vs` one or more [`Vector3`][v3]s.
 
 #### Description
-Subtract [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)s.
+Subtract [Vector3][v3]s.
 
 #### Examples
 
@@ -112,7 +112,7 @@ Subtract [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html)s.
 * `x` `float` the scalar to multiply
 
 #### Description
-Multiplies a vector's components by a scalar. Note that this is not variadic and that the vector must be the first argument.
+Multiplies a [Vector3][v3]'s components by a scalar. Note that this is not variadic and that the vector must be the first argument.
 
 #### Examples
 ```clojure
@@ -188,16 +188,115 @@ Divide a vector's components by a scalar. Not that this is not variadic and the 
 #### Description
 Perform component-wise vector multiplication. Not that this is not variadic.
 
+#### Examples
 ```clojure
 (v3scale (v3 3) (v3 10))
 ;; #unity/Vector3 [30.0 30.0 30.0]
 ```
 
-#### Examples
-
 ## v4
+#### Syntax
+`(v4)`  
+`(v4 x)`  
+`(v4 x y z w)`
+
+#### Arguments
+* `x` `float` the `x` coordinate, or the value of all coordinates if `x` is the only argument
+* `y` `float` the `y` coordinate
+* `z` `float` the `z` coordinate
+* `w` `float` the `w` coordinate
+
+#### Description
+Construct a [Vector4][v4]. Passing one argument constructs a vector where all coordinates are equal. Passing in four arguments is equivalent to the normal `Vector4` constructor except that higher order usage is possible.
+
+#### Examples
+```clojure
+(v4)
+;; #unity/Vector4 [1.0 1.0 1.0 1.0]
+```
+
+```clojure
+(v4 1)
+;; #unity/Vector4 [1.0 1.0 1.0 1.0]
+```
+
+```clojure
+(v4 1 5 6 9)
+;; #unity/Vector4 [9.0 1.0 5.0 6.0]
+```
+
+```clojure
+(apply v4 (range 4))
+;; #unity/Vector4 [3.0 0.0 1.0 2.0]
+```
+
+```clojure
+(map v4 (range 4))
+;; (#unity/Vector4 [0.0 0.0 0.0 0.0] #unity/Vector4 [1.0 1.0 1.0 1.0] #unity/Vector4 [2.0 2.0 2.0 2.0] #unity/Vector4 [3.0 3.0 3.0 3.0])
+```
+
 ## v4-
+#### Syntax
+`(v4- & vs)`
+
+#### Arguments
+* `vs` one or more [`Vector4`][v4]s
+
+#### Description
+Subtract [Vector4][v4]s. **Buggy**
+
+<!-- #### Examples -->
+
 ## v4*
+#### Syntax
+`(v4* v x)`
+
+#### Arguments
+* `v` [`Vector4`][v4] the vector to multiply
+* `x` `float` the scalar to multiply
+
+#### Description
+Multiplies a [Vector4][v4]'s components by a scalar. Note that this is not variadic and that the vector must be the first argument. **Buggy**
+
+<!-- #### Examples -->
+
 ## v4+
+#### Syntax
+`(v4+ & vs)`
+
+#### Arguments
+* `vs` zero or more [`Vector4`][v4]s
+
+#### Description
+Add [Vector4][v4]s. **Buggy**
+
+<!-- #### Examples -->
+
 ## v4div
+#### Syntax
+`(v4div v x)`  
+
+#### Arguments
+* `v` [`Vector4`][v4] vector to divide
+* `x` `float` scalar to divide by
+
+#### Description
+Divide a [Vector4][v4]'s components by a scalar. Not that this is not variadic and the first argument must be a vector. **Buggy**
+
+<!-- #### Examples -->
+
 ## v4scale
+#### Syntax
+`(v4scale a b)`  
+
+#### Arguments
+* `a` [`Vector4`][v4] vector to scale
+* `b` [`Vector4`][v4] vector to scale
+
+#### Description
+Perform component-wise vector multiplication. Not that this is not variadic. **Buggy**
+
+<!-- #### Examples -->
+
+[v3]: https://docs.unity3d.com/ScriptReference/Vector3.html
+[v4]: https://docs.unity3d.com/ScriptReference/Vector4.html
