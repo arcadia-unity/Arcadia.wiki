@@ -23,17 +23,158 @@
 ## to-angle-axis
 ## transpose
 ## trs
+
 ## v2
+#### Syntax
+`(v2)`  
+`(v2 x)`  
+`(v2 x y z)`
+
+#### Arguments
+* `x` `float` the `x` coordinate, or the value of all coordinates if `x` is the only argument
+* `y` `float` the `y` coordinate
+
+#### Description
+Construct a [Vector2][v2]. Passing one argument constructs a vector where all coordinates are equal. Passing in two arguments is equivalent to the normal `Vector2` constructor except that higher order usage is possible.
+
+#### Examples
+```clojure
+(v2)
+;; #unity/Vector2 [1.0 1.0]
+```
+
+```clojure
+(v2 9)
+;; #unity/Vector2 [9.0 9.0]
+```
+
+```clojure
+(v2 9 8)
+;; #unity/Vector2 [9.0 8.0]
+```
+
+```clojure
+(apply v2 (range 2))
+;; #unity/Vector2 [0.0 1.0]
+```
+
+```clojure
+(map v2 (range 2))
+;; (#unity/Vector2 [0.0 0.0] #unity/Vector2 [1.0 1.0])
+```
+
 ## v2-
+#### Syntax
+`(v2- & vs)`
+
+#### Arguments
+* `vs` two or more [`Vector2`][v2]s.
+
+#### Description
+Subtract [Vector2][v2]s.
+
+#### Examples
+```clojure
+(v2- (v2 2 3) (v2 4 5))
+;; #unity/Vector2 [-2.0 -2.0]
+```
+
+```clojure
+(v2- (v2 2 3) (v2 4 5) (v2 10))
+;; #unity/Vector2 [-12.0 -12.0]
+```
+
 ## v2*
+#### Syntax
+`(v2* v x)`
+
+#### Arguments
+* `v` [`Vector2`][v2] the vector to multiply
+* `x` `float` the scalar to multiply
+
+#### Description
+Multiplies a [Vector2][v2]'s components by a scalar. Note that this is not variadic and that the vector must be the first argument.
+
+#### Examples
+```clojure
+(v2* (v2 2 3) 8)
+;; #unity/Vector2 [16.0 24.0]
+```
+
 ## v2+
+#### Syntax
+`(v2+ & vs)`
+
+#### Arguments
+* `vs` zero or more [`Vector2`][v2]s
+
+#### Description
+Add vectors.
+
+#### Examples
+```clojure
+(v2+)
+;; #unity/Vector2 [0.0 0.0]
+```
+
+```clojure
+(v2+ (v2 2 3))
+;; #unity/Vector2 [2.0 3.0]
+```
+
+```clojure
+(v2+ (v2 2 3) (v2 10))
+;; #unity/Vector2 [12.0 13.0]
+```
+
+```clojure
+(v2+ (v2 2 3) (v2 10) (v2 3 4))
+;; #unity/Vector2 [15.0 17.0]
+```
+
+```clojure
+(->> (range 20) (map v2) (reduce v2+))
+;; #unity/Vector2 [190.0 190.0]
+```
+
 ## v2div
+#### Syntax
+`(v2div v x)`  
+
+#### Arguments
+* `v` [`Vector2`][v2] vector to divide
+* `x` `float` scalar to divide by
+
+#### Description
+Divide a [Vector2][v2]'s components by a scalar. Note that this is not variadic and the first argument must be a vector.
+
+#### Examples
+```clojure
+(v2div (v2 2 4) 2)
+;; #unity/Vector2 [1.0 2.0]
+```
+
 ## v2scale
+#### Syntax
+`(v2scale a b)`  
+
+#### Arguments
+* `a` [`Vector2`][v2] vector to scale
+* `b` [`Vector2`][v2] vector to scale
+
+#### Description
+Perform component-wise vector multiplication. Note that this is not variadic.
+
+#### Examples
+```clojure
+(v2scale (v2 2 4) (v2 3 10))
+;; #unity/Vector2 [6.0 40.0]
+```
 
 ## v3
 #### Syntax
-`(v3)`  
-`(v3 x)`  
+`(v3)`
+`(v3 x)`
 `(v3 x y z)`
 
 #### Arguments
@@ -149,14 +290,14 @@ Add vectors.
 
 ## v3div
 #### Syntax
-`(v3div v x)`  
+`(v3div v x)`
 
 #### Arguments
 * `v` `Vector3` vector to divide
 * `x` `float` scalar to divide by
 
 #### Description
-Divide a vector's components by a scalar. Not that this is not variadic and the first argument must be a vector.
+Divide a vector's components by a scalar. Note that this is not variadic and the first argument must be a vector.
 
 #### Examples
 ```clojure
@@ -179,14 +320,14 @@ Divide a vector's components by a scalar. Not that this is not variadic and the 
 
 ## v3scale
 #### Syntax
-`(v3scale a b)`  
+`(v3scale a b)`
 
 #### Arguments
 * `a` `Vector3` vector to scale
 * `b` `Vector3` vector to scale
 
 #### Description
-Perform component-wise vector multiplication. Not that this is not variadic.
+Perform component-wise vector multiplication. Note that this is not variadic.
 
 #### Examples
 ```clojure
@@ -196,8 +337,8 @@ Perform component-wise vector multiplication. Not that this is not variadic.
 
 ## v4
 #### Syntax
-`(v4)`  
-`(v4 x)`  
+`(v4)`
+`(v4 x)`
 `(v4 x y z w)`
 
 #### Arguments
@@ -274,29 +415,30 @@ Add [Vector4][v4]s. **Buggy**
 
 ## v4div
 #### Syntax
-`(v4div v x)`  
+`(v4div v x)`
 
 #### Arguments
 * `v` [`Vector4`][v4] vector to divide
 * `x` `float` scalar to divide by
 
 #### Description
-Divide a [Vector4][v4]'s components by a scalar. Not that this is not variadic and the first argument must be a vector. **Buggy**
+Divide a [Vector4][v4]'s components by a scalar. Note that this is not variadic and the first argument must be a vector. **Buggy**
 
 <!-- #### Examples -->
 
 ## v4scale
 #### Syntax
-`(v4scale a b)`  
+`(v4scale a b)`
 
 #### Arguments
 * `a` [`Vector4`][v4] vector to scale
 * `b` [`Vector4`][v4] vector to scale
 
 #### Description
-Perform component-wise vector multiplication. Not that this is not variadic. **Buggy**
+Perform component-wise vector multiplication. Note that this is not variadic. **Buggy**
 
 <!-- #### Examples -->
 
+[v2]: https://docs.unity3d.com/ScriptReference/Vector2.html
 [v3]: https://docs.unity3d.com/ScriptReference/Vector3.html
 [v4]: https://docs.unity3d.com/ScriptReference/Vector4.html
