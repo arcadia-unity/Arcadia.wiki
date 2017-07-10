@@ -1,13 +1,124 @@
 ## child-
+#### Syntax
+`(child- obj child)`
+
+#### Arguments
+* `obj` `ISceneGraph` The parent object
+* `child` `ISceneGraph` The child to remove
+
+#### Description
+Move `child` from under `obj` object to the top of the hierarchy. Returns the parent.
+
+#### Examples
+```clojure
+(defn unparent-all-children [obj]
+  (doseq [child (children obj)]
+    (child- obj child)))
+```
+
 ## child+
+#### Syntax
+`(child+ obj child)`  
+`(child+ obj child transform-to)`
+
+#### Arguments
+* `obj` `ISceneGraph` The new parent
+* `child` `ISceneGraph` Object to move
+* `transform-to` `bool` If `true`, recalculate local transform relative new parent. `false` by default
+
+#### Description
+Moves `child` under `obj` in the hierarchy, optionally recalculating its local transform if `transform-to` is `true`. Returns the parent.
+
+#### Examples
+```clojure
+;; attach a cube to the main camera
+(child+ (object-named "Main Camera")
+        (create-primitive :cube))
+```
+
 ## children
+#### Syntax
+`(children obj)`
+
+#### Arguments
+* `obj` `ISceneGraph` The object in question
+
+#### Description
+Returns a vector of all immediate `GameObject`s under `obj` in the hierarchy.
+
+#### Examples
+```clojure
+(defn destroy-all-children [obj]
+  (doseq [child (children obj)]
+    (destroy child)))
+```
+
 ## cmpt
+#### Syntax
+`(cmpt obj t)`
+
+#### Arguments
+* `obj` `IEntityComponent` The object in question
+* `t` `System.Type` The type of the component to get
+
+#### Description
+Returns the first component typed `t` attached to `obj`
+
+#### Examples
+```clojure
+(cmpt (object-named Main Camera) UnityEngine.Camera)
+;; #unity/Camera -1070
+```
+
 ## cmpt-
+#### Syntax
+`(cmpt- obj t)`
+
+#### Arguments
+* `obj` `IEntityComponent` The object in question
+* `t` `System.Type` The type of the component to remove
+
+#### Description
+Removes all components of type `t` from `obj` and returns `nil`
+
+#### Examples
+```clojure
+(cmpt- (object-named Main Camera) UnityEngine.Camera)
+;; nil
+```
+
 ## cmpt+
+#### Syntax
+`(cmpt+ obj t)`
+
+#### Arguments
+* `obj` `IEntityComponent` The object in question
+* `t` `System.Type` The type of the component to add
+
+#### Description
+Adds a component of type `t` to `obj` and returns the component new instance
+
+#### Examples
+```clojure
+(cmpt+ (object-named "Main Camera") UnityEngine.Rigidbody)
+;; #unity/Rigidbody -1556
+```
+
 ## cmpts
+#### Syntax
+`(cmpts obj t)`
+
+#### Arguments
+* `obj` `IEntityComponent` The object in question
+* `t` `System.Type` The type of the components to get
+
+#### Description
+Returns a vector of all components typed `t` attached to `obj`
+
+<!-- #### Examples -->
+
 
 ## create-primitive
-
 #### Syntax
 `(create-primitive prim)`
 
@@ -190,6 +301,15 @@ Inlined version of null-obj? Could be merged in the future.
 * `x` Object to test
 
 ## parent
+#### Syntax
+`(parent obj)`
+
+#### Description
+The object that contains `obj`, or `nil` if it is at the top of the hierarchy
+
+#### Arguments
+* `obj` `ISceneGraph` Object in question
+
 ## remove-state!
 ## retire
 ## role
