@@ -283,11 +283,173 @@ This test is complicated by the fact that Unity uses a custom null object that e
 ```
 
 ## object-named
+#### Syntax
+`(object-named name)`
+
+#### Arguments
+* `name` `String` The name to search for
+
+#### Description
+Returns the first `GameObject` named `name` or `nil` if nothing is found. Wraps `UnityEngine.GameObject/Find`.
+
+#### Examples
+```clojure
+(object-named "Main Camera")
+;; #unity/GameObject -1066
+```
+
+```clojure
+(object-named "Does Not Exist")
+;; nil
+```
+
 ## objects-named
+#### Syntax
+`(objects-named name)`
+
+#### Arguments
+* `name` `String` or `Regex` The name or pattern to search for
+
+#### Description
+Returns a sequence of all GameObjects named `name`.
+
+#### Examples
+```clojure
+(objects-named "Main Camera")
+;; (#unity/GameObject -1066)
+```
+
+```clojure
+(objects-named "Does Not Exist")
+;; ()
+```
+
+```clojure
+(do (dotimes [_ 4] 
+      (create-primitive :cube))
+    (objects-named #"Cube.*"))
+;; (#unity/GameObject -2002 #unity/GameObject -1992 #unity/GameObject -1982 #unity/GameObject -1972)
+```
+
 ## objects-tagged
+#### Syntax
+`(objects-tagged tag)`
+
+#### Arguments
+* `tag` `String` The tag to search for. Must be registered in the [Unity Tag Manager][tagman].
+
+#### Description
+Returns an array of active GameObjects tagged `tag`. Returns empty array if no `GameObject` was found. If `tag` is not registered with the [Unity Tag Manager][tagman] an exception will be thrown.
+
+#### Examples
+```clojure
+(objects-tagged "MainCamera")
+;; (#unity/GameObject -1066)
+```
+
+```clojure
+(objects-tagged "Finish")
+;; ()
+```
+
+```clojure
+(type (objects-tagged "Finish"))
+;; UnityEngine.GameObject[]
+```
+
 ## objects-typed
+#### Syntax
+`(objects-typed type)`
+
+#### Arguments
+* `type` `System.Type` The type to search for
+
+#### Description
+Returns an array of all active objects of Type `type`. The order is consistent but undefined. Wraps `UnityEngine.Object/FindObjectsOfType`.
+
+#### Examples
+```clojure
+(objects-typed UnityEngine.Camera)
+;; (#unity/Camera -1070)
+```
+
+```clojure
+(objects-typed UnityEngine.Light)
+;; (#unity/Light -1082)
+```
+
+```clojure
+(objects-typed UnityEngine.GameObject)
+;; (#unity/GameObject -1078 #unity/GameObject -1066)
+```
+
+```clojure
+(objects-typed UnityEngine.Component)
+;; (#unity/Light -1082 #unity/Transform -1080 #unity/AudioListener -1076 #unity/FlareLayer -1074 #unity/GUILayer -1072 #unity/Camera -1070 #unity/Transform -1068)
+```
+
+```clojure
+(objects-typed UnityEngine.BoxCollider)
+;; ()
+```
+
 ## object-tagged
+#### Syntax
+`(object-tagged tag)`
+
+#### Arguments
+* `tag` `String` The tag to search for. Must be registered in the [Unity Tag Manager][tagman].
+
+#### Description
+Returns the first active `GameObject` tagged `tag` or `nil` if nothing is found. If `tag` is not registered with the [Unity Tag Manager][tagman] an exception will be thrown. Wraps `UnityEngine.GameObject/FindWithTag`.
+
+#### Examples
+```clojure
+(object-tagged "MainCamera")
+;; #unity/GameObject -1066
+```
+
+```clojure
+(object-tagged "Finish")
+;; nil
+```
+
+
 ## object-typed
+#### Syntax
+`(object-typed type)`
+
+#### Arguments
+* `type` `System.Type` The type to search for
+
+#### Description
+Returns the first active object of Type `type`. The object selected seems to be the first object in the array returned by `objects-typed`. Wraps `UnityEngine.Object/FindObjectOfType`.
+
+#### Examples
+```clojure
+(object-typed UnityEngine.Camera)
+;; #unity/Camera -1070
+```
+
+```clojure
+(object-typed UnityEngine.Light)
+;; #unity/Light -1082
+```
+
+```clojure
+(object-typed UnityEngine.GameObject)
+;; #unity/GameObject -1078
+```
+
+```clojure
+(object-typed UnityEngine.Component)
+;; #unity/Light -1082
+```
+
+```clojure
+(object-typed UnityEngine.BoxCollider)
+;; nil
+```
 
 ## obj-nil
 
@@ -321,3 +483,6 @@ The object that contains `obj`, or `nil` if it is at the top of the hierarchy
 ## update-state!
 ## with-cmpt
 ## with-gobj
+
+
+[tagman]: https://docs.unity3d.com/Manual/class-TagManager.html
