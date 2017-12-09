@@ -1,10 +1,10 @@
-The basic Arcadia workflow is:
+These steps will guide you through the procedure of creating a new Unity project with Arcadia enabled. If you've never downloaded Arcadia before, this guide is for you.
+
+Getting started with Arcadia involves three steps:
 
 1. [Start a Unity project](#unity-projects)
 2. [Configure Unity to work with Arcadia](#unity-configuration)
 3. [Clone the Arcadia repository into project](#cloning-arcadia)
-4. [Connect to the REPL](#livecoding-and-the-repl)
-5. [Write a game, library, etc](#programming-in-arcadia)
 
 ### Unity Projects
 
@@ -73,3 +73,7 @@ Switch back into Unity. It is normal for it to take a moment to load all the new
 To confirm Arcadia's installation, check your Unity console. If it is not open, select from the main menu Window → Console. There may be errors and warnings, but if it ends with `Starting REPL` and `Arcadia Started!` you should be set.
 
 ![](http://imgur.com/PrWoc0P.png)
+
+### Next Steps
+
+Once Arcadia is up and running in your Unity project what's left is to [start live coding by connecting to the Arcadia REPL](https://github.com/arcadia-unity/Arcadia/wiki/REPL) and [develop your game in Clojure](https://github.com/arcadia-unity/Arcadia/wiki/Programming).
