@@ -13,8 +13,10 @@
   * [VM Restarting](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#vm-restarting)
 * [Configuration](https://github.com/arcadia-unity/Arcadia/wiki/Configuration)
 * [Packages](https://github.com/arcadia-unity/Arcadia/wiki/Packages)
+* [Optimizations](https://github.com/arcadia-unity/Arcadia/wiki/Optimizations)
+  * [Improving Startup Times](https://github.com/arcadia-unity/Arcadia/wiki/Optimizations#improving-startup-times)
+  * [Using MAGIC](https://github.com/arcadia-unity/Arcadia/wiki/Optimizations#using-magic)
 * [Resources](https://github.com/arcadia-unity/Arcadia/wiki/Resources)
-* [Using MAGIC with Arcadia](https://github.com/arcadia-unity/Arcadia/wiki/using-MAGIC-with-Arcadia)
 
 ## API Reference
 * [arcadia.core](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.core) *incomplete*
