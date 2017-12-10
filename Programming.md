@@ -1,0 +1,268 @@
+Arcadia is different from both Unity and Clojure in important ways. Knowledge of both is important, but so is understanding how Arcadia itself works is
+
+#### Hooks and State
+
+Unity will notify GameObjects when particular events occur, such as collisions with other objects or interaction from the user. Methods that listen for these events are called "Messages", and most are listed [here](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html).
+
+In C# Unity development, you specify how to respond to messages by implementing [Component](https://docs.unity3d.com/Manual/CreatingComponents.html) classes implementing message methods, and attaching instances of these classes to GameObjects.
+
+Arcadia provides a simple and consistent associative (key-based) interface into Unity's message system. Users can process the scene graph as data, transparently converting messages and state to Clojure persistent maps and back. Rather than defining static Component classes, Arcadia users associate callback functions (referred to as _hooks_) with GameObjects and Unity message types.
+
+This comprises a system of related functions:
+
+function                            | description
+----------------------------------- | ----------------------------------------------------------------------
+`(hook obj, message-kw, key)`       | Retrieves a message callback (hook) from GameObject obj on a key
+`(hook+ obj, message-kw, key, IFn)` | Sets a message callback on a key
+`(hook- obj, message-kw, key)`      | Removes a message callback on a key
+`(state obj, key)`                  | Retrieves a piece of state from obj on a key
+`(state+ obj, key)`                 | Sets a piece of state on a key
+`(state- obj, key)`                 | Removes a piece of state on a key
+`(update-state obj, key, f & args)` | Updates the state on a key by applying function `f` to it
+`(role obj, key)`                   | Retrieves a map containing all hooks and state on a key
+`(role+ obj, key, role-map)`        | Sets state and multiple hooks on a key
+`(role- obj, key)`                  | Removes state and all hooks on a key
+`(roles obj)`                       | Retrieves mapping from all keys on obj to the role-map for a given key
+`(roles+ obj, roles-map)`           | Sets multiple roles at once (may remove hooks or state)
+
+The hook system is complemented by a type-definition mechanism for high-performance mutable state:
+
+form                                      | description
+----------------------------------------- | --------------------------------------------------------------------------------------
+`(defmutable OrbitState [^float radius])` | Defines mutable type with unboxed primitive field `radius`
+`(snapshot orbit-state)`                  | Retrieves persistent representation of `defmutable`-type instance `orbit-state`
+`(mutable orbit-state-map)`               | Constructs `defmutable`-type instance from persistent representation `orbit-state-map`
+
+`roles` will snapshot any `defmutable`-type instances in a GameObject's state, and `role+` will convert any `defmutable` snapshot data to a corresponding `defmutable` instance. Users can thereby process the scene graph as immutable data without sacrificing imperative performance.
+
+The hook system is fully optional and can coexist with other approaches. If you want to roll your own treatment of the scene graph Arcadia will not get in your way.
+
+```clojure
+(use 'arcadia.core 'arcadia.linear)
+(import '[UnityEngine GameObject Time Mathf Transform])
+
+(defn orbit [^GameObject obj, k]         ; Takes the GameObject and the key this function was attached with
+  (let [{:keys [:radius]} (state obj k)] ; Looks up the piece of state corresponding to the key `k`
+    (with-cmpt obj [tr Transform]
+      (set! (. tr position)
+        (v3 (* radius (Mathf/Cos Time/realtimeSinceStartup))
+            0
+            (* radius (Mathf/Sin Time/realtimeSinceStartup)))))))
+
+(let [gobj (create-primitive :cube "Orbiter")]
+  (state+ gobj :orbit {:radius 5})          ; set up state
+  (hook+ gobj :fixed-update :orbit #'orbit) ; set up message callback (hook)
+  )
+```
+
+The role system can abbreviate this and treat it as data:
+
+```clojure
+(let [gobj (create-primitive :cube "Orbiter")]
+  (role+ gobj :orbit
+    {:state {:radius 5}
+     :fixed-update #'orbit}))
+```
+
+`role+` is intended to emulate `assoc` with the GameObject in the place of a map, and will therefore _replace_ any hooks and state already on the GameObject at the specified key.
+
+```clojure
+(defn orbit-collide [obj1 obj2 k]
+  (UnityEngine.Debug/Log "a collision!"))
+
+;; We'll start by setting up a role.
+(role+ (object-named "Orbiter") :orbit
+  {:state {:radius 5},
+   :fixed-update #'orbit
+   :on-collision-enter #'orbit-collide})
+
+(role (object-named "Orbiter") :orbit)
+
+;; =>
+;; {:state {:radius 5},
+;;  :fixed-update #'orbit
+;;  :on-collision-enter #'orbit-collide}
+
+(defn other-orbit-collide [obj1 obj2 k]
+  (UnityEngine.Debug/Log "another collision!"))
+
+;; If we call `role+` again with the same key but a different map of
+;; hooks and state, it will:
+;; - reset hooks and state to the specified values
+;; - remove any existing hooks or state not specified
+(role+ (object-named "Orbiter") :orbit
+  {:state {:radius 8},
+   :on-collision-enter #'other-orbit-collide})
+
+(role (object-named "Orbiter") :orbit)
+
+;; =>
+;; {:state {:radius 8},
+;;  :on-collision-enter #'other-orbit-collide}
+
+;; Note that the :fixed-update hook has been removed.
+```
+
+Attached state and roles can then be retrieved as persistent maps using `role`:
+
+```clojure
+  (role (object-named "Orbiter") :orbit)
+
+  ;; =>
+  ;; {:state {:radius 5},
+  ;;  :fixed-update #'user/orbit}
+```
+
+Multiple callbacks and pieces of state may be attached in this manner.
+
+```clojure
+;; ...
+(defn bobble [^GameObject obj, k] ; Takes the GameObject and the key this function was attached with
+  (let [{:keys [:amplitude]} (state obj k)] ; Looks up the piece of state corresponding to the key `k`
+    (with-cmpt obj [tr Transform]
+      (set! (. tr position)
+        (v3 (.. tr position x)
+            (* amplitude (Mathf/Cos Time/realtimeSinceStartup))
+            (.. tr position y))))))
+
+(let [gobj (create-primitive :cube "Orbiter")]
+  (state+ gobj :orbit {:radius 5})          ; set up state
+  (hook+ gobj :fixed-update :orbit #'orbit) ; set up the hook
+  (state+ gobj :bobble {:amplitude 5})      ; set up another piece of state
+  (hook+ gobj :fixed-update #'bobble)       ; set up another hook
+  )
+```
+
+All keys can be accessed and managed at once using `roles` and `roles+`.
+
+`roles` bundles up all the keys, hooks, and state into a map with the hook or state keys as its keys, and maps suitable for use in `role+` as its values.
+
+```clojure
+  (roles (object-named "Orbiter"))
+
+  ;; =>
+  ;; {:orbit {:state {:radius 5},
+  ;;          :fixed-update #'orbit},
+  ;;  :bobble {:state {:amplitude 5},
+  ;;           :fixed-update #'bobble}}
+```
+
+`roles+` attaches a bundle of keys, hooks, and state, such as might be returned by `roles`, to the scene graph.
+
+```clojure
+  (roles+ (object-named "Orbiter")
+    {:orbit {:state {:radius 5},
+             :fixed-update #'orbit},
+     :bobble {:state {:amplitude 5},
+              :fixed-update #'bobble}})
+```
+
+##### Why use Vars rather than functions?
+
+While anonymous `fn` functions can be used as hook callbacks, Vars are greatly preferred because they can be serialized. Any data that would be closed over by an anonymous function instance can be stored in the state corresponding to a callback Var.
+
+For example, consider the following function that takes a GameObject and a numeric rate of spin, and starts the GameObject spinning at that rate.
+
+```clojure
+(defn start-spinning [obj, rate]
+  (let [f (fn [obj, _]
+            (with-cmpt obj [tr Transform]
+              (set! (.. tr rotation)
+                (qq* (.. tr rotation)
+                     (aa rate 0 1 0)))))] ; uses `rate` to set degrees spun per frame
+    (role+ obj ::gyrate
+      {:update f})))
+```
+
+Here we attach an anonymous `fn` to `obj` as the `:update` hook. Anonymous `fn`'s cannot serialize, therefore this GameObject cannot serialize, greatly limiting its role in our scene.
+
+We can solve this problem by boosting the `:update` hook into a top-level named function, and storing `rate` in the state:
+
+```clojure
+(defn spin [obj, k]
+  (let [{:keys [rate]} (state obj k)] ; retrieve rate of spinning from state
+    (with-cmpt obj [tr Transform]
+      (set! (.. tr rotation)
+        (qq* (.. tr rotation)
+             (aa rate 0 1 0))))))
+
+(defn start-spinning [obj, rate]
+ (role+ obj ::gyrate
+   {:update #'spin        ; attach the Var #'spin as an update hook
+    :state {:rate rate}}) ; store rate of spinning in state
+ )
+```
+
+This arrangement will serialize correctly.
+
+##### Hooks, Serialization and Namespaces
+
+Hooks attached to a GameObject are stored and managed by instances of [ArcadiaBehaviour](https://github.com/arcadia-unity/Arcadia/blob/develop/Components/ArcadiaBehaviour.cs) components.
+
+When the ArcadiaBehaviour instance is [serialized](https://docs.unity3d.com/Manual/script-Serialization.html), the hooks and their keys are converted into an [edn](https://github.com/edn-format/edn) string. Upon deserialization, any Vars attached as hooks are [interned](https://clojuredocs.org/clojure.core/intern), but their corresponding namespace is not immediately [`require`'d](https://clojuredocs.org/clojure.core/require). If a referenced user namespace includes definitions or logic that assume the existence of certain elements in the scene graph, for example, or use methods forbidden during deserialization such as [`UnityEngine.Object/Find`](https://docs.unity3d.com/ScriptReference/GameObject.Find.html), we want to delay loading them. The situation is similar to that motivating [`window.onload`](https://developer.mozilla.org/en-US/docs/Web/API/GlobalEventHandlers/onload) in frontend Javascript.
+
+The namespace corresponding to a deserialized Var is `required` once for whichever of the following happens first:
+
+- The [`Awake`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Awake.html) method of the `ArcadiaBehaviour` instance is called.
+- The particular message method of the `ArcadiaBehaviour` instance is called -- ie, for an instance of the derived [`FixedUpdateHook.cs`](https://github.com/arcadia-unity/Arcadia/blob/develop/Components/FixedUpdateHook.cs) class, when the `FixedUpdate` method is first called.
+
+Remember `require` in Clojure by default will _not_ run the code, including definitions, in a given namespace if that namespace has already been `require`'d. It is therefore safe to call `require` multiple times on the same namespace.
+
+##### Entry Point
+
+Clojure developers often look for a "main" function or an "entry point" that they can use to kick off their code. Unity does not have such a thing. _All_ code at runtime is triggered through Messages, meaning _all code at runtime is triggered by Components attached to GameObjects_. If your game logic would benefit from an entry point, you will have to add an empty GameObject to the scene with a `:start` hook associated with the function you want to run at startup.
+
+##### Workflow
+
+For hooks that serialize and persist, writing code to a file is crucial. At the same time, the UI for adding hooks is not finished yet, so the REPL is still needed. A good workflow is the following:
+
+1. Start a Clojure file in `Assets` following Clojure folder naming conventions (e.g. `Assets/game/core.clj`)
+2. Give the file a namespace form as usual with any `require`s you need (e.g. `(ns game.core (:require arcadia.core))`)
+3. Define a function in that file that you want to use as a hook (e.g. `(defn rotate [gameobject] (.. gameobject transform (Rotate 0 1 0)))`)
+4. Save the file
+5. In the REPL, require the namespace and use `arcadia.core` (e.g. `(require 'game.core) (use 'arcadia.core)`)
+6. In the REPL, attach the var refering to the function to a GameObject as a hook (e.g. `(hook+ (object-named "Main Camera") :update #'game.core/rotate)`)
+7. Save the scene
+8. The GameObject will `require` the namespace associated with the var and lookup the function so that it can be invoked whenever unity sends its message. Hooks require the namespace of their associated vars once, either when their message is first called or on `Awake`, whichever comes first.
+
+#### Clojure CLR
+
+Most Clojure programmers are familiar with the JVM-based version of the language, but Arcadia does not use that. Instead, it is built on the [official port to the Common Language Runtime](https://github.com/clojure/clojure-clr) that [David Miller](https://github.com/dmiller) maintains. We maintain [our own fork](https://github.com/arcadia-unity/clojure-clr) of the compiler so that we can introduce Unity specific fixes.
+
+As an Arcadia programmer you should be aware of the differences between ClojureCLR and ClojureJVM, and the [ClojureCLR wiki](https://github.com/clojure/clojure-clr/wiki) is a good place to start, in particular the pages on [interop](https://github.com/clojure/clojure-clr/wiki/Basic-CLR-interop) and [types](https://github.com/clojure/clojure-clr/wiki/Specifying-types).
+
+#### Unity Interop
+
+Arcadia does not go out of its way to "wrap" the Unity API in Clojure functions. Instead, a lot of Arcadia programming bottoms out in interoperating directly with Unity. For a function to point the camera at a point in space could look like
+
+```clojure
+(defn point-camera [p]
+  (.. Camera/main transform (LookAt p)))
+```
+
+This uses Clojure's [dot special form](http://clojure.org/reference/java_interop#_the_dot_special_form) to access the static [`main`](https://docs.unity3d.com/ScriptReference/Camera-main.html) field of the [`Camera`](https://docs.unity3d.com/ScriptReference/Camera.html) class, which is a `Camera` instance and has a [`transform`](https://docs.unity3d.com/ScriptReference/Component-transform.html) property of type [`Transform`](https://docs.unity3d.com/ScriptReference/Transform.html) that has a [`LookAt`](https://docs.unity3d.com/ScriptReference/Transform.LookAt.html) method that takes a [`Vector3`](https://docs.unity3d.com/ScriptReference/Vector3.html). It is the equivalent of `Camera.main.transform.LookAt(p)` in C#.
+
+Unity is a highly mutable, stateful system. The above function will mutate the main camera's rotation to look at the new point. Furthermore, the reference to `Camera/main` could be changed by some other bit of code. Unity's API is single-threaded by design, so memory corruption is avoided. Your own Clojure code can still be be as functional and multi-threaded as you like, but keep in mind that talking to Unity side effecting and impure.
+
+There are parts of the Unity API that we have wrapped in Clojure functions, however. These are usually very commonly used methods that would be clumsy to use without wrapping, or would benefit from protocolization. The scope of what does and does not get wrapped is an on going design exercise of the framework, but in general we plan to be conservative about how much of our own ideas we impose on top of the Unity API.
+
+#### Multithreading
+
+While the Unity scene graph API is ostensibly single threaded, the Mono VM it runs on is not. This means you can write multithreaded Clojure code in all its functional glory, provided that you do not call Unity scene graph methods off the main thread (they will throw an exception).
+
+Note that not all types in the UnityEngine namespace need to be used from the main thread. Value types such as Vector3 are usable anywhere, for example.
+
+To trigger behavior restricted to the main thread from other threads, consider implementing a callback queue driven by the [Update Monobehaviour method](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html) of a component in the scene graph, or an [EditorApplication.update](https://docs.unity3d.com/ScriptReference/EditorApplication-update.html) delegate for edit-mode operations. An example of the latter can be found in the (internal, unstable) Arcadia namespace [arcadia.internal.editor-callbacks](https://github.com/arcadia-unity/Arcadia/blob/develop/Source/arcadia/internal/editor_callbacks.clj).
+
+#### Namespace Roots
+
+The `Assets` folder is the root of your namespaces. So a file at `Assets/game/logic/hard_ai.clj` should correspond to the namespace `game.logic.hard-ai`. Arcadia internally manages other namespace roots as well for its own operation, but `Assets` is where your own logic should go.
+
+#### VM Restarting
+
+Unity will restart the Mono VM at specific times
+
+- Whenever the editor compiles a file (e.g. when a `.cs` file under `Assets` is updated or a new `.dll` file is added)
+- Whenever the editor enters play mode
+
+When this happens, any state you had set up in the REPL will be lost and you will have to re-`require` any namespaces you were working with. This is a deep part of Unity's architecture and not something we can meaningfully affect.
