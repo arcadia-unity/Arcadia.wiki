@@ -17,6 +17,7 @@
   * [Improving Startup Times](https://github.com/arcadia-unity/Arcadia/wiki/Optimizations#improving-startup-times)
   * [Using MAGIC](https://github.com/arcadia-unity/Arcadia/wiki/Optimizations#using-magic)
 * [Resources](https://github.com/arcadia-unity/Arcadia/wiki/Resources)
+* [FAQ from Gitter](https://github.com/arcadia-unity/Arcadia/wiki/FAQ-from-gitter)
 
 ## API Reference
 * [arcadia.core](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.core) *incomplete*
