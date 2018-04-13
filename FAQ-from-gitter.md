@@ -1,10 +1,14 @@
 Answers to basic questions from https://gitter.im/arcadia-unity/Arcadia
 
 - [Q: Is it okay to use regular old atom's to store state on the top level of a namespace? When Should I use ArcadiaState?](#q-is-it-okay-to-use-regular-old-atoms-to-store-state-on-the-top-level-of-a-namespace-when-should-i-use-arcadiastate)
+- [Q: Can I draw Gizmos from the REPL?  I'm getting an error about not being in OnSceneDraw...](#q-can-i-draw-gizmos-from-the-repl-i-m-getting-an-error-about-not-being-in-onscenedraw)
 - [Q: Why is my build not working?](#q-why-is-my-build-not-working)
 
 ### Q: Is it okay to use regular old atoms to store state on the top level of a namespace? When Should I use ArcadiaState?
 A: (from selfsame)  I guess [ArcadiaState's] main feature is the association to a single game object. I'll use normal atoms for any global stuff, and ArcadiaState for :hp etc.
+
+### Q: Can I draw Gizmos from the REPL?  I'm getting an error about not being in OnSceneDraw...
+A: No, you need to draw them from within [hooks](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#hooks-and-state)
 
 ### Q: Why is my build not working?
 
