@@ -8,7 +8,9 @@ Answers to basic questions from https://gitter.im/arcadia-unity/Arcadia
 A: (from selfsame)  I guess [ArcadiaState's] main feature is the association to a single game object. I'll use normal atoms for any global stuff, and ArcadiaState for :hp etc.
 
 ### Q: Can I draw Gizmos from the REPL?  I'm getting an error about not being in OnSceneDraw...
-A: No, you need to draw them from within [hooks](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#hooks-and-state)
+A: No, you need to draw them from within a `:on-draw-gizmos` [hook](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#hooks-and-state)
+
+Another option is to use `UnityEngine.Debug/Drawline`.
 
 ### Q: Why is my build not working?
 
