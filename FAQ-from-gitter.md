@@ -2,7 +2,7 @@
 
 Answers to basic questions from https://gitter.im/arcadia-unity/Arcadia
 
-- [Q: Is it okay to use regular old atom's to store state on the top level of a namespace? When Should I use ArcadiaState?](#q-is-it-okay-to-use-regular-old-atoms-to-store-state-on-the-top-level-of-a-namespace--when-should-i-use-arcadiastate)
+- [Q: Is it okay to use regular old atom's to store state on the top level of a namespace? When Should I use ArcadiaState?](#q-is-it-okay-to-use-regular-old-atoms-to-store-state-on-the-top-level-of-a-namespace-when-should-i-use-arcadiastate)
 - [Q: Why is my build not working?](#q-why-is-my-build-not-working)
 
 ### Q: Is it okay to use regular old atoms to store state on the top level of a namespace? When Should I use ArcadiaState?
