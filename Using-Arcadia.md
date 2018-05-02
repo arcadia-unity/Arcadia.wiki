@@ -22,7 +22,7 @@ function                            | description
 `(role obj, key)`                   | Retrieves a map containing all hooks and state on a key
 `(role+ obj, key, role-map)`        | Sets state and multiple hooks on a key
 `(role- obj, key)`                  | Removes state and all hooks on a key
-`(roles obj)`                       | Retrieves mapping from all keys on obj to the role-map for a given key
+`(roles obj)`                       | Retrieves mapping from all keys on obj to the role-map for a given obj
 `(roles+ obj, roles-map)`           | Sets multiple roles at once (may remove hooks or state)
 
 The hook system is complemented by a type-definition mechanism for high-performance mutable state:
