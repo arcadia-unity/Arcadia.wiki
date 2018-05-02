@@ -16,7 +16,7 @@ function                            | description
 `(hook+ obj, message-kw, key, IFn)` | Sets a message callback on a key
 `(hook- obj, message-kw, key)`      | Removes a message callback on a key
 `(state obj, key)`                  | Retrieves a piece of state from obj on a key
-`(state+ obj, key)`                 | Sets a piece of state on a key
+`(state+ obj, key, state-map)`      | Sets a piece of state on a key
 `(state- obj, key)`                 | Removes a piece of state on a key
 `(update-state obj, key, f & args)` | Updates the state on a key by applying function `f` to it
 `(role obj, key)`                   | Retrieves a map containing all hooks and state on a key
