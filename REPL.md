@@ -27,7 +27,7 @@ They both do the same thing, though the node REPL is somewhat more robust. Use w
 
 #### Under the Hood
 
-Arcadia includes two REPLs, the standard TCP Clojure socket REPL provided by the `clojure.core.server` namespace listening on port 5656, and a custom UDP socket REPL listening on port 11211\. _It does not use nREPL_, so tools expecting an nREPL endpoint (e.g. [cider](https://github.com/clojure-emacs/cider)) will not work.
+Arcadia includes two REPLs, the standard TCP Clojure socket REPL provided by the `clojure.core.server` namespace listening on port 5555, and a custom UDP socket REPL listening on port 11211\. _It does not use nREPL_, so tools expecting an nREPL endpoint (e.g. [cider](https://github.com/clojure-emacs/cider)) will not work.
 
 The protocol of the UDP REPL aims to be straightforward:
 
