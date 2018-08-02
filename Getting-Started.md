@@ -38,14 +38,6 @@ Unity uses an older version of .NET by default that they call "3.5 Equivalent" w
 
 ![](https://i.imgur.com/znhOWEz.png)
 
-#### Running in the Background
-
-Unity will stop executing code if its application does not have focus. This is an optimization that gets in the way of live coding, where having Unity in the background while you send code to it from your editor is typical. To change this, in the Player inspector locate Resolution and Presentation → Run in Background and make sure the box is checked.
-
-![](http://imgur.com/XmjGkAe.png)
-
-Unity is now ready for Arcadia.
-
 ### Cloning Arcadia
 
 As Arcadia has not been released, the only way to use it at the moment is by cloning the git repository. In the future, Arcadia builds will be available from the Unity Asset store, but the repository cloning path will remain useful for developers who need the most bleeding edge features and fixes.
