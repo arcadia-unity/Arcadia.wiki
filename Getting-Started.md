@@ -10,7 +10,7 @@ Getting started with Arcadia involves three steps:
 
 _These steps are not Arcadia specific._
 
-Arcadia is installed on a per-project basis. It is developed and tested Unity against 2017.2.x
+Arcadia is installed on a per-project basis. It is developed and tested Unity against 2018.1.x
 
 Launch Unity and select _NEW_ to start a new project
 
