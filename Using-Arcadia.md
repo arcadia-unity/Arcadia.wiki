@@ -218,7 +218,7 @@ For hooks that serialize and persist, writing code to a file is crucial. At the 
 
 1. Start a Clojure file in `Assets` following Clojure folder naming conventions (e.g. `Assets/game/core.clj`)
 2. Give the file a namespace form as usual with any `require`s you need (e.g. `(ns game.core (:require arcadia.core))`)
-3. Define a function in that file that you want to use as a hook (e.g. `(defn rotate [gameobject] (.. gameobject transform (Rotate 0 1 0)))`)
+3. Define a function in that file that you want to use as a hook (e.g. `(defn rotate [gameobject] (.. gameobject transform (Rotate 0 1 0)))`) (note that the function must work with the update-hook, so you can't use a function with 0 parameters)
 4. Save the file
 5. In the REPL, require the namespace and use `arcadia.core` (e.g. `(require 'game.core) (use 'arcadia.core)`)
 6. In the REPL, attach the var refering to the function to a GameObject as a hook (e.g. `(hook+ (object-named "Main Camera") :update #'game.core/rotate)`)
