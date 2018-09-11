@@ -26,6 +26,10 @@
 * https://github.com/selfsame/tween
 * https://github.com/selfsame/hard
 
+## Arcadia Frameworks
+
+* https://github.com/flybot-sg/Pastoral
+
 ## Arcadia Projects
 
 * https://github.com/LispEngineer/aiband
