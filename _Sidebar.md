@@ -18,6 +18,7 @@
   * [Using MAGIC](https://github.com/arcadia-unity/Arcadia/wiki/Optimizations#using-magic)
 * [Resources](https://github.com/arcadia-unity/Arcadia/wiki/Resources)
 * [FAQ from Gitter](https://github.com/arcadia-unity/Arcadia/wiki/FAQ-from-gitter)
+* [Debugging](https://github.com/arcadia-unity/Arcadia/wiki/Debugging)
 
 ## API Reference
 * [arcadia.core](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.core) *incomplete*
