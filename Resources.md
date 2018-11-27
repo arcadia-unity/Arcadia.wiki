@@ -18,7 +18,8 @@
 * https://github.com/LispEngineer/arcadia-hw
 * **circle-train** (Super Hexagon clone in arcadia) 
   * https://www.youtube.com/watch?v=dTYSGgldhJg part 1 - 1hr 
-  * https://www.youtube.com/watch?v=2g50JwPpbKE part 2 - 1hr 
+  * https://www.youtube.com/watch?v=2g50JwPpbKE part 2 - 1hr
+* https://github.com/Saikyun/arcadia-network-example
 
 ## Libraries
 * https://github.com/selfsame/core.logic
