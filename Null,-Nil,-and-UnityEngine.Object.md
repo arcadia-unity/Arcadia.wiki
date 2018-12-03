@@ -7,6 +7,19 @@ x == y
 may well evaluate to a different value depending on how `x` and `y` are type annotated, even for the same runtime values of `x` and `y`. In other words, it is an inherently static feature of C#, which presents some awkwardness for a dynamic language like Clojure.
 
 Unity uses operator overloading to emulate the behavior of `null` for destroyed `UnityEngine.Object` instances. Say `x` is, in fact, a `GameObject` instance (a subclass of `UnityEngine.Object`):
+
 ```C#
+GameObject x = new GameObject();
+```
+
+If x has _not_ been destroyed, the following will evaluate to `false`, and if it _has_ been destroyed, to `true`:
 
 ```
+x == null;
+```
+
+This behavior and its drawbacks are described in more detail [here](https://blogs.unity3d.com/2014/05/16/custom-operator-should-we-keep-it/). According to the same blog post, 
+
+> ...if we were building our API from scratch, we would have chosen not to do a custom null check, but instead have a myObject.destroyed property you can use to check if the object is dead or not
+
+Unfortunately, we seem to be stuck with this behavior. Arcadia 
