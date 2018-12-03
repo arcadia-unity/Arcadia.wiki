@@ -14,12 +14,27 @@ GameObject x = new GameObject();
 
 If x has _not_ been destroyed, the following will evaluate to `false`, and if it _has_ been destroyed, to `true`:
 
+```C#
+x == null
 ```
-x == null;
+
+However, the following will evaluate to `false` regardless of whether `x` has been destroyed or not:
+
+```C#
+(System.Object x) == null
 ```
 
 This behavior and its drawbacks are described in more detail [here](https://blogs.unity3d.com/2014/05/16/custom-operator-should-we-keep-it/). According to the same blog post, 
 
 > ...if we were building our API from scratch, we would have chosen not to do a custom null check, but instead have a myObject.destroyed property you can use to check if the object is dead or not
 
-Unfortunately, we seem to be stuck with this behavior. Arcadia 
+Unfortunately, we seem to be stuck with this behavior.
+
+`nil` is a very important value in Clojure. Clojure does not respect Unity's "fake" null behavior. For any runtime value `x` that is, in fact, a UnityEngine.Object, rather than `nil`, the Clojure code
+```clojure
+(nil? x)
+```
+will evaluate to `false`. 
+
+Arcadia introduces `arcadia.core/null?` and `arcadia.core/null->nil` to bridge these two systems. 
+
