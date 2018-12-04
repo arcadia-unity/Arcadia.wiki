@@ -7,25 +7,42 @@ One of Arcadia's most exciting features is it's ability to livecode Unity. This 
 
 The evaluated code can be as large as a whole file, or as small as an individual expression. The REPL is used to incrementally sculpt your game while developing it, to query the state of things while debugging, to put on livecoding performances, and much more.
 
-#### Editor Integration
+Arcadia includes two REPL servers: [Clojure's standard socket server](https://clojure.org/reference/repl_and_main#_launching_a_socket_server) provided by the `clojure.core.server` namespace listening on port 5555, and a basic implementation of an [nREPL server](https://nrepl.xyz/nrepl/index.html) listening on port 9999. The socket server is simple and easy to integrate into new environments while nREPL is somewhat more involved but has more tooling built for it in the Clojure ecosystem.
 
-Code is sent to the Arcadia REPL over a TCP or UDP network socket from your editor, and Arcadia becomes most powerful when the REPL is seamlessly integrated into your development workflow. This is an area we are actively working on and has not settled down completely. We currently have a number of solutions, and you find what works best for you, your workflow, your editor, and your OS.
+The nREPL current implementation is very basic and only supports evaluation, so the IDE-like features of e.g. [cider](https://github.com/clojure-emacs/cider) will not work. Furthermore, Arcadia's breakpoint system currently only works with the socket server REPL and not nREPL.
+
+#### Editor Integration
 
 ##### Emacs
 
+_this is out of date_
+
 [Emacs support](https://github.com/arcadia-unity/arcadia-dot-el) uses the included Ruby and Node REPL clients.
 
-##### SublimeText
+##### Atom
 
-Our [current SumblimeText 3 support](https://github.com/nasser/socket) is not in the Sublime Package Control yet, but can be cloned by following the instructions in the linked repository.
+Arcadia's nREPL implementation is usable from [proto-repl](https://atom.io/packages/proto-repl). 
+
+1. Install the [`proto-repl`](https://atom.io/packages/proto-repl) and [`ink`](https://atom.io/packages/ink) packages.
+2. In the `proto-repl` settings, uncheck Enable Completions and Refresh On Repl Start. These do not work with Arcadia yet.
+3. Restart Atom for the changes to take effect
+4. Connect to Arcadia with the `Proto Repl: Remote Nrepl Connection` command, using 9999 as the port.
 
 ##### Command Line
 
-We include two REPL clients `Editor/repl-client.rb` and `Editor/repl-client.javascript`. Running these from the command line via `ruby` or `node` will connect you to a listening Arcadia REPL and present you with a prompt at where you can evaluate code. Any editor that has facilities for interactive command line script integration can use these, too. You will need [Node.js](https://nodejs.org) or [Ruby](https://www.ruby-lang.org) installed to use these scripts (Ruby is installed by default on OSX).
+In the absence of an editor the socket server REPL is usable from the command line via telnet
 
-They both do the same thing, though the node REPL is somewhat more robust. Use whichever works best for you.
+```
+$ telnet localhost 5555
+Trying ::1...
+Connected to localhost.
+Escape character is '^]'.
+user=>
+```
 
 #### Under the Hood
+
+_this is out of date_
 
 Arcadia includes two REPLs, the standard TCP Clojure socket REPL provided by the `clojure.core.server` namespace listening on port 5555, and a custom UDP socket REPL listening on port 11211\. _It does not use nREPL_, so tools expecting an nREPL endpoint (e.g. [cider](https://github.com/clojure-emacs/cider)) will not work.
 
@@ -38,6 +55,8 @@ The protocol of the UDP REPL aims to be straightforward:
 5. The results of the evaluation are sent back over the socket
 
 ##### The Two REPLs
+
+_this is out of date_
 
 The presence of two REPLs is the result of history and resources. Arcadia predates the Clojure `clojure.core.server` implementation, so we've had a UDP REPL solution since the very beginning. UDP is an attractive approach because it is not *connection oriented*, meaning each REPL interaction is self-contained and no long-term connection to Unity is maintained by your editor. This avoid complications that arise when Unity restarts the Mono VM to compile new files or enter play mode. The trade off is that UDP message size is limited, and that size limit varies on different platforms. Trying to print out especially large results will result in a `Message too long` exception that can be problematic.
 
