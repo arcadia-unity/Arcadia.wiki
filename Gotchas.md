@@ -82,6 +82,8 @@ There is no known workaround.
 
 ## `by-ref` Types Must Match Exactly
 
+Tracked in [#114](https://github.com/arcadia-unity/Arcadia/issues/114)
+
 [`by-ref`](https://github.com/clojure/clojure-clr/wiki/ByRef-and-params) is used to pass arguments by reference in ClojureCLR, similar to the `ref` keyword in `C#`. It is buggy, however. The types must match *exactly* and the compiler will not always correctly flow type the information it has. In the following example [`ToAngleAxis`](https://docs.unity3d.com/ScriptReference/Quaternion.ToAngleAxis.html) uses one normal parameter and two `out` parameters which require `by-ref`.
 
 ```clj
@@ -115,3 +117,31 @@ Unfortunately even type hinting `axis` as `Vector3` will not help. Note that the
 ```
 
 There are no known workarounds, though this does work in MAGIC.
+
+## Coroutines
+
+Tracked in [#98](https://github.com/arcadia-unity/Arcadia/issues/98)
+
+Unity's API makes extensive use of [Coroutines](https://docs.unity3d.com/Manual/Coroutines.html). These are generated in C# using the `yield` keyword. As this is a C# compiler feature and not a feature of the CLR itself, ClojureCLR cannot make use of it directly.
+
+### Workaround: `reify`
+Unity Coroutines compile to `IEnumerator`s, and we can use `reify` to create them as needed.
+
+```clj
+(reify IEnumerator
+  (MoveNext [this]
+            ;; this code will run once every "tick"
+            ;; the value returned here will determine whether to keep running the coroutine or not
+            ;; true -> schedule this coroutine again according to the value returned by get_Current
+            ;; false -> do not schedule this coroutine again, it is finished
+            )
+  (get_Current [this]
+               ;; the value returned here will determine when the next tick is
+               ;; nil -> next frame
+               ;; WaitForSeconds instance -> the number of seconds passed to the constructor
+               ;; WWW instance -> until the resource has downloaded
+               ;; IEnumerator instance -> will be run once that coroutine is finished
+               ))
+```
+
+The final wrinkle is in how they are started. The [`StartCoroutine`](https://docs.unity3d.com/ScriptReference/MonoBehaviour.StartCoroutine.html) method is a member of the `MonoBehaviour` class, which means you need a reference to a Unity script component to run your Coroutines. This component will act as the "root" of the Coroutines, and if it is destroyed they will all stop.
