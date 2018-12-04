@@ -1,4 +1,4 @@
-There are cases where our compiler will generate invalid bytecode or otherwise behaves in surprising ways. Though they are not all bugs, strictly speaking, we [track them as notable bugs](https://github.com/arcadia-unity/Arcadia/labels/notable-bug) and document them here with known workarounds. The planned solution to most of these problems, particularly the ones without known workarounds, is the completion of the [MAGIC compiler].
+There are cases where our compiler will generate invalid bytecode or otherwise behaves in surprising ways. Though they are not all bugs, strictly speaking, we [track them as notable bugs](https://github.com/arcadia-unity/Arcadia/labels/notable-bug) and document them here with known workarounds. The planned solution to most of these problems, particularly the ones without known workarounds, is the completion of the [MAGIC compiler](https://github.com/nasser/magic).
 
 ## Mutation in `deftype` 
 Tracked in [#294](https://github.com/arcadia-unity/Arcadia/issues/294)
