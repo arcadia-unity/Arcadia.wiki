@@ -119,7 +119,9 @@ map value. This map will be merged into the following default map:
 Descriptions of these options follow.
 
 ### `:collapse-invocations`
+
 Default value: `true`
+
 Collapses consecutive stackframes corresponding to internal invocation methods of the same class implementing `clojure.lang.IFn` into a single line. 
 
 Internally, Clojure functions are instances of classes that implement the `clojure.lang.IFn` interface. Invocation is handled by methods such as `invoke`, `invokeStatic`, `doInvoke`, and `applyTo`, depending on context, often called in succession. This can greatly bloat stacktraces, and is rarely informative, since from the user's perspective the details of these internal method calls are usually irrelevant. `:collapse-invocations` will collapse these stackframes into a single line, and (for now) not display any parameters.
