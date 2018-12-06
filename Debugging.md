@@ -2,6 +2,8 @@ Arcadia supports breakpoint debugging via the namespace `arcadia.debug`.
 
 This system supports simultaneous breakpoints on different threads. When the REPL is connected to a breakpoint, it will execute code on the same thread that triggered the breakpoint.
 
+This system does not currently work with our nREPL implementation and is limited to our socket server REPL.
+
 ## `arcadia.debug/break` docs
 The following is just the docstring for `arcadia.debug/break`.
 
