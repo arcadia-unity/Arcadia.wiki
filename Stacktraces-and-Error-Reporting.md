@@ -107,11 +107,11 @@ map value. This map will be merged into the following default map:
 {:collapse-invocations  true,
  :demunge-classnames    true,
  :format                true, ;; if set to false, disables all formatting!
+ :hide-outer-exceptions true,
  :star-ifn              true,
 
  :ditto-classnames      false,
  :hide-ifn-parameters   false,
- :hide-outer-exceptions false,
  :hide-parameters       false,
  :quiet-invocations     false}
 ```
@@ -140,6 +140,12 @@ Default value: `true`
 
 If set to `false`, disables all formatting. `:format` takes precedence over any other options.
 
+### `:hide-outer-exceptions`
+
+Default value: `true`
+
+If set to `true`, only the innermost exception will be displayed.
+
 ### `:star-ifn`
 
 Default value: `true`
@@ -157,12 +163,6 @@ If set to `true`, redundant classname information on successive lines of stacktr
 Default value: `false`
 
 If set to `true`, the parameters of any stackframe the declaring class of which implements `IFn` will be hidden. These parameters will also be hidden if `:collapse-invocations` is `true` or `:hide-parameters` is `true`.
-
-### `:hide-outer-exceptions`
-
-Default value: `false`
-
-If set to `true`, only the innermost exception will be displayed.
 
 ### `:hide-parameters`
 
