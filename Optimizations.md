@@ -1,15 +1,19 @@
 ### Improving Startup Times
 
-Arcadia's startup time can be improved by clicking `Arcadia → Build → Internal Namespaces` menu item. You only need to do this once per project, and each time you update Arcadia from git.
-
-This will compile all of Arcadia's internal namespaces (including Clojure's standard library) into `.clj.dll` files (containing MSIL bytecode) ahead of time. These files can be loaded faster than the `.clj` source code files we currently ship. Otherwise, internal namespaces are compiled every time [the VM is restarted](#vm-restarting), which can slow down your workflow considerably.
+Arcadia's startup time can be improved by clicking `Arcadia → AOT Compile` menu item. The effect that it has is to compile all available Clojure source code into DLL files that can be loaded much faster. You should do this at least once per project to compile all of Arcadia's source. You can use it again as you own code base grows if you notice that startup times are sluggish.
 
 ### Using MAGIC
-The [MAGIC project](https://github.com/nasser/magic) is a Clojure compiler library for the CLR. In some situations, it can generate faster bytecode than standard ClojureCLR, but it is not as complete. Specifically, it tends to do a better job of handling value types and reducing needless allocation.
+The [MAGIC project](https://github.com/nasser/magic) is a Clojure compiler library for the CLR developed and maintained by the Arcadia team. In some situations, it can generate faster bytecode than standard ClojureCLR, but it is not feature-complete yet. Specifically, it tends to do a better job of handling value types and reducing needless allocation.
 
 #### Installation
 
-Add `[nasser/magic "0.0.1-SNAPSHOT"]` to the `:dependencies` in your configuration file.
+You will need to clone the [MAGIC library](https://github.com/nasser/magic) as well as the [MAGE library](https://github.com/nasser/mage) on which it depends into your Assets folder.
+
+```
+cd your/project/Assets
+git clone https://github.com/nasser/mage.git
+git clone https://github.com/nasser/magic.git
+```
 
 #### Usage
 MAGIC's public facing API is in the `magic.api` namespace.
