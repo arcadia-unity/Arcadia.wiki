@@ -256,7 +256,9 @@ To trigger behavior restricted to the main thread from other threads, consider i
 
 #### Namespace Roots
 
-The `Assets` folder is the root of your namespaces. So a file at `Assets/game/logic/hard_ai.clj` should correspond to the namespace `game.logic.hard-ai`. Arcadia internally manages other namespace roots as well for its own operation, but `Assets` is where your own logic should go.
+The `Assets` folder is the root of your namespaces. So a file at `Assets/game/logic/hard_ai.clj` should correspond to the namespace `game.logic.hard-ai`.
+
+In addition to that you can specify additional namespace roots in your `configuration.edn` file using the `:arcadia.compiler/loadpaths` key. It expects a vector of strings that describe paths relative to `Assets` to act as additional namespace roots. These paths take precedence over `Assets` for the purposes of namespace resolution.
 
 #### VM Restarting
 
