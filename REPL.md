@@ -11,15 +11,15 @@ Arcadia includes two REPL servers: [Clojure's standard socket server](https://cl
 
 The nREPL current implementation is very basic and only supports evaluation, so the IDE-like features of e.g. [cider](https://github.com/clojure-emacs/cider) will not work. Furthermore, Arcadia's breakpoint system currently only works with the socket server REPL and not nREPL.
 
-#### Editor Integration
+### Editor Integration
 
-##### Emacs
+#### Emacs
 
 _this is out of date_
 
 [Emacs support](https://github.com/arcadia-unity/arcadia-dot-el) uses the included Ruby and Node REPL clients.
 
-##### Vim
+#### Vim
 
 Arcadia's nREPL implementation is usable from [vim-fireplace](https://github.com/tpope/vim-fireplace)
 
@@ -27,7 +27,7 @@ Arcadia's nREPL implementation is usable from [vim-fireplace](https://github.com
 2. Start editing a Clojure file
 3. Use the `:Connect` command and provide `localhost` as the host and 3722 as the port
 
-##### Atom
+#### Atom
 
 Arcadia's nREPL implementation is usable from [proto-repl](https://atom.io/packages/proto-repl). 
 
@@ -36,7 +36,7 @@ Arcadia's nREPL implementation is usable from [proto-repl](https://atom.io/packa
 3. Restart Atom for the changes to take effect
 4. Connect to Arcadia with the `Proto Repl: Remote Nrepl Connection` command, using 3722 as the port and leaving the host as `localhost` (the default)
 
-##### Command Line
+#### Command Line
 
 In the absence of an editor the socket server REPL is usable from the command line via telnet
 
