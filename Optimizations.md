@@ -29,22 +29,24 @@ At the moment, MAGIC exposes two macros: `defn` and `faster`.
 ### `defn`
 `magic.api/defn` is meant to be a drop in replacement for `clojure.core/defn`. It compiles the function in MAGIC, then creates a Clojure var in the namespace referring to that new function. That var is then invokeable from standard Clojure functions as well as MAGIC compiled functions. Note that invoking a MAGIC-complied function from Clojure code will not be able to preserve type information, and any value type arguments will be boxed. Calling MAGIC-compiled function from other MAGIC-compiled functions avoids this.
 
-```
-(m/defn pow2 [^float n] (* n n))
+```clj
+(m/defn pow2 [^float n]
+  (* n n))
 
-(m/defn sum-pow [^float n] (+ (pow2 n) (pow2 n))
+(m/defn sum-pow [^float n]
+  (+ (pow2 n) (pow2 n))
 ```
 
 ### `faster`
 `magic.api/faster` compiles *arbitrary expressions* in MAGIC. It captures all closed over bindings, so it is useful in situations where you need to use features that MAGIC does not support yet (see below).
 
 ```clj
-(defn bar [n]
+(defn bar [^int n]
   (m/faster (* n n))
 
 (defn qux [n]
-  (let [^long m (map (fn [x] (* x x)) n)] ;; MAGIC cannot do this
-    (m/faster (* m m))))                  ;; but it closes over m
+  (let [^long m (count (filter (fn [x] (> x 20))) n)] ;; MAGIC cannot do this
+    (m/faster (* m m))))                              ;; but it can close over m
 ```
 
 ## Limitations
