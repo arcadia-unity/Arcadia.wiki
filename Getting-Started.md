@@ -28,8 +28,6 @@ You now have a new Unity project, almost ready for Arcadia.
 
 ### Unity Configuration
 
-_We are trying to automate this step, and it may disappear in the future_
-
 By default, Unity is configured in a way that does not allow Arcadia to run well.
 
 #### Mono Runtime
@@ -40,7 +38,7 @@ Unity uses an older version of .NET by default that they call "3.5 Equivalent" w
 
 ### Cloning Arcadia
 
-As Arcadia has not been released, the only way to use it at the moment is by cloning the git repository. In the future, Arcadia builds will be available from the Unity Asset store, but the repository cloning path will remain useful for developers who need the most bleeding edge features and fixes.
+The only way to use it at the moment is by cloning the git repository. In the future, Arcadia builds will be available from the Unity Asset store, but the repository cloning path will remain useful for developers who need the most bleeding edge features and fixes.
 
 Git clients work differently, but the basic task is to
 
@@ -65,6 +63,10 @@ Switch back into Unity. It is normal for it to take a moment to load all the new
 To confirm Arcadia's installation, check your Unity console. If it is not open, select from the main menu Window → Console. There may be errors and warnings, but if it ends with `Starting REPL` and `Arcadia Started!` you should be set.
 
 ![](http://imgur.com/PrWoc0P.png)
+
+### First Compile
+
+From the main menu select Arcadia → AOT Compile to compile all of Arcadia's source code into your project. This will ensure optimal load times.
 
 ### Next Steps
 
