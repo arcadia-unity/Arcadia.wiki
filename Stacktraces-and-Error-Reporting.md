@@ -37,7 +37,7 @@ System.ArithmeticException: Divide by zero
 
 To take another example, say we have the following definitions:
 
-```
+```clj
 (defn f5 [x y z]
   (throw (InvalidOperationException. "Exception from f5")))
 
@@ -103,7 +103,7 @@ System.InvalidOperationException: Exception from f5
 Formatting options are controlled by the `:error-options` key in `Assets/configuration.edn`, which should have a 
 map value. This map will be merged into the following default map:
 
-```
+```clj
 {:collapse-invocations  true,
  :demunge-classnames    true,
  :format                true, ;; if set to false, disables all formatting!
