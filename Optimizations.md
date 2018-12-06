@@ -7,10 +7,11 @@ The [MAGIC project](https://github.com/nasser/magic) is a Clojure compiler libra
 
 #### Installation
 
-You will need to clone the [MAGIC library](https://github.com/nasser/magic) as well as the [MAGE library](https://github.com/nasser/mage) on which it depends into your Assets folder.
+You will need to clone into your Assets folder the [MAGIC library](https://github.com/nasser/magic) as well as the [MAGE](https://github.com/nasser/mage) and [tools.analyzer](https://github.com/clojure/tools.analyzer.git) libraries on which it depends.
 
 ```
 cd your/project/Assets
+git clone https://github.com/clojure/tools.analyzer.git
 git clone https://github.com/nasser/mage.git
 git clone https://github.com/nasser/magic.git
 ```
