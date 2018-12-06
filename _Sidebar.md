@@ -3,7 +3,6 @@
 * [Getting Started](https://github.com/arcadia-unity/Arcadia/wiki/Getting-Started)
 * [Live coding and the REPL](https://github.com/arcadia-unity/Arcadia/wiki/REPL)
   * [Editor Integration](https://github.com/arcadia-unity/Arcadia/wiki/REPL#editor-integration)
-  * [Under the Hood](https://github.com/arcadia-unity/Arcadia/wiki/REPL#under-the-hood)
 * [Using Arcadia](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia)
   * [Hooks and State](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#hooks-and-state)
   * [Clojure CLR](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#clojure-clr)
