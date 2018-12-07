@@ -38,9 +38,11 @@ For example, Unity's [Update event](https://docs.unity3d.com/ScriptReference/Mon
   (object-named "some object")
   :update
   :log-name
-  (fn [go role] ;; go will be the object some object, role will be :log-name
+  (fn [go    ;; the object some object
+       role] ;; :log-name
     (log (.name go))))
 ```
+
 
 The hook system is complemented by a type-definition mechanism for high-performance mutable state:
 
