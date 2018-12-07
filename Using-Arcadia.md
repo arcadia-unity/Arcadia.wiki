@@ -287,7 +287,7 @@ For convenience, there *are* parts of the API that we have wrapped in Clojure fu
 
 #### Multithreading
 
-While the Unity scene graph API is ostensibly single threaded, the Mono VM it runs on is not. This means you can write multithreaded Clojure code without issue provided that you do not call Unity scene graph methods off the main thread. If you do, they will throw an exception. All REPL code run on the main thread and the hook/state system can only be used from the main thread.
+While the Unity scene graph API is ostensibly single threaded, the Mono VM it runs on is not. This means you can write multithreaded Clojure code without issue provided that you do not call Unity scene graph methods off the main thread. If you do, they will throw an exception. REPL code is evaluated on the main thread, and the hook/state system can only be used from the main thread.
 
 Note that not all types in the UnityEngine namespace need to be used from the main thread. Some value types such as `Vector3` are usable anywhere, for example.
 
