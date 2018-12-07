@@ -12,24 +12,24 @@ This comprises a system of related functions:
 
 function                            | description
 ----------------------------------- | ----------------------------------------------------------------------
-`(hook obj, event-kw, key)`       | Retrieves a message callback (hook) from GameObject obj on a key
-`(hook+ obj, event-kw, key, IFn)` | Sets a message callback on a key
-`(hook- obj, event-kw, key)`      | Removes a message callback on a key
-`(state obj, key)`                  | Retrieves a piece of state from obj on a key
-`(state+ obj, key, state-map)`      | Sets a piece of state on a key
-`(state- obj, key)`                 | Removes a piece of state on a key
-`(update-state obj, key, f & args)` | Updates the state on a key by applying function `f` to it
-`(role obj, key)`                   | Retrieves a map containing all hooks and state on a key
-`(role+ obj, key, role-map)`        | Sets state and multiple hooks on a key
-`(role- obj, key)`                  | Removes state and all hooks on a key
+`(hook obj, event-kw, role-kw)`       | Retrieves a message callback (hook) from GameObject obj on a key
+`(hook+ obj, event-kw, role-kw, IFn)` | Sets a message callback on a key
+`(hook- obj, event-kw, role-kw)`      | Removes a message callback on a key
+`(state obj, role-kw)`                  | Retrieves a piece of state from obj on a key
+`(state+ obj, role-kw, state-map)`      | Sets a piece of state on a key
+`(state- obj, role-kw)`                 | Removes a piece of state on a key
+`(update-state obj, role-kw, f & args)` | Updates the state on a key by applying function `f` to it
+`(role obj, role-kw)`                   | Retrieves a map containing all hooks and state on a key
+`(role+ obj, role-kw, role-map)`        | Sets state and multiple hooks on a key
+`(role- obj, role-kw)`                  | Removes state and all hooks on a key
 `(roles obj)`                       | Retrieves mapping from all keys on obj to the role-map for a given obj
 `(roles+ obj, roles-map)`           | Sets multiple roles at once (may remove hooks or state)
 
 Hooks are functions (anything that implements `clojure.lang.IFn`). When their corresponding Unity event fires, they are passed two or more arguments:
 
-1. the GameObject they are attached to
-2. the key
-3. additional arguments depending on the Unity event
+1. The GameObject they are attached to
+2. The `role-kw` keyword that was used when the hook was attached
+3. Additional arguments depending on the Unity event
 
 The hook system is complemented by a type-definition mechanism for high-performance mutable state:
 
