@@ -4,7 +4,7 @@ To determine the final set of configuration settings, Arcadia merges the user-su
 
 Noteworthy configuration options include:
 
-- `:arcadia.compiler/loadpaths`
+- `:source-paths`
 
   Specify paths to Clojure source Arcadia wouldn't pick up on otherwise.
 
