@@ -241,14 +241,28 @@ Clojure developers often look for a "main" function or an "entry point" that the
 
 For hooks that serialize and persist, writing code to a file is crucial. At the same time, the UI for adding hooks is not finished yet, so the REPL is still needed. A good workflow is the following:
 
-1. Start a Clojure file in `Assets` following Clojure folder naming conventions (e.g. `Assets/game/core.clj`)
-2. Give the file a namespace form as usual with any `require`s you need (e.g. `(ns game.core (:require arcadia.core))`)
-3. Define a function in that file that you want to use as a hook (e.g. `(defn rotate [gameobject] (.. gameobject transform (Rotate 0 1 0)))`) (note that the function must work with the update-hook, so you can't use a function with 0 parameters)
-4. Save the file
-5. In the REPL, require the namespace and use `arcadia.core` (e.g. `(require 'game.core) (use 'arcadia.core)`)
-6. In the REPL, attach the var refering to the function to a GameObject as a hook (e.g. `(hook+ (object-named "Main Camera") :update #'game.core/rotate)`)
-7. Save the scene
-8. The GameObject will `require` the namespace associated with the var and lookup the function so that it can be invoked whenever unity sends its message. Hooks require the namespace of their associated vars once, either when their message is first called or on `Awake`, whichever comes first.
+* Start a Clojure file in `Assets` following Clojure folder naming conventions (e.g. `Assets/game/core.clj`)
+* Give the file a namespace form as usual with any `require`s you need
+```clj
+(ns game.core
+  (:use arcadia.core))
+```
+* Define a function in that file that you want to use as a hook
+```clj
+(defn rotate [obj role-key]
+  (.. obj transform (Rotate 0 1 0)))
+```
+* Save the file
+* In the REPL, require the namespace and use `arcadia.core`
+```
+user=> (require 'game.core)
+user=> (use 'arcadia.core)
+```
+* In the REPL, attach the var to a GameObject with the appropriate event keyword
+```
+user=> (hook+ (object-named "Main Camera") :update #'game.core/rotate)`
+```
+* Save the scene
 
 #### ClojureCLR
 
