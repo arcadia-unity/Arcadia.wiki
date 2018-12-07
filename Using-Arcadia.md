@@ -39,7 +39,8 @@ For example, Unity's [Update event](https://docs.unity3d.com/ScriptReference/Mon
     the-object
     :update
     :log-name
-    (fn [go role] ;; `go` will be the `the-object`, `role` will be `:log-name`
+    ;; `obj` will be the `the-object`, `role-key` will be `:log-name`
+    (fn [obj role-key]
       (log (.name go)))))
 ```
 
@@ -51,7 +52,8 @@ Unity's [OnCollisionEnter event](https://docs.unity3d.com/ScriptReference/Collid
     the-object
     :on-collision-enter
     :log-collision
-    (fn [go role collision] ;; `go` will be the `the-object`, `role` will be `:log-collision`, `collision` will be the Collision instance provided by Unity
+    ;; `obj` will be the `the-object`, `role-key` will be `:log-collision`, `collision` will be the Collision instance provided by Unity
+    (fn [obj role-key collision] 
       (log "just bumped into" (.. collision gameObject name)))))
 ```
 
