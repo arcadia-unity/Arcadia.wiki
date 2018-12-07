@@ -15,9 +15,10 @@ The nREPL current implementation is very basic and only supports evaluation, so 
 
 #### Emacs
 
-_this is out of date_
+Arcadia's nREPL implementation usable from [cider](https://github.com/clojure-emacs/cider), though many of the more advanced IDE-like features are not yet supported. 
 
-[Emacs support](https://github.com/arcadia-unity/arcadia-dot-el) uses the included Ruby and Node REPL clients.
+1. [Install cider normally](https://github.com/clojure-emacs/cider#installation)
+2. Follow the instruction to [connect to a running nREPL server](https://github.com/clojure-emacs/cider#connect-to-a-running-nrepl-server), providing `localhost` as the host and 3722 as the port
 
 #### Vim
 
