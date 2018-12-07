@@ -34,13 +34,13 @@ Hooks are functions (anything that implements `clojure.lang.IFn`). When their co
 For example, Unity's [Update event](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html) provides no additional arguments, so an update hook would take two arguments 
 
 ```clj
-(hook+
-  (object-named "some object")
-  :update
-  :log-name
-  (fn [go    ;; the object some object
-       role] ;; :log-name
-    (log (.name go))))
+(let [the-object (new UnityEngine.GameObject "some object")]
+  (hook+
+    the-object
+    :update
+    :log-name
+    (fn [go role] ;; `go` will be the `the-object`, `role` will be `:log-name`
+      (log (.name go)))))
 ```
 
 
