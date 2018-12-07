@@ -2,19 +2,19 @@ Arcadia is different from both Unity and Clojure in important ways. Knowledge of
 
 #### Hooks and State
 
-Unity will notify GameObjects when particular events occur, such as collisions with other objects or interaction from the user. Methods that listen for these events are called "Messages", and most are listed [here](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html).
+Unity will notify GameObjects when particular events occur, such as collisions with other objects or interaction from the user. Most of Unity's events are listed [here](https://docs.unity3d.com/ScriptReference/MonoBehaviour.html).
 
-In C# Unity development, you specify how to respond to messages by implementing [Component](https://docs.unity3d.com/Manual/CreatingComponents.html) classes implementing message methods, and attaching instances of these classes to GameObjects.
+In C# Unity development, you specify how to respond to events by implementing [Component](https://docs.unity3d.com/Manual/CreatingComponents.html) classes implementing event methods, and attaching instances of these classes to GameObjects.
 
-Arcadia provides a simple and consistent associative (key-based) interface into Unity's message system. Users can process the scene graph as data, transparently converting messages and state to Clojure persistent maps and back. Rather than defining static Component classes, Arcadia users associate callback functions (referred to as _hooks_) with GameObjects and Unity message types.
+Arcadia provides a simple and consistent associative (key-based) interface into Unity's event system. Users can process the scene graph as data, transparently converting events and state to Clojure persistent maps and back. Rather than defining Component classes, Arcadia users associate callback functions (referred to as _hooks_) with GameObjects and Unity events.
 
 This comprises a system of related functions:
 
 function                            | description
 ----------------------------------- | ----------------------------------------------------------------------
-`(hook obj, message-kw, key)`       | Retrieves a message callback (hook) from GameObject obj on a key
-`(hook+ obj, message-kw, key, IFn)` | Sets a message callback on a key
-`(hook- obj, message-kw, key)`      | Removes a message callback on a key
+`(hook obj, event-kw, key)`       | Retrieves a message callback (hook) from GameObject obj on a key
+`(hook+ obj, event-kw, key, IFn)` | Sets a message callback on a key
+`(hook- obj, event-kw, key)`      | Removes a message callback on a key
 `(state obj, key)`                  | Retrieves a piece of state from obj on a key
 `(state+ obj, key, state-map)`      | Sets a piece of state on a key
 `(state- obj, key)`                 | Removes a piece of state on a key
@@ -24,6 +24,12 @@ function                            | description
 `(role- obj, key)`                  | Removes state and all hooks on a key
 `(roles obj)`                       | Retrieves mapping from all keys on obj to the role-map for a given obj
 `(roles+ obj, roles-map)`           | Sets multiple roles at once (may remove hooks or state)
+
+Hooks are functions (anything that implements `clojure.lang.IFn`). When their corresponding Unity event fires, they are passed two or more arguments:
+
+1. the GameObject they are attached to
+2. the key
+3. additional arguments depending on the Unity event
 
 The hook system is complemented by a type-definition mechanism for high-performance mutable state:
 
@@ -36,6 +42,8 @@ form                                      | description
 `roles` will snapshot any `defmutable`-type instances in a GameObject's state, and `role+` will convert any `defmutable` snapshot data to a corresponding `defmutable` instance. Users can thereby process the scene graph as immutable data without sacrificing imperative performance.
 
 The hook system is fully optional and can coexist with other approaches. If you want to roll your own treatment of the scene graph Arcadia will not get in your way.
+
+##### Usage Example
 
 ```clojure
 (use 'arcadia.core 'arcadia.linear)
