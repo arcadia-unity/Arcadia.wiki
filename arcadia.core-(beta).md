@@ -1,4 +1,4 @@
-### [`log`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L36) 
+### [`log`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L36) 
 #### Syntax
 `(log & args)`  
 #### Description
@@ -6,7 +6,7 @@ Log message to the [Unity console](https://docs.unity3d.com/Manual/Console.html)
 
 ---
 
-### [`null->nil`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L66) 
+### [`null->nil`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L66) 
 #### Syntax
 `(null->nil x)`  
 #### Description
@@ -17,7 +17,7 @@ Same as `identity`, except if `x` is a null `UnityEngine.Object`,
 
 ---
 
-### [`null?`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L74) 
+### [`null?`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L74) 
 #### Syntax
 `(null? x)`  
 #### Description
@@ -29,7 +29,7 @@ Should `x` be considered `nil`? `(null? x)` will evalute to `true`
 
 ---
 
-### [`instantiate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L88) 
+### [`instantiate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L88) 
 #### Syntax
 `(instantiate original)`  
 `(instantiate original position)`  
@@ -41,7 +41,7 @@ Clones the original object and returns the clone. The clone can
 
 ---
 
-### [`create-primitive`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L106) 
+### [`create-primitive`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L106) 
 #### Syntax
 `(create-primitive prim)`  
 `(create-primitive prim name)`  
@@ -52,7 +52,7 @@ Creates a game object with a primitive mesh renderer and appropriate
 
 ---
 
-### [`destroy`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L126) 
+### [`destroy`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L126) 
 #### Syntax
 `(destroy obj)`  
 `(destroy obj t)`  
@@ -62,7 +62,7 @@ Removes a GameObject, component or asset. When called with `t`, the removal
 
 ---
 
-### [`destroy-immediate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L134) 
+### [`destroy-immediate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L134) 
 #### Syntax
 `(destroy-immediate obj)`  
 #### Description
@@ -71,7 +71,7 @@ Removes a GameObject, component or asset immediately.
 
 ---
 
-### [`retire`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L140) 
+### [`retire`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L140) 
 #### Syntax
 `(retire obj)`  
 #### Description
@@ -79,7 +79,7 @@ If in Play mode, calls Destroy, otherwise calls DestroyImmediate.
 
 ---
 
-### [`object-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L147) 
+### [`object-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L147) 
 #### Syntax
 `(object-typed t)`  
 #### Description
@@ -89,7 +89,7 @@ Returns one object of Type `t`. The object selected seems to be
 
 ---
 
-### [`objects-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L153) 
+### [`objects-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L153) 
 #### Syntax
 `(objects-typed t)`  
 #### Description
@@ -98,7 +98,7 @@ Returns an array of all active loaded objects of Type `t`. The order is consiste
 
 ---
 
-### [`object-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L158) 
+### [`object-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L158) 
 #### Syntax
 `(object-named name)`  
 #### Description
@@ -106,7 +106,7 @@ Returns one GameObject named `name`. Wraps [`UnityEngine.GameObject/Find`]((http
 
 ---
 
-### [`objects-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L162) 
+### [`objects-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L162) 
 #### Syntax
 `(objects-named name)`  
 #### Description
@@ -114,7 +114,7 @@ Returns a sequence of all GameObjects named `name`. `name` can be a string or a 
 
 ---
 
-### [`object-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L175) 
+### [`object-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L175) 
 #### Syntax
 `(object-tagged t)`  
 #### Description
@@ -124,7 +124,7 @@ Returns one active GameObject tagged `t`. Tags are managed from the
 
 ---
 
-### [`objects-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L181) 
+### [`objects-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L181) 
 #### Syntax
 `(objects-tagged t)`  
 #### Description
@@ -135,7 +135,7 @@ Returns an array of active GameObjects tagged tag. Returns empty
 
 ---
 
-### [`gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L207) 
+### [`gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L207) 
 #### Syntax
 `(gobj x)`  
 #### Description
@@ -152,7 +152,7 @@ Coerces `x`, expected to be a GameObject or Component, to a
 
 ---
 
-### [`child+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L244) 
+### [`child+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L244) 
 #### Syntax
 `(child+ x child)`  
 `(child+ x child world-position-stays)`  
@@ -165,7 +165,7 @@ Makes `x` the new parent of `child`. `x` and `child` can be GameObjects or
 
 ---
 
-### [`child-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L263) 
+### [`child-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L263) 
 #### Syntax
 `(child- x child)`  
 `(child- x child world-position-stays)`  
@@ -181,7 +181,7 @@ Removes `x` as the parent of `child`. `x` and `child` can be GameObjects or
 
 ---
 
-### [`children`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L293) 
+### [`children`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L293) 
 #### Syntax
 `(children x)`  
 #### Description
@@ -190,7 +190,7 @@ Gets the children of `x` as a persistent vector. `x` can be a GameObject or
 
 ---
 
-### [`cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L312) 
+### [`cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L312) 
 #### Syntax
 `(cmpt x t)`  
 #### Description
@@ -199,7 +199,7 @@ Returns the first Component of type `t` attached to `x`. Returns `nil` if no
 
 ---
 
-### [`cmpts`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L320) 
+### [`cmpts`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L320) 
 #### Syntax
 `(cmpts x t)`  
 #### Description
@@ -208,7 +208,7 @@ Returns all Components of type `t` attached to `x`
 
 ---
 
-### [`cmpt+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L328) 
+### [`cmpt+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L328) 
 #### Syntax
 `(cmpt+ x t)`  
 #### Description
@@ -217,7 +217,7 @@ Adds a new Component of type `t` from `x`. `x` can be a GameObject or
 
 ---
 
-### [`cmpt-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L338) 
+### [`cmpt-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L338) 
 #### Syntax
 `(cmpt- x t)`  
 #### Description
@@ -226,7 +226,7 @@ Removes *every* Component of type `t` from `x`. `x` can be a GameObject or
 
 ---
 
-### [`ensure-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L353) 
+### [`ensure-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L353) 
 #### Syntax
 `(ensure-cmpt x t)`  
 #### Description
@@ -235,7 +235,7 @@ If GameObject `x` has a component of type `t`, returns it. Otherwise, adds
 
 ---
 
-### [`with-gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L373) *macro*
+### [`with-gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L373) *macro*
 #### Syntax
 `(with-gobj [gob-name x] & body)`  
 #### Description
@@ -244,7 +244,7 @@ Bind the GameObject `x` to the name `gob-name` in `body`. If `x` is a
 
 ---
 
-### [`with-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L380) *macro*
+### [`with-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L380) *macro*
 #### Syntax
 `(with-cmpt gob bindings & body)`  
 #### Description
@@ -256,7 +256,7 @@ Bind the GameObject `x` to the name `gob-name` in `body`. If `x` is a
 
 ---
 
-### [`if-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L398) *macro*
+### [`if-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L398) *macro*
 #### Syntax
 `(if-cmpt gob [cmpt-name cmpt-type] then & else)`  
 #### Description
@@ -264,7 +264,7 @@ Execute body of code if `gob` has a component of type `cmpt-type`
 
 ---
 
-### [`descendents`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L413) 
+### [`descendents`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L413) 
 #### Syntax
 `(descendents x)`  
 #### Description
@@ -272,7 +272,7 @@ Returns a sequence of `x`'s children. `x` can be a GameObject or a Component.
 
 ---
 
-### [`available-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L432) 
+### [`available-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L432) 
 #### Syntax
 `(available-hooks)`  
 #### Description
@@ -280,7 +280,7 @@ Returns a sorted seq of all permissible hook keywords.
 
 ---
 
-### [`hook+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L460) 
+### [`hook+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L460) 
 #### Syntax
 `(hook+ obj event-kw k f)`  
 #### Description
@@ -291,7 +291,7 @@ Attach a Clojure function to a Unity event on `obj`. The function `f`
 
 ---
 
-### [`hook-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L471) 
+### [`hook-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L471) 
 #### Syntax
 `(hook- obj event-kw key)`  
 #### Description
@@ -306,7 +306,7 @@ Removes callback from GameObject `obj` on the Unity event
 
 ---
 
-### [`clear-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L485) 
+### [`clear-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L485) 
 #### Syntax
 `(clear-hooks obj event-kw)`  
 #### Description
@@ -315,7 +315,7 @@ Removes all callbacks on the Unity event corresponding to
 
 ---
 
-### [`hook`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L493) 
+### [`hook`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L493) 
 #### Syntax
 `(hook obj event-kw key)`  
 #### Description
@@ -337,7 +337,7 @@ Retrieves a callback from a GameObject `obj`. `event-kw` is a
 
 ---
 
-### [`state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L526) 
+### [`state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L526) 
 #### Syntax
 `(state gobj)`  
 `(state gobj k)`  
@@ -346,7 +346,7 @@ Returns the state of object `go` at key `k`.
 
 ---
 
-### [`state+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L548) 
+### [`state+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L548) 
 #### Syntax
 `(state+ go v)`  
 `(state+ go k v)`  
@@ -355,7 +355,7 @@ Sets the state of object `go` to value `v` at key `k`. If no key is provided,
 
 ---
 
-### [`state-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L557) 
+### [`state-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L557) 
 #### Syntax
 `(state- go)`  
 `(state- go k)`  
@@ -365,7 +365,7 @@ Removes the state of object `go` at key `k`. If no key is provided,
 
 ---
 
-### [`clear-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L567) 
+### [`clear-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L567) 
 #### Syntax
 `(clear-state go)`  
 #### Description
@@ -373,7 +373,7 @@ Removes all state from the GameObject `go`.
 
 ---
 
-### [`update-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L574) 
+### [`update-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L574) 
 #### Syntax
 `(update-state go k f)`  
 `(update-state go k f x)`  
@@ -387,7 +387,7 @@ Updates the state of object `go` with function `f` and additional
 
 ---
 
-### [`role`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L697) 
+### [`role`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L697) 
 #### Syntax
 `(role obj k)`  
 #### Description
@@ -396,7 +396,7 @@ Returns a hashmap of the state and hooks associates with role `k` on
 
 ---
 
-### [`roles`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L730) 
+### [`roles`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L730) 
 #### Syntax
 `(roles obj)`  
 #### Description
@@ -404,7 +404,7 @@ Returns a map
 
 ---
 
-### [`defrole`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L788) *macro*
+### [`defrole`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L788) *macro*
 #### Description
 `(defrole name entry*)`
 
@@ -465,7 +465,7 @@ Note that generating vars is usually a bad idea because it messes with
 
 ---
 
-### [`mutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L909) 
+### [`mutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L909) 
 #### Syntax
 #### Description
 Given a persistent representation of a mutable datatype defined via
@@ -480,7 +480,7 @@ Roundtrips with `snapshot`; that is, for any instance `x` of a type defined via 
 
 ---
 
-### [`defmutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L1065) *macro*
+### [`defmutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L1065) *macro*
 #### Description
 `(defmutable [name [fields*] other*])`
 
@@ -526,7 +526,7 @@ Roundtrips with `snapshot`; that is, for any instance `x` of a type defined via 
 
 ---
 
-### [`defmutable-once`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source//home/nasser/projects/arcadia/Assets/Arcadia/Source/arcadia/core.clj#L1289) *macro*
+### [`defmutable-once`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L1289) *macro*
 #### Syntax
 `(defmutable-once & [name :as args])`  
 #### Description
