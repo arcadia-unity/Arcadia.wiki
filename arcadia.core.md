@@ -1,4 +1,4 @@
-This is a reflection if the API on the `beta` branch.
+This is a reflection of the API on the `beta` branch.
 
 ### [`log`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L36) 
 #### Syntax
