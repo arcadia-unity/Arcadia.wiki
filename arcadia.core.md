@@ -1,488 +1,535 @@
-## child-
+This is a reflection if the API on the `beta` branch.
+
+### [`log`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L36) 
 #### Syntax
-`(child- obj child)`
-
-#### Arguments
-* `obj` `ISceneGraph` The parent object
-* `child` `ISceneGraph` The child to remove
-
+`(log & args)`  
 #### Description
-Move `child` from under `obj` object to the top of the hierarchy. Returns the parent.
+Log message to the [Unity console](https://docs.unity3d.com/Manual/Console.html). Arguments are combined into a string.
 
-#### Examples
-```clojure
-(defn unparent-all-children [obj]
-  (doseq [child (children obj)]
-    (child- obj child)))
-```
+---
 
-## child+
+### [`null->nil`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L66) 
 #### Syntax
-`(child+ obj child)`  
-`(child+ obj child transform-to)`
-
-#### Arguments
-* `obj` `ISceneGraph` The new parent
-* `child` `ISceneGraph` Object to move
-* `transform-to` `bool` If `true`, recalculate local transform relative new parent. `false` by default
-
+`(null->nil x)`  
 #### Description
-Moves `child` under `obj` in the hierarchy, optionally recalculating its local transform if `transform-to` is `true`. Returns the parent.
+Same as `identity`, except if `x` is a null `UnityEngine.Object`,
+  will return `nil`.
 
-#### Examples
-```clojure
-;; attach a cube to the main camera
-(child+ (object-named "Main Camera")
-        (create-primitive :cube))
-```
+  More details and rationale are available in [the wiki](https://github.com/arcadia-unity/Arcadia/wiki/Null,-Nil,-and-UnityEngine.Object).
 
-## children
+---
+
+### [`null?`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L74) 
 #### Syntax
-`(children obj)`
-
-#### Arguments
-* `obj` `ISceneGraph` The object in question
-
+`(null? x)`  
 #### Description
-Returns a vector of all immediate `GameObject`s under `obj` in the hierarchy.
+Should `x` be considered `nil`? `(null? x)` will evalute to `true`
+  if `x` is in fact `nil`, or if `x` is a `UnityEngine.Object` instance
+  such that `(UnityEngine.Object/op_Equality x nil)` returns `true`.
 
-#### Examples
-```clojure
-(defn destroy-all-children [obj]
-  (doseq [child (children obj)]
-    (destroy child)))
-```
+  More details and rationale are available in [the wiki](https://github.com/arcadia-unity/Arcadia/wiki/Null,-Nil,-and-UnityEngine.Object).
 
-## cmpt
-#### Syntax
-`(cmpt obj t)`
+---
 
-#### Arguments
-* `obj` `IEntityComponent` The object in question
-* `t` `System.Type` The type of the component to get
-
-#### Description
-Returns the first component typed `t` attached to `obj`
-
-#### Examples
-```clojure
-(cmpt (object-named Main Camera) UnityEngine.Camera)
-;; #unity/Camera -1070
-```
-
-## cmpt-
-#### Syntax
-`(cmpt- obj t)`
-
-#### Arguments
-* `obj` `IEntityComponent` The object in question
-* `t` `System.Type` The type of the component to remove
-
-#### Description
-Removes all components of type `t` from `obj` and returns `nil`
-
-#### Examples
-```clojure
-(cmpt- (object-named Main Camera) UnityEngine.Camera)
-;; nil
-```
-
-## cmpt+
-#### Syntax
-`(cmpt+ obj t)`
-
-#### Arguments
-* `obj` `IEntityComponent` The object in question
-* `t` `System.Type` The type of the component to add
-
-#### Description
-Adds a component of type `t` to `obj` and returns the component new instance
-
-#### Examples
-```clojure
-(cmpt+ (object-named "Main Camera") UnityEngine.Rigidbody)
-;; #unity/Rigidbody -1556
-```
-
-## cmpts
-#### Syntax
-`(cmpts obj t)`
-
-#### Arguments
-* `obj` `IEntityComponent` The object in question
-* `t` `System.Type` The type of the components to get
-
-#### Description
-Returns a vector of all components typed `t` attached to `obj`
-
-<!-- #### Examples -->
-
-
-## create-primitive
-#### Syntax
-`(create-primitive prim)`
-
-#### Arguments
-* `prim` a `PrimitiveType` or one of `:sphere` `:capsule` `:cylinder` `:cube` `:plane` `:quad`. 
-
-#### Description
-Creates a game object with a primitive mesh renderer and appropriate collider. Wraps GameObject/CreatePrimitive.
-
-#### Examples
-```clojure
-;; create the default Unity cube
-(create-primitive :cube)
-```
-
-## destroy
-
-#### Syntax
-`(destroy obj)`  
-`(destroy obj t)`  
-
-#### Arguments
-* `obj` `UnityEngine.Object` Object to destroy
-* `t` `Double` Seconds in the future to destroy the object
-
-#### Description
-Removes a gameobject, component or asset. When called with t, the removal happens after t seconds. Wraps UnityEngine.Object/Destroy.
-
-The difference between destroy and destroy-immediate is still being worked out.
-
-#### Examples
-```clojure
-;; remove the default camera
-(destroy (object-named "Main Camera"))
-```
-
-```clojure
-;; remove every object with player in its name
-(doseq [o (objects-named #".*player.*")]
-  (destroy o))
-```
-
-```clojure
-;; remember that map is lazy, so the following will
-;; not work as expected
-(map destroy (objects-named #".*player.*"))
-;; instead, force evaluation with dorun or do all
-(dorun (map destroy (objects-named #".*player.*")))
-;; mapv returns a vector, and also forces evaluation
-(mapv destroy (objects-named #".*player.*"))
-```
-
-## destroy-immediate
-## ensure-cmpt
-## gobj
-## gobj-seq
-## hook
-## hook-
-## hook?
-## hook+
-## hook-clear
-## hook-fns
-## hooks
-## hook-types
-## hook-var
-## IEntityComponent
-## if-cmpt
-
-## instantiate
-
+### [`instantiate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L88) 
 #### Syntax
 `(instantiate original)`  
 `(instantiate original position)`  
-`(instantiate original position rotation)`
-
-#### Arguments
-* `original` `UnityEngine.Object` Object to clone
-* `position` `Vector3` Position in world coordinates to place new clone
-* `rotation` `Quaternion` Rotation to apply to new clone
-
+`(instantiate original position rotation)`  
 #### Description
-Clones the original object and returns the clone. The clone can optionally be given a new position or rotation as well. Wraps UnityEngine.Object/Instantiate.
+Clones the original object and returns the clone. The clone can
+  optionally be given a new position or rotation as well. Wraps
+  [`UnityEngine.Object/Instantiate`](https://docs.unity3d.com/ScriptReference/Object.Instantiate.html).
 
-#### Examples
-```clojure
-;; create a new camera identical to the default camera   
-(let [new-camera (instantiate (object-named "Main Camera"))]
-  new-camera          ;; => #unity/Object -6904
-  (.name new-camera)) ;; "Main Camera(Clone)"
-```
+---
 
-```clojure
-;; create a new camera at a new position
-(instantiate (object-named "Main Camera")
-             (v3 100 20 10))
-```
-
-```clojure
-;; create a new camera at a new position
-;; looking at the origin
-(instantiate (object-named "Main Camera")
-             (v3 100 20 10)
-             (qlookat (v3 100 20 10)
-                      (v3 0)))
-```
-
-## ISceneGraph
-
-## log
-
+### [`create-primitive`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L106) 
 #### Syntax
-`(log & args)`
-
-#### Arguments
-* `args` Values to log
-
+`(create-primitive prim)`  
+`(create-primitive prim name)`  
 #### Description
-Log message to the Unity console. Arguments are combined into a string.
+Creates a game object with a primitive mesh renderer and appropriate
+  collider. `prim` can be a [`PrimitiveType`](https://docs.unity3d.com/ScriptReference/PrimitiveType.html) or one of `:sphere` `:capsule`
+  `:cylinder` `:cube` `:plane` `:quad`. Wraps [`UnityEngine.GameObject/CreatePrimitive`](https://docs.unity3d.com/ScriptReference/GameObject.CreatePrimitive.html).
 
-#### Examples
-```clojureclojure
-;; strings work
-(log "Hello, Arcadia!")
-```
+---
 
-```clojure
-;; arguments are combined as in str
-(let [n (rand)]
-  (log "Want a number? " n ". Done!"))
-```
-
-## null-obj?
-
+### [`destroy`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L126) 
 #### Syntax
-`(null-obj? x)`
-
-#### Arguments
-* `x` Object to test
-
+`(destroy obj)`  
+`(destroy obj t)`  
 #### Description
-Is x nil?
+Removes a GameObject, component or asset. When called with `t`, the removal
+  happens after `t` seconds. Wraps [`UnityEngine.Object/Destroy`](https://docs.unity3d.com/ScriptReference/Object.Destroy.html).
 
-This test is complicated by the fact that Unity uses a custom null object that evaluates to true in normal circumstances. null-obj? will return true if x is nil or Unity's null object.
+---
 
-#### Examples
-
-```clojure
-;; Unity interop calls will return Unity's null object
-;; The Main Camera has no Rigidbody by default
-(let [rb (.GetComponent
-           (object-named "Main Camera")
-           UnityEngine.Rigidbody)]
-  rb              ;; => #unity/Object 0
-  (boolean rb)    ;; => true
-  (null-obj? rb)) ;; => true
-```
-
-```clojure
-;; arcadia functions use null-obj? internally to present
-;; a more consistent view of the Unity scene graph
-(cmpt (object-named "Main Camera") UnityEngine.Rigidbody) ;; => nil
-```
-
-## object-named
+### [`destroy-immediate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L134) 
 #### Syntax
-`(object-named name)`
-
-#### Arguments
-* `name` `String` The name to search for
-
+`(destroy-immediate obj)`  
 #### Description
-Returns the first `GameObject` named `name` or `nil` if nothing is found. Wraps `UnityEngine.GameObject/Find`.
+Removes a GameObject, component or asset immediately.
+   Wraps [`UnityEngine.Object/DestroyImmediate`](https://docs.unity3d.com/ScriptReference/Object.DestroyImmediate.html).
 
-#### Examples
-```clojure
-(object-named "Main Camera")
-;; #unity/GameObject -1066
-```
+---
 
-```clojure
-(object-named "Does Not Exist")
-;; nil
-```
-
-## objects-named
+### [`retire`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L140) 
 #### Syntax
-`(objects-named name)`
-
-#### Arguments
-* `name` `String` or `Regex` The name or pattern to search for
-
+`(retire obj)`  
 #### Description
-Returns a sequence of all GameObjects named `name`.
+If in Play mode, calls Destroy, otherwise calls DestroyImmediate.
 
-#### Examples
-```clojure
-(objects-named "Main Camera")
-;; (#unity/GameObject -1066)
-```
+---
 
-```clojure
-(objects-named "Does Not Exist")
-;; ()
-```
-
-```clojure
-(do (dotimes [_ 4] 
-      (create-primitive :cube))
-    (objects-named #"Cube.*"))
-;; (#unity/GameObject -2002 #unity/GameObject -1992 #unity/GameObject -1982 #unity/GameObject -1972)
-```
-
-## objects-tagged
+### [`object-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L147) 
 #### Syntax
-`(objects-tagged tag)`
-
-#### Arguments
-* `tag` `String` The tag to search for. Must be registered in the [Unity Tag Manager][tagman].
-
+`(object-typed t)`  
 #### Description
-Returns an array of active GameObjects tagged `tag`. Returns empty array if no `GameObject` was found. If `tag` is not registered with the [Unity Tag Manager][tagman] an exception will be thrown.
+Returns one object of Type `t`. The object selected seems to be
+  the first object in the array returned by `objects-typed`.
+  Wraps [`UnityEngine.Object/FindObjectOfType`](https://docs.unity3d.com/ScriptReference/Object.FindObjectOfType.html).
 
-#### Examples
-```clojure
-(objects-tagged "MainCamera")
-;; (#unity/GameObject -1066)
-```
+---
 
-```clojure
-(objects-tagged "Finish")
-;; ()
-```
-
-```clojure
-(type (objects-tagged "Finish"))
-;; UnityEngine.GameObject[]
-```
-
-## objects-typed
+### [`objects-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L153) 
 #### Syntax
-`(objects-typed type)`
-
-#### Arguments
-* `type` `System.Type` The type to search for
-
+`(objects-typed t)`  
 #### Description
-Returns an array of all active objects of Type `type`. The order is consistent but undefined. Wraps `UnityEngine.Object/FindObjectsOfType`.
+Returns an array of all active loaded objects of Type `t`. The order is consistent
+  but undefined. Wraps [`UnityEngine.Object/FindObjectsOfType`](https://docs.unity3d.com/ScriptReference/Object.FindObjectsOfType.html).
 
-#### Examples
-```clojure
-(objects-typed UnityEngine.Camera)
-;; (#unity/Camera -1070)
-```
+---
 
-```clojure
-(objects-typed UnityEngine.Light)
-;; (#unity/Light -1082)
-```
-
-```clojure
-(objects-typed UnityEngine.GameObject)
-;; (#unity/GameObject -1078 #unity/GameObject -1066)
-```
-
-```clojure
-(objects-typed UnityEngine.Component)
-;; (#unity/Light -1082 #unity/Transform -1080 #unity/AudioListener -1076 #unity/FlareLayer -1074 #unity/GUILayer -1072 #unity/Camera -1070 #unity/Transform -1068)
-```
-
-```clojure
-(objects-typed UnityEngine.BoxCollider)
-;; ()
-```
-
-## object-tagged
+### [`object-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L158) 
 #### Syntax
-`(object-tagged tag)`
-
-#### Arguments
-* `tag` `String` The tag to search for. Must be registered in the [Unity Tag Manager][tagman].
-
+`(object-named name)`  
 #### Description
-Returns the first active `GameObject` tagged `tag` or `nil` if nothing is found. If `tag` is not registered with the [Unity Tag Manager][tagman] an exception will be thrown. Wraps `UnityEngine.GameObject/FindWithTag`.
+Returns one GameObject named `name`. Wraps [`UnityEngine.GameObject/Find`]((https://docs.unity3d.com/ScriptReference/GameObject.Find)).
 
-#### Examples
-```clojure
-(object-tagged "MainCamera")
-;; #unity/GameObject -1066
-```
+---
 
-```clojure
-(object-tagged "Finish")
-;; nil
-```
-
-
-## object-typed
+### [`objects-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L162) 
 #### Syntax
-`(object-typed type)`
-
-#### Arguments
-* `type` `System.Type` The type to search for
-
+`(objects-named name)`  
 #### Description
-Returns the first active object of Type `type`. The object selected seems to be the first object in the array returned by `objects-typed`. Wraps `UnityEngine.Object/FindObjectOfType`.
+Returns a sequence of all GameObjects named `name`. `name` can be a string or a regular expression.
 
-#### Examples
-```clojure
-(object-typed UnityEngine.Camera)
-;; #unity/Camera -1070
-```
+---
 
-```clojure
-(object-typed UnityEngine.Light)
-;; #unity/Light -1082
-```
-
-```clojure
-(object-typed UnityEngine.GameObject)
-;; #unity/GameObject -1078
-```
-
-```clojure
-(object-typed UnityEngine.Component)
-;; #unity/Light -1082
-```
-
-```clojure
-(object-typed UnityEngine.BoxCollider)
-;; nil
-```
-
-## obj-nil
-
+### [`object-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L175) 
 #### Syntax
-`(obj-nil x)`
-
+`(object-tagged t)`  
 #### Description
-Inlined version of null-obj? Could be merged in the future.
+Returns one active GameObject tagged `t`. Tags are managed from the
+  [Unity Tag Manager](https://docs.unity3d.com/Manual/class-TagManager.html).
+  Wraps [`UnityEngine.GameObject/FindWithTag`](https://docs.unity3d.com/ScriptReference/GameObject.FindWithTag.html).
 
-#### Arguments
-* `x` Object to test
+---
 
-## parent
+### [`objects-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L181) 
 #### Syntax
-`(parent obj)`
-
+`(objects-tagged t)`  
 #### Description
-The object that contains `obj`, or `nil` if it is at the top of the hierarchy
+Returns an array of active GameObjects tagged tag. Returns empty
+  array if no GameObject was found. Tags are managed from the
+  [Unity Tag Manager](https://docs.unity3d.com/Manual/class-TagManager.html).
+  Wraps [`UnityEngine.GameObject/FindGameObjectsWithTag`](https://docs.unity3d.com/ScriptReference/GameObject.FindGameObjectsWithTag.html).
 
-#### Arguments
-* `obj` `ISceneGraph` Object in question
+---
 
-## remove-state!
-## retire
-## role
-## role-
-## role+
-## roles
-## set-state!
-## state
-## update-state!
-## with-cmpt
-## with-gobj
+### [`gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L207) 
+#### Syntax
+`(gobj x)`  
+#### Description
+Coerces `x`, expected to be a GameObject or Component, to a
+  corresponding live (non-destroyed) GameObject instance or to nil by
+  the following policy:
 
+  - If `x` is a live GameObject, returns it.
+  - If `x` is a destroyed GameObject, returns nil.
+  - If `x` is a live Component instance, returns its containing GameObject.
+  - If `x` is a destroyed Component instance, returns nil.
+  - If `x` is nil, returns `nil`.
+  - Otherwise throws an ArgumentException.
 
-[tagman]: https://docs.unity3d.com/Manual/class-TagManager.html
+---
+
+### [`child+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L244) 
+#### Syntax
+`(child+ x child)`  
+`(child+ x child world-position-stays)`  
+#### Description
+Makes `x` the new parent of `child`. `x` and `child` can be GameObjects or
+  Components.
+
+  If `world-position-stays` is true then `child` retains its world position after
+  being reparented.
+
+---
+
+### [`child-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L263) 
+#### Syntax
+`(child- x child)`  
+`(child- x child world-position-stays)`  
+#### Description
+Removes `x` as the parent of `child`. `x` and `child` can be GameObjects or
+  Components.
+
+  The new parent of `child` becomes  `nil` and it is moved to the top level of
+  the scene hierarchy.
+
+  If `world-position-stays` is true then `child` retains its world position after
+  being reparented.
+
+---
+
+### [`children`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L293) 
+#### Syntax
+`(children x)`  
+#### Description
+Gets the children of `x` as a persistent vector. `x` can be a GameObject or
+  a Component.
+
+---
+
+### [`cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L312) 
+#### Syntax
+`(cmpt x t)`  
+#### Description
+Returns the first Component of type `t` attached to `x`. Returns `nil` if no
+  such component is attached. `x` can be a GameObject or Component.
+
+---
+
+### [`cmpts`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L320) 
+#### Syntax
+`(cmpts x t)`  
+#### Description
+Returns all Components of type `t` attached to `x`
+  as a (possibly empty) array. `x` can be a GameObject or Component.
+
+---
+
+### [`cmpt+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L328) 
+#### Syntax
+`(cmpt+ x t)`  
+#### Description
+Adds a new Component of type `t` from `x`. `x` can be a GameObject or
+  Component. Returns the new Component.
+
+---
+
+### [`cmpt-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L338) 
+#### Syntax
+`(cmpt- x t)`  
+#### Description
+Removes *every* Component of type `t` from `x`. `x` can be a GameObject or
+  Component. Returns `nil`.
+
+---
+
+### [`ensure-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L353) 
+#### Syntax
+`(ensure-cmpt x t)`  
+#### Description
+If GameObject `x` has a component of type `t`, returns it. Otherwise, adds
+  a component of type `t` and returns the new instance.
+
+---
+
+### [`with-gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L373) *macro*
+#### Syntax
+`(with-gobj [gob-name x] & body)`  
+#### Description
+Bind the GameObject `x` to the name `gob-name` in `body`. If `x` is a
+  Component its attached GameObject is used.
+
+---
+
+### [`with-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L380) *macro*
+#### Syntax
+`(with-cmpt gob bindings & body)`  
+#### Description
+`binding => name component-type`
+
+  For each binding, looks up `component-type` on `gob` and binds it to `name`. If
+  Component does not exist, it is created and bound to `name`. Evalutes `body`
+  in the lexical context of all `name`s.
+
+---
+
+### [`if-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L398) *macro*
+#### Syntax
+`(if-cmpt gob [cmpt-name cmpt-type] then & else)`  
+#### Description
+Execute body of code if `gob` has a component of type `cmpt-type`
+
+---
+
+### [`descendents`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L413) 
+#### Syntax
+`(descendents x)`  
+#### Description
+Returns a sequence of `x`'s children. `x` can be a GameObject or a Component.
+
+---
+
+### [`available-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L432) 
+#### Syntax
+`(available-hooks)`  
+#### Description
+Returns a sorted seq of all permissible hook keywords.
+
+---
+
+### [`hook+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L460) 
+#### Syntax
+`(hook+ obj event-kw k f)`  
+#### Description
+Attach a Clojure function to a Unity event on `obj`. The function `f`
+  will be invoked every time the event identified by `event-kw` is sent by Unity. `f`
+  must have the same arity as the expected Unity event. When called with a key `k`
+  this key can be passed to `event-kw-` to remove the function.
+
+---
+
+### [`hook-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L471) 
+#### Syntax
+`(hook- obj event-kw key)`  
+#### Description
+Removes callback from GameObject `obj` on the Unity event
+  corresponding to `event-kw` at `key`, if it exists. Reverse of
+
+```clj
+(hook+ obj event-kw key)
+```
+
+  Returns nil.
+
+---
+
+### [`clear-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L485) 
+#### Syntax
+`(clear-hooks obj event-kw)`  
+#### Description
+Removes all callbacks on the Unity event corresponding to
+  `event-kw`, regardless of their keys.
+
+---
+
+### [`hook`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L493) 
+#### Syntax
+`(hook obj event-kw key)`  
+#### Description
+Retrieves a callback from a GameObject `obj`. `event-kw` is a
+  keyword specifying the Unity event of the callback, and `key` is
+  the key of the callback.
+
+  In other words, retrieves any callback function attached via
+
+```clj
+(hook+ obj event-kw key callback)
+```
+
+  or the equivalent.
+
+  If `key` is not supplied, `hook` uses `:default` as key. This is the same as
+
+(hook obj event-kw :default)
+
+---
+
+### [`state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L526) 
+#### Syntax
+`(state gobj)`  
+`(state gobj k)`  
+#### Description
+Returns the state of object `go` at key `k`.
+
+---
+
+### [`state+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L548) 
+#### Syntax
+`(state+ go v)`  
+`(state+ go k v)`  
+#### Description
+Sets the state of object `go` to value `v` at key `k`. If no key is provided, 
+
+---
+
+### [`state-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L557) 
+#### Syntax
+`(state- go)`  
+`(state- go k)`  
+#### Description
+Removes the state of object `go` at key `k`. If no key is provided,
+  removes state at key `default`.
+
+---
+
+### [`clear-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L567) 
+#### Syntax
+`(clear-state go)`  
+#### Description
+Removes all state from the GameObject `go`.
+
+---
+
+### [`update-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L574) 
+#### Syntax
+`(update-state go k f)`  
+`(update-state go k f x)`  
+`(update-state go k f x y)`  
+`(update-state go k f x y z)`  
+`(update-state go k f x y z & args)`  
+#### Description
+Updates the state of object `go` with function `f` and additional
+  arguments `args` at key `k`. Args are applied in the same order as
+  `clojure.core/update`.
+
+---
+
+### [`role`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L697) 
+#### Syntax
+`(role obj k)`  
+#### Description
+Returns a hashmap of the state and hooks associates with role `k` on
+  GameObject `obj`.
+
+---
+
+### [`roles`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L730) 
+#### Syntax
+`(roles obj)`  
+#### Description
+Returns a map 
+
+---
+
+### [`defrole`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L788) *macro*
+#### Description
+`(defrole name entry*)`
+
+Macro for defining roles quickly.
+Each entry can be either a key-value pair with a keyword key, such as would normally occur
+  in a map intended as an Arcadia role, or an inlined function definition.
+
+Normal key-value pairs get inserted into the generated map. For example,
+
+```clj
+(defrole movement
+  :state {:speed 3}
+  :update #'movement-update)
+```
+
+will expand into
+
+```clj
+(def movement
+  {:state {:speed 3}
+   :update #'movement-update})
+```
+
+Inlined function definitions have the following syntax:
+
+`(name [args*] body)`
+
+name must be the symbol form of an Arcadia hook keyword. A function
+  intended for the `:update` hook, for example, should have the name
+  `update`:
+
+```clj
+(defrole movement
+  :state {:speed 3}
+  (update [obj k] ...))
+```
+
+Each inlined function definition will *generate a var*, with a name
+  constructed as follows: `<name of role>-<name of hook>`
+
+For example, the `movement` role above will generate a var named
+  `movement-update` bound to a function with the provided arguments
+  and body, and include that var in the generated role map, expanding
+  into something like:
+
+```clj
+(do
+  (defn movement-update [obj k] ...)
+  (def movement
+    {:state {:speed 3}
+     :update #'movement-update}))
+```
+
+Note that generating vars is usually a bad idea because it messes with
+  tooling and legibility. This macro does it anyway because the hook
+  functions should serialize in the Unity scene graph, and that requires
+  vars.
+
+---
+
+### [`mutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L909) 
+#### Syntax
+#### Description
+Given a persistent representation of a mutable datatype defined via
+  `defmutable`, constructs and returns a matching instance of that
+  datatype.
+
+Roundtrips with `snapshot`; that is, for any instance `x` of a type defined via `defmutable`,
+
+```clj
+(= (snapshot x) (snapshot (mutable (snapshot x))))
+```
+
+---
+
+### [`defmutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L1065) *macro*
+#### Description
+`(defmutable [name [fields*] other*])`
+
+  Defines a new serializable, type-hinted, mutable datatype, intended
+  for particularly performance or allocation sensitive operations on a
+  single thread (such as Unity's main game thread). These datatypes
+  support snapshotting to persistent data via `snapshot`, and
+  reconstruction from snapshots via `mutable`; snapshotting and
+  reconstructing are also integrated into `role+`, `state+`,
+  `role`, and `roles`.
+
+  Instances of these types may be converted into persistent
+  representations and back via `snapshot` and `mutable`. This
+  roundtrips, so if `x` is such an instance:
+
+```clj
+(= (snapshot x) (snapshot (mutable (snapshot x))))
+```
+
+  If a persistent snapshot is specified as the state argument of
+  `set-state`, or as the `:state` value in the map argument of
+  `role+`, the `ArcadiaState` component will be populated at the
+  appropriate key by the result of calling `mutable` on that
+  snapshot. Conversely, `role` and `roles` will automatically convert
+  any mutable instances that would otherwise be the values of `:state`
+  in the returned map(s) to persistent snapshots.
+
+  `defmutable` serialization, via either `snapshot` or Unity scene-graph
+  serialization, does *not* currently preserve reference
+  identity. Calling `mutable` on the same snapshot twice will result
+  in two distinct instances. It is therefore important to store any
+  given `defmutable` instance in just one place in the scene graph.
+
+  Since they define new types, reevaluating `defmutable` forms will
+  require also reevaluating all forms that refer to them via type
+  hints (otherwise they'll fall back to dynamic
+  lookups). `defmutable-once` is like `defmutable`, but will not
+  redefine the type if it has already been defined (similar to
+  `defonce`).
+
+  As low-level, potentially non-boxing constructs, instances of
+  `defmutable` types work particularly well with the `magic` library.
+
+---
+
+### [`defmutable-once`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L1289) *macro*
+#### Syntax
+`(defmutable-once & [name :as args])`  
+#### Description
+Like `defmutable`, but will only evaluate if no type with the same name has been defined.
