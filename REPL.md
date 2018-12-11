@@ -50,7 +50,7 @@ Arcadia's nREPL implementation usable from [cider](https://github.com/clojure-em
 ;; hack that disables eldoc for inf-clojure.
 (advice-add 'inf-clojure-eldoc-setup :around #'arcadia-inf-clojure-eldoc-setup-wrapper)
 ```
-Once Unity is running Arcadia, type `M-x arcadia-repl` to connect via an `inf-clojure` REPL. Most `inf-clojure` commands should work as normal.
+3. With this in place, type `M-x arcadia-repl` to connect via an `inf-clojure` REPL once Arcadia is running in Unity. Most `inf-clojure` commands should work as normal.
 
 #### Vim
 
