@@ -320,3 +320,78 @@ Constructs a 4x4 Matrix
 
 ---
 
+### [`m*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L517) 
+#### Syntax
+`(m*)`  
+`(m* a)`  
+`(m* a b)`  
+`(m* a b & args)`  
+#### Description
+Multiplies matrices
+
+---
+
+### [`determinant`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L532) 
+#### Syntax
+`(determinant m)`  
+#### Description
+Wraps UnityEditor.Matrix4x4.Determinant
+
+---
+
+### [`transpose`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L537) 
+#### Syntax
+`(transpose m)`  
+#### Description
+Wraps UnityEditor.Matrix4x4.transpose
+
+---
+
+### [`column`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L542) 
+#### Syntax
+`(column m col-inx)`  
+#### Description
+Wraps UnityEditor.Matrix4x4.GetColumn
+
+---
+
+### [`row`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L547) 
+#### Syntax
+`(row m row-inx)`  
+#### Description
+Wraps UnityEditor.Matrix4x4.GetRow
+
+---
+
+### [`ortho`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L558) 
+#### Syntax
+`(ortho left right bottom top znear zfar)`  
+#### Description
+Wraps UnityEditor.Matrix4x4.Ortho
+
+---
+
+### [`perspective`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L563) 
+#### Syntax
+`(perspective fov aspect znear zfar)`  
+#### Description
+Wraps UnityEditor.Matrix4x4.Perspective
+
+---
+
+### [`inverse`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L568) 
+#### Syntax
+`(inverse m)`  
+#### Description
+Wraps UnityEditor.Matrix4x4.Inverse
+
+---
+
+### [`trs`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L573) 
+#### Syntax
+`(trs t r s)`  
+#### Description
+Wraps UnityEditor.Matrix4x4.TRS
+
+---
+
