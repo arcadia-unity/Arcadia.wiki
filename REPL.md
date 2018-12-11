@@ -1,4 +1,4 @@
-One of Arcadia's most exciting features is it's ability to livecode Unity. This is enabled by Clojure which, as a member of the Lisp family of programming languages, is designed with a Read Evaluate Print Loop (or REPL) in mind. The function of a REPL is to
+One of Arcadia's most exciting features is its ability to livecode Unity. This is enabled by Clojure which, as a member of the Lisp family of programming languages, is designed with a Read Evaluate Print Loop (or REPL) in mind. The function of a REPL is to
 
 1. **Read incoming source code**, turning text into expressions
 2. **Evaluate new expressions**, producing values, creating new functions, or effecting the state of the application
@@ -15,10 +15,41 @@ The nREPL current implementation is very basic and only supports evaluation, so 
 
 #### Emacs
 
+There are (at least) two routes to Emacs integration.
+
+##### cider via nREPL
+
 Arcadia's nREPL implementation usable from [cider](https://github.com/clojure-emacs/cider), though many of the more advanced IDE-like features are not yet supported. 
 
-1. [Install cider normally](https://github.com/clojure-emacs/cider#installation)
-2. Follow the instruction to [connect to a running nREPL server](https://github.com/clojure-emacs/cider#connect-to-a-running-nrepl-server), providing `localhost` as the host and 3722 as the port
+1. [Install cider normally](https://github.com/clojure-emacs/cider#installation).
+2. Follow the instruction to [connect to a running nREPL server](https://github.com/clojure-emacs/cider#connect-to-a-running-nrepl-server), providing `localhost` as the host and 3722 as the port.
+
+##### inf-clojure via socket-repl
+
+1. Install the [inf-clojure package](https://github.com/clojure-emacs/inf-clojure).
+2. Place the following snippet in your `.emacs` file, `.init` file, or wherever else it's likely to be evaluated on Emacs startup.
+
+```elisp
+(require 'inf-clojure)
+
+(defcustom arcadia-repl-port 37220
+  "Port to connect to Arcadia repl.")
+
+(defun arcadia-repl ()
+  "Attempts to connect to a running Arcadia instance over the Arcadia socket-repl."
+  (interactive)
+  (inf-clojure-connect "localhost" arcadia-repl-port))
+
+
+;; inf-clojure's argslists eldoc support spams the Arcadia repl
+;; and slows down Emacs. This (removable) empty wrapper function is a
+;; quick kludge to disable it.
+(defun arcadia-inf-clojure-eldoc-setup-wrapper (orig-fun &rest args)
+  )
+
+;; hack that disables eldoc for inf-clojure.
+(advice-add 'inf-clojure-eldoc-setup :around #'arcadia-inf-clojure-eldoc-setup-wrapper)
+```
 
 #### Vim
 
