@@ -1,507 +1,322 @@
-## aa
-## angle-axis
-## column
-## determinant
-## euler
-## euler-angles
-## inverse
-## m*
-## matrix4x4
-## nestl
-## ortho
-## perspective
-## point-pivot
-## put-column
-## put-row
-## q*
-## qforward
-## qlookat
-## qq*
-## qt
-## qv*
-## row
-## to-angle-axis
-## transpose
-## trs
-
-## v2
+### [`v2`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L117) 
 #### Syntax
 `(v2)`  
 `(v2 x)`  
-`(v2 x y z)`
-
-#### Arguments
-* `x` `float` the `x` coordinate, or the value of all coordinates if `x` is the only argument
-* `y` `float` the `y` coordinate
-
+`(v2 x y)`  
 #### Description
-Construct a [Vector2][v2]. Passing one argument constructs a vector where all coordinates are equal. Passing in two arguments is equivalent to the normal `Vector2` constructor except that higher order usage is possible.
+Constructs a UnityEngine.Vector2
 
-#### Examples
-```clojure
-(v2)
-;; #unity/Vector2 [1.0 1.0]
-```
+---
 
-```clojure
-(v2 9)
-;; #unity/Vector2 [9.0 9.0]
-```
-
-```clojure
-(v2 9 8)
-;; #unity/Vector2 [9.0 8.0]
-```
-
-```clojure
-(apply v2 (range 2))
-;; #unity/Vector2 [0.0 1.0]
-```
-
-```clojure
-(map v2 (range 2))
-;; (#unity/Vector2 [0.0 0.0] #unity/Vector2 [1.0 1.0])
-```
-
-## v2-
+### [`v3`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L134) 
 #### Syntax
-`(v2- & vs)`
-
-#### Arguments
-* `vs` two or more [`Vector2`][v2]s.
-
+`(v3)`  
+`(v3 x)`  
+`(v3 x y z)`  
 #### Description
-Subtract [Vector2][v2]s.
+Constructs a UnityEngine.Vector3
 
-#### Examples
-```clojure
-(v2- (v2 2 3) (v2 4 5))
-;; #unity/Vector2 [-2.0 -2.0]
-```
+---
 
-```clojure
-(v2- (v2 2 3) (v2 4 5) (v2 10))
-;; #unity/Vector2 [-12.0 -12.0]
-```
-
-## v2*
+### [`v4`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L151) 
 #### Syntax
-`(v2* v x)`
-
-#### Arguments
-* `v` [`Vector2`][v2] the vector to multiply
-* `x` `float` the scalar to multiply
-
+`(v4)`  
+`(v4 x)`  
+`(v4 x y z w)`  
 #### Description
-Multiplies a [Vector2][v2]'s components by a scalar. Note that this is not variadic and that the vector must be the first argument.
+Constructs a UnityEngine.Vector4
 
-#### Examples
-```clojure
-(v2* (v2 2 3) 8)
-;; #unity/Vector2 [16.0 24.0]
-```
+---
 
-## v2+
+### [`qt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L168) 
 #### Syntax
-`(v2+ & vs)`
-
-#### Arguments
-* `vs` zero or more [`Vector2`][v2]s
-
+`(qt)`  
+`(qt a b c d)`  
 #### Description
-Add vectors.
+Constructs a UnityEngine.Quaternion
 
-#### Examples
-```clojure
-(v2+)
-;; #unity/Vector2 [0.0 0.0]
-```
+---
 
-```clojure
-(v2+ (v2 2 3))
-;; #unity/Vector2 [2.0 3.0]
-```
-
-```clojure
-(v2+ (v2 2 3) (v2 10))
-;; #unity/Vector2 [12.0 13.0]
-```
-
-```clojure
-(v2+ (v2 2 3) (v2 10) (v2 3 4))
-;; #unity/Vector2 [15.0 17.0]
-```
-
-```clojure
-(->> (range 20) (map v2) (reduce v2+))
-;; #unity/Vector2 [190.0 190.0]
-```
-
-## v2div
+### [`v2+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L183) 
 #### Syntax
-`(v2div v x)`  
-
-#### Arguments
-* `v` [`Vector2`][v2] vector to divide
-* `x` `float` scalar to divide by
-
+`(v2+ args*)`  
 #### Description
-Divide a [Vector2][v2]'s components by a scalar. Note that this is not variadic and the first argument must be a vector.
+Adds UnityEngine.Vector2s.
 
-#### Examples
-```clojure
-(v2div (v2 2 4) 2)
-;; #unity/Vector2 [1.0 2.0]
-```
+If called with zero arguments, returns the zero vector. If called with one argument, that argument is returned, as with `identity`.
 
-## v2scale
+Calls to this function will be inlined if possible.
+
+---
+
+### [`v3+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L195) 
 #### Syntax
-`(v2scale a b)`  
-
-#### Arguments
-* `a` [`Vector2`][v2] vector to scale
-* `b` [`Vector2`][v2] vector to scale
-
+`(v3+ args*)`  
 #### Description
-Perform component-wise vector multiplication. Note that this is not variadic.
+Adds UnityEngine.Vector3s.
 
-#### Examples
-```clojure
-(v2scale (v2 2 4) (v2 3 10))
-;; #unity/Vector2 [6.0 40.0]
-```
+If called with zero arguments, returns the zero vector. If called with one argument, that argument is returned, as with `identity`.
 
-## v3
+Calls to this function will be inlined if possible.
+
+---
+
+### [`v4+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L207) 
 #### Syntax
-`(v3)`
-`(v3 x)`
-`(v3 x y z)`
-
-#### Arguments
-* `x` `float` the `x` coordinate, or the value of all coordinates if `x` is the only argument
-* `y` `float` the `y` coordinate
-* `z` `float` the `z` coordinate
-
+`(v4+ args*)`  
 #### Description
-Construct a [Vector3](https://docs.unity3d.com/ScriptReference/Vector3.html). Passing one argument constructs a vector where all coordinates are equal. Passing in three arguments is equivalent to the normal `Vector3` constructor except that higher order usage is possible.
+Adds UnityEngine.Vector4s.
 
-#### Examples
-```clojure
-(v3)
-;; #unity/Vector3 [1.0 1.0 1.0]
-```
+If called with zero arguments, returns the zero vector. If called with one argument, that argument is returned, as with `identity`.
 
-```clojure
-;; move the default camera to (10, 0, 0)
-(set! (.. UnityEngine.Camera/main transform position)
-      (v3 10 0 0))
-```
+Calls to this function will be inlined if possible.
 
-```clojure
-;; make the default camera look straight up
-(set! (.. UnityEngine.Camera/main transform forward)
-      (v3 0 1 0))
-```
+---
 
-```clojure
-;; higher order usage also works
-(apply v3 (range 3))
-;; #unity/Vector3 [0.0 1.0 2.0]
-(map v3 (range 3))
-;; (#unity/Vector3 [0.0 0.0 0.0] #unity/Vector3 [1.0 1.0 1.0] #unity/Vector3 [2.0 2.0 2.0])
-```
-
-## v3-
+### [`v2-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L222) 
 #### Syntax
-`(v3- & vs)`
-
-#### Arguments
-* `vs` one or more [`Vector3`][v3]s.
-
+`(v2- args*)`  
 #### Description
-Subtract [Vector3][v3]s.
+Subtracts UnityEngine.Vector2s.
 
-#### Examples
+If called with one argument, the negation of that argument is returned; that is, the Vector2 that results from multiplying all the components of the input Vector2 by -1.
 
-```clojure
-(v3- (v3 4 5 6))
-;; #unity/Vector3 [-4.0 -5.0 -6.0]
-```
+Calls to this function will be inlined if possible.
 
+---
 
-```clojure
-(v3- (v3 4 5 6) (v3 1 2 3))
-;; #unity/Vector3 [3.0 3.0 3.0]
-```
-
-```clojure
-(v3- (v3 4 5 6) (v3 1 2 3) (v3 3))
-;; #unity/Vector3 [0.0 0.0 0.0]
-```
-
-```clojure
-(v3- (v3 4 5 6) (v3 1 2 3) (v3 3))
-;; #unity/Vector3 [0.0 0.0 0.0]
-```
-
-## v3*
+### [`v3-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L233) 
 #### Syntax
-`(v3* v x)`
-
-#### Arguments
-* `v` `Vector3` the vector to multiply
-* `x` `float` the scalar to multiply
-
+`(v3- args*)`  
 #### Description
-Multiplies a [Vector3][v3]'s components by a scalar. Note that this is not variadic and that the vector must be the first argument.
+Subtracts UnityEngine.Vector3s.
 
-#### Examples
-```clojure
-(v3* (v3 1 2 8) 2)
-;; #unity/Vector3 [2.0 4.0 16.0]
-```
+If called with one argument, the negation of that argument is returned; that is, the Vector3 that results from multiplying all the components of the input Vector3 by -1.
 
-## v3+
+Calls to this function will be inlined if possible.
+
+---
+
+### [`v4-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L244) 
 #### Syntax
-`(v3+ & vs)`
-
-#### Arguments
-* `vs` zero or more [`Vector3`](https://docs.unity3d.com/ScriptReference/Vector3.html)s
-
+`(v4- args*)`  
 #### Description
-Add vectors.
+Subtracts UnityEngine.Vector4s.
 
-#### Examples
+If called with one argument, the negation of that argument is returned; that is, the Vector4 that results from multiplying all the components of the input Vector4 by -1.
 
-```clojure
-(v3+)
-;; #unity/Vector3 [0.0 0.0 0.0]
-```
+Calls to this function will be inlined if possible.
 
-```clojure
-(v3+ (v3 1 2 3))
-;; #unity/Vector3 [1.0 2.0 3.0]
-```
+---
 
-```clojure
-(v3+ (v3 1 2 3) (v3 3 2 1))
-;; #unity/Vector3 [4.0 4.0 4.0]
-```
-
-## v3div
+### [`v2*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L257) 
 #### Syntax
-`(v3div v x)`
-
-#### Arguments
-* `v` `Vector3` vector to divide
-* `x` `float` scalar to divide by
-
+`(v2* args*)`  
 #### Description
-Divide a vector's components by a scalar. Note that this is not variadic and the first argument must be a vector.
+Multiplies a UnityEngine.Vector2 by one or more floats. The UnityEngine.Vector2 must be the first argument (so the arguments of this function do not commute).
 
-#### Examples
-```clojure
-(v3div (v3 3) 2)
-;; #unity/Vector3 [1.5 1.5 1.5]
-```
+If called with zero arguments, returns UnityEngine.Vector2/one. If called with one argument, returns that argument, as with `identity`.
 
-```clojure
-(v3div (v3 10) 0)
-;; #unity/Vector3 [Infinity.0 Infinity.0 Infinity.0]
-```
+Calls to this function will be inlined if possible.
 
-```clojure
-(defn centroid [vs]
-  (v3div (apply v3+ vs) (count vs)))
+---
 
-(centroid [(v3) (v3 10) (v3 8 10 6)])
-;; #unity/Vector3 [6.333333 7.0 5.666667]
-```
-
-## v3scale
+### [`v3*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L269) 
 #### Syntax
-`(v3scale a b)`
-
-#### Arguments
-* `a` `Vector3` vector to scale
-* `b` `Vector3` vector to scale
-
+`(v3* args*)`  
 #### Description
-Perform component-wise vector multiplication. Note that this is not variadic.
+Multiplies a UnityEngine.Vector3 by one or more floats. The UnityEngine.Vector3 must be the first argument (so the arguments of this function do not commute).
 
-#### Examples
-```clojure
-(v3scale (v3 3) (v3 10))
-;; #unity/Vector3 [30.0 30.0 30.0]
-```
+If called with zero arguments, returns UnityEngine.Vector3/one. If called with one argument, returns that argument, as with `identity`.
 
-## v4
+Calls to this function will be inlined if possible.
+
+---
+
+### [`v4*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L281) 
 #### Syntax
-`(v4)`
-`(v4 x)`
-`(v4 x y z w)`
-
-#### Arguments
-* `x` `float` the `x` coordinate, or the value of all coordinates if `x` is the only argument
-* `y` `float` the `y` coordinate
-* `z` `float` the `z` coordinate
-* `w` `float` the `w` coordinate
-
+`(v4* args*)`  
 #### Description
-Construct a [Vector4][v4]. Passing one argument constructs a vector where all coordinates are equal. Passing in four arguments is equivalent to the normal `Vector4` constructor except that higher order usage is possible.
+Multiplies a UnityEngine.Vector4 by one or more floats. The UnityEngine.Vector4 must be the first argument (so the arguments of this function do not commute).
 
-Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+If called with zero arguments, returns UnityEngine.Vector4/one. If called with one argument, returns that argument, as with `identity`.
 
-#### Examples
-```clojure
-(v4)
-;; #unity/Vector4 [1.0 1.0 1.0 1.0]
-```
+Calls to this function will be inlined if possible.
 
-```clojure
-(v4 1)
-;; #unity/Vector4 [1.0 1.0 1.0 1.0]
-```
+---
 
-```clojure
-(v4 1 5 6 9)
-;; #unity/Vector4 [9.0 1.0 5.0 6.0]
-```
-
-```clojure
-(apply v4 (range 4))
-;; #unity/Vector4 [3.0 0.0 1.0 2.0]
-```
-
-```clojure
-(map v4 (range 4))
-;; (#unity/Vector4 [0.0 0.0 0.0 0.0] #unity/Vector4 [1.0 1.0 1.0 1.0] #unity/Vector4 [2.0 2.0 2.0 2.0] #unity/Vector4 [3.0 3.0 3.0 3.0])
-```
-
-## v4-
+### [`v2div`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L296) 
 #### Syntax
-`(v4- & vs)`
-
-#### Arguments
-* `vs` two or more [`Vector4`][v4]s
-
+`(v2div args*)`  
 #### Description
-Subtract [Vector4][v4]s.
+Divides a UnityEngine.Vector2 by one or more floats. The UnityEngine.Vector2 must be the first argument (so the arguments of this function do not commute).
 
-Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+If called with one UnityEngine.Vector2, returns that Vector2 with its components inverted.
 
-#### Examples
-```clojure
-(v4- (v4 1 2 3 4) (v4 9 8 7 6))
-;; #unity/Vector4 [-2.0 -8.0 -6.0 -4.0]
-```
+Calls to this function will be inlined if possible.
 
-```clojure
-(v4- (v4 1 2 3 4) (v4 9 8 7 6) (v4 10))
-;; #unity/Vector4 [-12.0 -18.0 -16.0 -14.0]
-```
+---
 
-## v4*
+### [`v3div`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L307) 
 #### Syntax
-`(v4* v x)`
-
-#### Arguments
-* `v` [`Vector4`][v4] the vector to multiply
-* `x` `float` the scalar to multiply
-
+`(v3div args*)`  
 #### Description
-Multiplies a [Vector4][v4]'s components by a scalar. Note that this is not variadic and that the vector must be the first argument.
+Divides a UnityEngine.Vector3 by one or more floats. The UnityEngine.Vector3 must be the first argument (so the arguments of this function do not commute).
 
-Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+If called with one UnityEngine.Vector3, returns that Vector3 with its components inverted.
 
-#### Examples
-```clojure
-(v4* (v4 1 2 3 4) 10)
-;; #unity/Vector4 [40.0 10.0 20.0 30.0]
-```
+Calls to this function will be inlined if possible.
 
+---
 
-## v4+
+### [`v4div`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L318) 
 #### Syntax
-`(v4+ & vs)`
-
-#### Arguments
-* `vs` zero or more [`Vector4`][v4]s
-
+`(v4div args*)`  
 #### Description
-Add [Vector4][v4]s.
+Divides a UnityEngine.Vector4 by one or more floats. The UnityEngine.Vector4 must be the first argument (so the arguments of this function do not commute).
 
-Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+If called with one UnityEngine.Vector4, returns that Vector4 with its components inverted.
 
-#### Examples
-```clojure
-(v4+)
-;; #unity/Vector4 [0.0 0.0 0.0 0.0]
-```
+Calls to this function will be inlined if possible.
 
-```clojure
-(v4+ (v4 1 2 3 4))
-;; #unity/Vector4 [4.0 1.0 2.0 3.0]
-```
+---
 
-```clojure
-(v4+ (v4 1 2 3 4) (v4 5 6 7 8))
-;; #unity/Vector4 [12.0 6.0 8.0 10.0]
-```
-
-```clojure
-(v4+ (v4 1 2 3 4) (v4 5 6 7 8) (v4 9 10 11 12))
-;; #unity/Vector4 [24.0 15.0 18.0 21.0]
-```
-
-## v4div
+### [`qq*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L340) 
 #### Syntax
-`(v4div v x)`
-
-#### Arguments
-* `v` [`Vector4`][v4] vector to divide
-* `x` `float` scalar to divide by
-
+`(qq* args*)`  
 #### Description
-Divide a [Vector4][v4]'s components by a scalar. Note that this is not variadic and the first argument must be a vector.
+Multiplies one or more UnityEngine.Quaternions.
 
-Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+If called with zero arguments, returns UnityEngine.Quaternion/identity. If called with one argument, returns that argument.
 
-#### Examples
-```clojure
-(v4div (v4 2 4 6 8) 2)
-;; #unity/Vector4 [4.0 1.0 2.0 3.0]
-```
+Calls to this function will be inlined if possible.
 
-## v4scale
+---
+
+### [`qv*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L354) 
 #### Syntax
-`(v4scale a b)`
-
-#### Arguments
-* `a` [`Vector4`][v4] vector to scale
-* `b` [`Vector4`][v4] vector to scale
-
+`(qv* args*)`  
 #### Description
-Perform component-wise vector multiplication. Note that this is not variadic.
+Multiplies a UnityEngine.Quaternion by one or more UnityEngine.Vector3s. The first argument must be a Quaternion, and the remaining arguments must be Vector3s.
 
-Due to our current implementation, `Vector4`s will print out with their components in *alphabetical order* meaning the last component `w` will actually print *first*. This may be surprising if you are expecting the more traditional `x, y, z, w` component order.
+Calls to this function will be inlined if possible.
 
-#### Examples
-```clojure
-(v4scale (v4 1 2 3 4) (v4 5 6 7 8))
-;; #unity/Vector4 [32.0 5.0 12.0 21.0]
-```
+---
 
-```clojure
-(v4scale (v4 1 2 3 4) (v4 10))
-;; #unity/Vector4 [40.0 10.0 20.0 30.0]
-```
+### [`q*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L364) 
+#### Syntax
+`(q* args*)`  
+#### Description
+Multiplies a UnityEngine.Quaternion by one or more UnityEngine.Vector3s or Quaternions.
 
-```clojure
-(v4scale (v4 2) (v4 3))
-;; #unity/Vector4 [6.0 6.0 6.0 6.0]
-```
+Calls to this function will be inlined if possible.
 
-[v2]: https://docs.unity3d.com/ScriptReference/Vector2.html
-[v3]: https://docs.unity3d.com/ScriptReference/Vector3.html
-[v4]: https://docs.unity3d.com/ScriptReference/Vector4.html
+---
+
+### [`euler`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L372) 
+#### Syntax
+`(euler v)`  
+#### Description
+Wraps UnityEngine.Quaternion/Euler.
+
+  Calls to this function will be inlined if possible.
+
+---
+
+### [`euler-angles`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L379) 
+#### Syntax
+`(euler-angles q)`  
+#### Description
+Wraps the eulerAngles method of UnityEngine.Quaternion.
+
+  Calls to this function will be inlined if possible.
+
+---
+
+### [`to-angle-axis`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L386) 
+#### Syntax
+`(to-angle-axis q)`  
+#### Description
+Given a Quaternion q, returns a collection containing the angle (float) and axis (Vector3) that represents that Quaternion, as set by the ToAngleAxis method of Quaternions.
+
+  Calls to this function will be inlined if possible.
+
+---
+
+### [`angle-axis`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L393) 
+#### Syntax
+`(angle-axis angle axis)`  
+#### Description
+Given an angle (float) and an axis (Vector3), constructs a Quarternion, as per UnityEngine.Quaternion/AngleAxis.
+
+  Calls to this function will be inlined if possible.
+
+---
+
+### [`qforward`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L400) 
+#### Syntax
+`(qforward q)`  
+#### Description
+Given a Quaternion q, returns the Vector3 derived by multiplying q by UnityEngine.Vector3/forward.
+
+  Calls to this function will be inlined if possible.
+
+---
+
+### [`aa`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L407) 
+#### Syntax
+`(aa ang x y z)`  
+#### Description
+Shortcut for angle-axis. (aa a x y z) is the same as (angle-axis a (v3 x y z)).
+
+  Calls to this function will be inlined if possible.
+
+---
+
+### [`v2scale`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L430) 
+#### Syntax
+`(v2scale args*)`  
+#### Description
+Scales one or more UnityEngine.Vector2s, as per UnityEngine.Vector2/Scale.
+
+If called with zero arguments, returns UnityEngine.Vector2/one. If called with one argument, that argument is returned, as with `identity`.
+
+Calls to this function will be inlined if possible.
+
+---
+
+### [`v3scale`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L441) 
+#### Syntax
+`(v3scale args*)`  
+#### Description
+Scales one or more UnityEngine.Vector3s, as per UnityEngine.Vector3/Scale.
+
+If called with zero arguments, returns UnityEngine.Vector3/one. If called with one argument, that argument is returned, as with `identity`.
+
+Calls to this function will be inlined if possible.
+
+---
+
+### [`v4scale`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L452) 
+#### Syntax
+`(v4scale args*)`  
+#### Description
+Scales one or more UnityEngine.Vector4s, as per UnityEngine.Vector4/Scale.
+
+If called with zero arguments, returns UnityEngine.Vector4/one. If called with one argument, that argument is returned, as with `identity`.
+
+Calls to this function will be inlined if possible.
+
+---
+
+### [`matrix4x4`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L492) 
+#### Syntax
+`(matrix4x4)`  
+`(matrix4x4 a)`  
+`(matrix4x4 r0 r1 r2 r3)`  
+`(matrix4x4 a b c d e f g h i j k l m n o p)`  
+#### Description
+Constructs a 4x4 Matrix
+
+---
+
