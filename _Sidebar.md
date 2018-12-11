@@ -28,6 +28,7 @@
 ## API Reference
 * [arcadia.core](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.core) *incomplete*
 * [arcadia.linear](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.linear) *incomplete*
+* [arcadia.debug](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.debug)
 
 ## Community
 * [Forum](https://gitter.im/arcadia-unity/Arcadia)
