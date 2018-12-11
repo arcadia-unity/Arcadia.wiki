@@ -26,7 +26,7 @@ Arcadia's nREPL implementation usable from [cider](https://github.com/clojure-em
 
 ##### inf-clojure via socket-repl
 
-1. Install the [inf-clojure package](https://github.com/clojure-emacs/inf-clojure).
+1. Install the [inf-clojure package](https://github.com/clojure-emacs/inf-clojure), and follow the instructions on its repo for activating it for Clojure files.
 2. Place the following snippet in your `.emacs` file, `.init` file, or wherever else it's likely to be evaluated on Emacs startup.
 
 ```elisp
@@ -50,6 +50,7 @@ Arcadia's nREPL implementation usable from [cider](https://github.com/clojure-em
 ;; hack that disables eldoc for inf-clojure.
 (advice-add 'inf-clojure-eldoc-setup :around #'arcadia-inf-clojure-eldoc-setup-wrapper)
 ```
+Once Unity is running Arcadia, type `M-x arcadia-repl` to connect via an `inf-clojure` REPL. Most `inf-clojure` commands should work as normal.
 
 #### Vim
 
