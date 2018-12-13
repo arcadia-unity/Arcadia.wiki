@@ -1,6 +1,6 @@
 This is a reflection of the API on the `beta` branch.
 
-### [`log`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L36) 
+### [`log`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L37) 
 #### Syntax
 `(log & args)`  
 #### Description
@@ -10,7 +10,7 @@ Log message to the Unity console. Arguments are combined into a string.
 
 ---
 
-### [`null->nil`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L46) 
+### [`null->nil`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L47) 
 #### Syntax
 `(null->nil x)`  
 #### Description
@@ -21,19 +21,20 @@ Same as `identity`, except if `x` is a null `UnityEngine.Object`,
 
 ---
 
-### [`null?`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L54) 
+### [`null?`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L55) 
 #### Syntax
 `(null? x)`  
 #### Description
-Should `x` be considered `nil`? `(null? x)` will evalute to `true`
-  if `x` is in fact `nil`, or if `x` is a `UnityEngine.Object` instance
-  such that  returns `true`.
+Should `x` be considered `nil`? `(null? x)` will evalute to `true` if
+  `x` is in fact `nil`, or if `x` is a `UnityEngine.Object` instance
+  such that  returns
+  `true`. Otherwise will return `false`.
 
   More details and rationale are available in [the wiki](https://github.com/arcadia-unity/Arcadia/wiki/Null,-Nil,-and-UnityEngine.Object).
 
 ---
 
-### [`instantiate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L68) 
+### [`instantiate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L70) 
 #### Syntax
 `(instantiate original)`  
 `(instantiate original position)`  
@@ -46,18 +47,20 @@ Clones the original object and returns the clone. The clone can
 
 ---
 
-### [`create-primitive`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L87) 
+### [`create-primitive`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L89) 
 #### Syntax
 `(create-primitive prim)`  
 `(create-primitive prim name)`  
 #### Description
 Creates a game object with a primitive mesh renderer and appropriate
-  collider. `prim` can be a [`PrimitiveType`](https://docs.unity3d.com/ScriptReference/PrimitiveType.html) or one of `:sphere` `:capsule`
-  `:cylinder` `:cube` `:plane` `:quad`. Wraps [`GameObject/CreatePrimitive`](https://docs.unity3d.com/ScriptReference/GameObject.CreatePrimitive.html).
+  collider. `prim` can be a [`PrimitiveType`](https://docs.unity3d.com/ScriptReference/PrimitiveType.html) or one of `:sphere`
+  `:capsule` `:cylinder` `:cube` `:plane` `:quad`. If supplied, the
+  third argument should be a string, and will be set as the name of
+  the newly created GameObject. Wraps [`GameObject/CreatePrimitive`](https://docs.unity3d.com/ScriptReference/GameObject.CreatePrimitive.html).
 
 ---
 
-### [`destroy`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L107) 
+### [`destroy`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L111) 
 #### Syntax
 `(destroy obj)`  
 `(destroy obj t)`  
@@ -67,7 +70,7 @@ Removes a GameObject, component or asset. When called with `t`, the removal
 
 ---
 
-### [`destroy-immediate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L115) 
+### [`destroy-immediate`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L119) 
 #### Syntax
 `(destroy-immediate obj)`  
 #### Description
@@ -76,7 +79,7 @@ Removes a GameObject, component or asset immediately.
 
 ---
 
-### [`retire`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L121) 
+### [`retire`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L125) 
 #### Syntax
 `(retire obj)`  
 #### Description
@@ -84,301 +87,300 @@ If in Play mode, calls [`Object/Destroy`](https://docs.unity3d.com/ScriptReferen
 
 ---
 
-### [`object-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L128) 
+### [`object-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L132) 
 #### Syntax
 `(object-typed t)`  
 #### Description
-Returns one object of Type `t`. The object selected seems to be
-  the first object in the array returned by `objects-typed`.
-  Wraps [`Object/FindObjectOfType`](https://docs.unity3d.com/ScriptReference/Object.FindObjectOfType.html).
+Returns one live instance of UnityEngine.Object subclass type `t`
+  from the scene graph, or `nil` if no such object can be found. Wraps
+  [`Object/FindObjectOfType`](https://docs.unity3d.com/ScriptReference/Object.FindObjectOfType.html).
 
 ---
 
-### [`objects-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L134) 
+### [`objects-typed`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L139) 
 #### Syntax
 `(objects-typed t)`  
 #### Description
-Returns an array of all active loaded objects of Type `t`. The order is consistent
-  but undefined. Wraps [`Object/FindObjectsOfType`](https://docs.unity3d.com/ScriptReference/Object.FindObjectsOfType.html).
+Returns a sequence of all live instances of UnityEngine.Object subclass
+  type `t` in the scene graph. Wraps [`Object/FindObjectsOfType`](https://docs.unity3d.com/ScriptReference/Object.FindObjectsOfType.html).
 
 ---
 
-### [`object-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L139) 
+### [`object-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L145) 
 #### Syntax
-`(object-named name)`  
+`(object-named name-or-regex)`  
 #### Description
-Returns one [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) named `name`. Wraps [`GameObject/Find`](https://docs.unity3d.com/ScriptReference/GameObject.Find.html).
+Returns one live GameObject from the scene graph, the name of which
+  matches `name-or-regex`. `name-or-regex` may be a string or a
+  regular expression object.
 
 ---
 
-### [`objects-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L143) 
+### [`objects-named`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L171) 
 #### Syntax
-`(objects-named name)`  
+`(objects-named name-or-regex)`  
 #### Description
-Returns a sequence of all [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html)s named `name`. `name` can be a string or a regular expression.
+Returns a sequence of all live [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html)s in the scene graph, the
+  name of which match `name-or-regex`. `name-or-regex` may be a string
+  or a regular expression object.
 
 ---
 
-### [`object-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L156) 
+### [`object-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L194) 
 #### Syntax
 `(object-tagged t)`  
 #### Description
-Returns one active [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) tagged `t`. Tags are managed from the
-  [Unity Tag Manager](https://docs.unity3d.com/Manual/class-TagManager.html).
+Returns one live [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) tagged `t` from the scene graph,
+  or `nil` if no such GameObjects exist.
+
   Wraps [`GameObject/FindWithTag`](https://docs.unity3d.com/ScriptReference/GameObject.FindWithTag.html).
 
 ---
 
-### [`objects-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L162) 
+### [`objects-tagged`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L202) 
 #### Syntax
 `(objects-tagged t)`  
 #### Description
-Returns an array of active [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html)s tagged tag. Returns empty
-  array if no [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) was found. Tags are managed from the
-  [Unity Tag Manager](https://docs.unity3d.com/Manual/class-TagManager.html).
+Returns a sequence of live [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html)s tagged tag. Returns empty
+  array if no [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) was found.
   Wraps [`GameObject/FindGameObjectsWithTag`](https://docs.unity3d.com/ScriptReference/GameObject.FindGameObjectsWithTag.html).
 
 ---
 
-### [`gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L188) 
+### [`gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L228) 
 #### Syntax
 `(gobj x)`  
 #### Description
-Coerces `x`, expected to be a [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) or [`Component`](https://docs.unity3d.com/ScriptReference/Component.html), to a
-  corresponding live (non-destroyed) [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) instance or to nil by
+Coerces `x`, expected to be a GameObject or Component, to a
+  corresponding live (non-destroyed) GameObject instance or to `nil` by
   the following policy:
 
   - If `x` is a live GameObject, returns it.
-  - If `x` is a destroyed GameObject, returns nil.
-  - If `x` is a live Component instance, returns its containing GameObject.
-  - If `x` is a destroyed Component instance, returns nil.
-  - If `x` is nil, returns `nil`.
+  - If `x` is a destroyed GameObject, returns `nil`.
+  - If `x` is a live Component, returns its containing GameObject.
+  - If `x` is a destroyed Component, returns `nil`.
+  - If `x` is `nil`, returns `nil`.
   - Otherwise throws an ArgumentException.
 
 ---
 
-### [`child+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L225) 
+### [`child+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L265) 
 #### Syntax
 `(child+ x child)`  
 `(child+ x child world-position-stays)`  
 #### Description
-Makes `x` the new parent of `child`. `x` and `child` can be [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html)s or
-  [`Component`](https://docs.unity3d.com/ScriptReference/Component.html)s.
+Makes GameObject `x` the new parent of GameObject `child`. Returns `child`.
 
-  If `world-position-stays` is true then `child` retains its world position after
+  If `world-position-stays` is true, `child` retains its world position after
   being reparented.
 
 ---
 
-### [`child-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L244) 
+### [`child-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L281) 
 #### Syntax
 `(child- x child)`  
 `(child- x child world-position-stays)`  
 #### Description
-Removes `x` as the parent of `child`. `x` and `child` can be [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html)s or
-  [`Component`](https://docs.unity3d.com/ScriptReference/Component.html)s.
+Removes GameObject `x` as the parent of GameObject `child`, 
+  moving `child` to the top of the scene graph hierarchy. Returns `nil`.
 
-  The new parent of `child` becomes  `nil` and it is moved to the top level of
-  the scene hierarchy.
-
-  If `world-position-stays` is true then `child` retains its world position after
-  being reparented.
+  If `world-position-stays` is `true`, `child` retains its world
+  position after being reparented.
 
 ---
 
-### [`children`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L274) 
+### [`children`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L295) 
 #### Syntax
 `(children x)`  
 #### Description
-Gets the children of `x` as a persistent vector. `x` can be a [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) or
-  a [`Component`](https://docs.unity3d.com/ScriptReference/Component.html).
+Gets the live children of GameObject `x` as a persistent vector of
+  GameObjects.
 
 ---
 
-### [`cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L294) 
+### [`cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L315) 
 #### Syntax
 `(cmpt x t)`  
 #### Description
-Returns the first [`Component`](https://docs.unity3d.com/ScriptReference/Component.html) of type `t` attached to `x`. Returns `nil` if no
-  such component is attached. `x` can be a [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) or [`Component`](https://docs.unity3d.com/ScriptReference/Component.html).
+Returns the first live Component of type `t` attached to GameObject
+  `x`. Returns `nil` if no such Component is attached.
 
 ---
 
-### [`cmpts`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L302) 
+### [`cmpts`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L321) 
 #### Syntax
 `(cmpts x t)`  
 #### Description
-Returns all [`Component`](https://docs.unity3d.com/ScriptReference/Component.html)s of type `t` attached to `x`
-  as a (possibly empty) array. `x` can be a [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) or [`Component`](https://docs.unity3d.com/ScriptReference/Component.html).
+Returns all live Components of type `t` attached to GameObject `x`
+  as a (possibly empty) array.
 
 ---
 
-### [`cmpt+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L310) 
+### [`cmpt+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L327) 
 #### Syntax
 `(cmpt+ x t)`  
 #### Description
-Adds a new [`Component`](https://docs.unity3d.com/ScriptReference/Component.html) of type `t` from `x`. `x` can be a [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) or
-  Component. Returns the new [`Component`](https://docs.unity3d.com/ScriptReference/Component.html).
+Adds a new Component of type `t` to GameObject `x`. Returns the new Component.
 
 ---
 
-### [`cmpt-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L320) 
+### [`cmpt-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L334) 
 #### Syntax
 `(cmpt- x t)`  
 #### Description
-Removes *every* [`Component`](https://docs.unity3d.com/ScriptReference/Component.html) of type `t` from `x`. `x` can be a [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) or
-  Component. Returns `nil`.
+Removes *every* Component of type `t` from GameObject `x`. Returns `nil`.
 
 ---
 
-### [`ensure-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L335) 
+### [`ensure-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L346) 
 #### Syntax
 `(ensure-cmpt x t)`  
 #### Description
-If [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) `x` has a component of type `t`, returns it. Otherwise, adds
+If GameObject `x` has a component of type `t`, returns it. Otherwise, adds
   a component of type `t` and returns the new instance.
 
 ---
 
-### [`with-gobj`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L355) *macro*
-#### Syntax
-`(with-gobj [gob-name x] & body)`  
-#### Description
-Bind the [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) `x` to the name `gob-name` in `body`. If `x` is a
-  Component its attached [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) is used.
-
----
-
-### [`with-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L362) *macro*
+### [`with-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L365) *macro*
 #### Syntax
 `(with-cmpt gob bindings & body)`  
 #### Description
 `binding => name component-type`
 
-  For each binding, looks up `component-type` on `gob` and binds it to `name`. If
-  Component does not exist, it is created and bound to `name`. Evalutes `body`
-  in the lexical context of all `name`s.
+  For each binding, binds `name` to an instance of class
+  `component-type` attached to GameObject `gob`. If no such instance
+  is currently attached to `x`, a new instance of `component-type`
+  will be created, attached to `x`, and bound to `name`. `body` is
+  then evaluated in the lexical context of all bindings.
 
 ---
 
-### [`if-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L380) *macro*
+### [`if-cmpt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L385) *macro*
 #### Syntax
 `(if-cmpt gob [cmpt-name cmpt-type] then & else)`  
 #### Description
-Execute body of code if `gob` has a component of type `cmpt-type`
+If a component of type `cmpt-type` is attached to GameObject `gob`,
+  binds it to `cmpt-name`, then evaluates and returns `then` in the
+  lexical scope of that binding. Otherwise evaluates and returns
+  `else`, if provided, or returns `nil` if `else` is not provided.
 
 ---
 
-### [`descendents`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L395) 
+### [`descendents`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L400) 
 #### Syntax
 `(descendents x)`  
 #### Description
-Returns a sequence of `x`'s children. `x` can be a [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) or a [`Component`](https://docs.unity3d.com/ScriptReference/Component.html).
+Returns a sequence containing all descendents of GameObject `x` in
+  depth-first order. The descendents of `x` are all GameObjects
+  attached as children to `x` in the Unity hierarchy; all of those
+  GameObject's children; and so on.
 
 ---
 
-### [`available-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L414) 
+### [`available-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L422) 
 #### Syntax
 `(available-hooks)`  
 #### Description
-Returns a sorted seq of all permissible hook keywords.
+Returns a sorted seq of all permissible hook event keywords.
 
 ---
 
-### [`hook+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L442) 
+### [`hook+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L450) 
 #### Syntax
 `(hook+ obj event-kw k f)`  
 #### Description
-Attach a Clojure function to a Unity event on `obj`. The function `f`
-  will be invoked every time the event identified by `event-kw` is sent by Unity. `f`
-  must have the same arity as the expected Unity event. When called with a key `k`
-  this key can be passed to `event-kw-` to remove the function.
+Attach a Clojure function, which may be a Var instance, to GameObject
+  `obj`. The function `f` will be invoked every time the event
+  identified by `event-kw` is triggered by Unity.
+
+  `f` must be a function of 2 arguments, plus however many arguments
+  the corresponding Unity event function takes. The first argument is
+  the GameObject `obj` that `f` is attached to. The second argument is
+  the key `k` it was attached with. The remaining arguments are the
+  arguments normally passed to the corresponding Unity event function.
+
+  Returns `nil`.
+#### See Also
+* [Unity Event Functions](https://docs.unity3d.com/Manual/EventFunctions.html)
 
 ---
 
-### [`hook-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L453) 
+### [`hook-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L470) 
 #### Syntax
 `(hook- obj event-kw key)`  
 #### Description
-Removes callback from [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) `obj` on the Unity event
+Removes hook function from GameObject `obj` on the Unity event
   corresponding to `event-kw` at `key`, if it exists. Reverse of
 
 ```clj
-(hook+ obj event-kw key)
+  (hook+ obj event-kw key hook-function)
 ```
 
   Returns `nil`.
 
 ---
 
-### [`clear-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L467) 
+### [`clear-hooks`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L484) 
 #### Syntax
 `(clear-hooks obj event-kw)`  
 #### Description
-Removes all callbacks on the Unity event corresponding to
+Removes all hook functions on the Unity event corresponding to
   `event-kw`, regardless of their keys.
 
 ---
 
-### [`hook`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L475) 
+### [`hook`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L492) 
 #### Syntax
 `(hook obj event-kw key)`  
 #### Description
-Retrieves a callback from a [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) `obj`. `event-kw` is a
-  keyword specifying the Unity event of the callback, and `key` is
-  the key of the callback.
+Retrieves an attached hook function from GameObject
+  `obj`. `event-kw` is a keyword specifying the Unity event of the
+  hook function, and `key` is the key of the hook function.
 
-  In other words, retrieves any callback function attached via
+  In other words, retrieves any hook function attached via
 
 ```clj
-(hook+ obj event-kw key callback)
+  (hook+ obj event-kw key hook-function)
 ```
 
   or the equivalent.
 
-  If `key` is not supplied, `hook` uses `:default` as key. This is the same as
-
-(hook obj event-kw :default)
-
 ---
 
-### [`state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L508) 
+### [`state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L521) 
 #### Syntax
 `(state gobj)`  
 `(state gobj k)`  
 #### Description
-Returns the state of object `go` at key `k`.
+Returns the state of GameObject `go` at key `k`.
 
 ---
 
-### [`state+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L530) 
+### [`state+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L543) 
 #### Syntax
-`(state+ go v)`  
 `(state+ go k v)`  
 #### Description
-Sets the state of object `go` to value `v` at key `k`. If no key is provided, 
+Sets the state of GameObject `go` to value `v` at key `k`. Returns `v`.
 
 ---
 
-### [`state-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L539) 
+### [`state-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L550) 
 #### Syntax
-`(state- go)`  
 `(state- go k)`  
 #### Description
-Removes the state of object `go` at key `k`. If no key is provided,
-  removes state at key `default`.
+Removes the state of object `go` at key `k`.
 
 ---
 
-### [`clear-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L549) 
+### [`clear-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L557) 
 #### Syntax
 `(clear-state go)`  
 #### Description
-Removes all state from the [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) `go`.
+Removes all state from the GameObject `go`.
 
 ---
 
-### [`update-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L556) 
+### [`update-state`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L564) 
 #### Syntax
 `(update-state go k f)`  
 `(update-state go k f x)`  
@@ -386,31 +388,58 @@ Removes all state from the [`GameObject`](https://docs.unity3d.com/ScriptReferen
 `(update-state go k f x y z)`  
 `(update-state go k f x y z & args)`  
 #### Description
-Updates the state of object `go` with function `f` and additional
-  arguments `args` at key `k`. Args are applied in the same order as
-  .
+Updates the state of GameObject `go` at key `k` with function `f` and
+  additional arguments `args`. Args are applied in the same order as
+  . Returns the new value of the state at `k`.
 
 ---
 
-### [`role`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L679) 
+### [`role`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L692) 
 #### Syntax
 `(role obj k)`  
 #### Description
-Returns a hashmap of the state and hooks associates with role `k` on
-  [`GameObject`](https://docs.unity3d.com/ScriptReference/GameObject.html) `obj`.
+Returns a map of all hooks and state attached to GameObject `obj` on key `k`. Within the returned map, keys will be either hook event keywords such as `:update`, `:on-collision-enter`, etc, or `:state`.
+
+```clj
+(hook+ obj :update :test #'on-update)
+(state+ obj :test {:speed 3, :mass 4})
+
+(role obj :test)
+;; returns:
+;; {:state {:speed 3, :mass 4},
+;;  :update #'on-update}
+```
 
 ---
 
-### [`roles`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L712) 
+### [`roles`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L734) 
 #### Syntax
 `(roles obj)`  
 #### Description
-Returns a map of roke keys to role specification maps that include state and
-  hook keys.
+Returns a map containing all the roles attached to GameObject
+  `obj`. For each entry in this map, the key is the key of some hooks
+  or state attached to `obj`, and the value is the map one would get
+  by calling `(role obj k)` for that key `k`. For example:
+
+  ```clj
+(hook+ obj :update :key-a #'on-update)
+(state+ obj :key-a {:speed 3, :mass 4})
+
+(hook+ obj :update :key-b #'other-on-update)
+(state+ obj :key-b {:name "bob", :health 5})
+
+(roles obj)
+;; returns:
+;; {:key-a {:state {:speed 3, :mass 4},
+;;          :update #'on-update},
+;;  :key-b {:state {:name "bob", :health 5},
+;;          :update #'other-on-update}}
+  ```
+  Roundtrips with `roles+`.
 
 ---
 
-### [`defrole`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L771) *macro*
+### [`defrole`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L811) *macro*
 #### Description
 `(defrole name entry*)`
 
@@ -471,7 +500,7 @@ Note that generating vars is usually a bad idea because it messes with
 
 ---
 
-### [`mutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L892) 
+### [`mutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L932) 
 #### Syntax
 #### Description
 Given a persistent representation of a mutable datatype defined via
@@ -486,7 +515,7 @@ Roundtrips with `snapshot`; that is, for any instance `x` of a type defined via 
 
 ---
 
-### [`defmutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L1048) *macro*
+### [`defmutable`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L1088) *macro*
 #### Description
 `(defmutable [name [fields*] other*])`
 
@@ -532,7 +561,7 @@ Roundtrips with `snapshot`; that is, for any instance `x` of a type defined via 
 
 ---
 
-### [`defmutable-once`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L1273) *macro*
+### [`defmutable-once`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/core.clj#L1313) *macro*
 #### Syntax
 `(defmutable-once & [name :as args])`  
 #### Description
