@@ -16,6 +16,13 @@ Noteworthy configuration options include:
 
   Specify whether Arcadia should automatically reload Clojure files corresponding to already-loaded namespaces when they are saved, similar to Clojurescript's [Figwheel](https://github.com/bhauman/lein-figwheel) library.
 
+- `:non-serializable-hooks`
+
+  Specify how to react when non-serializable hooks (anything but vars) are attached to a GameObject. Possible values are:
+  - `:error` throw an exception
+  - `:warning` print a warning to the Unity console (this is the default)
+  - `:allow` silently allow it
+
 - `:repl/injections`
 
   Specify forms to evaluate along with every form entered into the repl. Useful for things like always having the `clojure.repl` namespace available (ie, `:repl/injections (use 'clojure.repl)`).
