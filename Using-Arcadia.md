@@ -58,8 +58,7 @@ Unity's [OnCollisionEnter event](https://docs.unity3d.com/ScriptReference/Collid
       (log "just bumped into" (.. collision gameObject name)))))
 ```
 
-
-
+##### defmutable
 
 The hook system is complemented by a type-definition mechanism for high-performance mutable state:
 
