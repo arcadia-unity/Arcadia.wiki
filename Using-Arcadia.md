@@ -60,7 +60,7 @@ Unity's [OnCollisionEnter event](https://docs.unity3d.com/ScriptReference/Collid
 
 ##### defmutable
 
-The hook system is complemented by a type-definition mechanism for high-performance mutable state:
+The hook system is complemented by [defmutable](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.core#defmutable-macro), a type-definition mechanism for high-performance mutable state:
 
 form                                      | description
 ----------------------------------------- | --------------------------------------------------------------------------------------
