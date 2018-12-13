@@ -26,8 +26,8 @@
 * [Debugging](https://github.com/arcadia-unity/Arcadia/wiki/Debugging)
 
 ## API Reference
-* [arcadia.core](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.core) *incomplete*
-* [arcadia.linear](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.linear) *incomplete*
+* [arcadia.core](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.core)
+* [arcadia.linear](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.linear)
 * [arcadia.debug](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.debug)
 * [arcadia.introspection](https://github.com/arcadia-unity/Arcadia/wiki/arcadia.introspection)
 
