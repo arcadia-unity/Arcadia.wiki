@@ -196,9 +196,16 @@ All keys can be accessed and managed at once using `roles` and `roles+`.
 
 ##### Why use Vars rather than functions?
 
-While anonymous `fn` functions can be used as hook callbacks, Vars are greatly preferred because they can be serialized. Any data that would be closed over by an anonymous function instance can be stored in the state corresponding to a callback Var.
+While anonymous `fn` functions and other `IFn`s can be used as hooks, Vars are greatly preferred because they can be serialized. Without serialization, hooks cannot be:
 
-For example, consider the following function that takes a GameObject and a numeric rate of spin, and starts the GameObject spinning at that rate.
+* Cloned using `instantiate`
+* Displayed in the inspector
+* Saved into a scene
+* Saved into a prefab
+
+Due to these limitations, Arcadia will by default issue a warning to the console if you attach a hook to an object that is not a var. This behavior can be controlled in your configuration file as documented in the [Configuration page of the wiki](https://github.com/arcadia-unity/Arcadia/wiki/Configuration).
+
+Any data that would be closed over by an anonymous function instance can be stored in the state corresponding to a callback Var. For example, consider the following function that takes a GameObject and a numeric rate of spin, and starts the GameObject spinning at that rate.
 
 ```clojure
 (defn start-spinning [obj, rate]
@@ -211,7 +218,7 @@ For example, consider the following function that takes a GameObject and a numer
       {:update f})))
 ```
 
-Here we attach an anonymous `fn` to `obj` as the `:update` hook. Anonymous `fn`'s cannot serialize, therefore this GameObject cannot serialize, greatly limiting its role in our scene.
+Here we attach an anonymous `fn` to `obj` as the `:update` hook. Anonymous `fn`'s cannot serialize, therefore this GameObject cannot serialize, greatly limiting its role in our scene as described above.
 
 We can solve this problem by boosting the `:update` hook into a top-level named function, and storing `rate` in the state:
 
