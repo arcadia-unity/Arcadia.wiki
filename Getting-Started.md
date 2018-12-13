@@ -32,6 +32,8 @@ By default, Unity is configured in a way that does not allow Arcadia to run well
 
 #### Mono Runtime
 
+Unity 2018.3 uses a Mono 4.x Runtime by default which works great with Arcadia. If you are on 2018.3 or later, you don't need to do anything more to make Arcadia work. If you are on an older version of Unity, read on.
+
 Unity uses an older version of .NET by default that they call "3.5 Equivalent" which prevents any Clojure code from running. To change this to the more current "4.x Equivalent", select from the main menu Edit → Project Settings → Player. This will open the Player inspector in your inspector tab. In the Player inspector, locate Other Settings → Configuration → Scripting Runtime Version and set that to ".NET 4.x Equivalent"
 
 ![](https://i.imgur.com/znhOWEz.png)
