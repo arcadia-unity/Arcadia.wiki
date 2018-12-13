@@ -45,17 +45,7 @@ At the moment the `break` macro takes a single keyword-arguments
   the breakpoint will be entered as normal, otherwise it will be
   skipped.
 
-```
-my.namespace=> (defn some-func [x]
-                  (break :when (< x 5))
-                  x)
-#'arcadia.debug/some-func
-my.namespace=> (some-func 7)
-7
-my.namespace=> (some-func 3)
-debug:13=> x
-3
-```
+````
 
 `break` always returns `nil`.
 
