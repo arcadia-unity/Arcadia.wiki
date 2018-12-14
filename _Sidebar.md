@@ -22,6 +22,7 @@
 * [Testing](https://github.com/arcadia-unity/Arcadia/wiki/Testing)
 * [Roadmap](https://github.com/arcadia-unity/Arcadia/wiki/Roadmap)
 * [Gotchas](https://github.com/arcadia-unity/Arcadia/wiki/Gotchas)
+* [Limitations](https://github.com/arcadia-unity/Arcadia/wiki/Limitations)
 * [Resources](https://github.com/arcadia-unity/Arcadia/wiki/Resources)
 * [FAQ from Gitter](https://github.com/arcadia-unity/Arcadia/wiki/FAQ-from-gitter)
 * [Debugging](https://github.com/arcadia-unity/Arcadia/wiki/Debugging)
