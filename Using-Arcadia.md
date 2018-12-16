@@ -303,6 +303,10 @@ The `Assets` folder is the root of your namespaces. So a file at `Assets/game/lo
 
 In addition to that you can specify additional namespace roots in your `configuration.edn` file using the `:source-paths` key. It expects a vector of strings that describe paths relative to `Assets` to act as additional namespace roots. These paths take precedence over `Assets` for the purposes of namespace resolution.
 
+##### `project.clj`
+
+Arcadia supports sub-projects that contain a Leiningen-formatted `project.clj` file. Folders under `Assets` that contain such a file will have their `src` subdirectory added as namespace root, if such a subdirectory exists. Additionally, if the `project.clj` file declares any `:source-paths` those will be added as namespace roots as well.
+
 #### VM Restarting
 
 Unity will restart the Mono VM at specific times
