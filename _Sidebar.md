@@ -15,6 +15,7 @@
   * [Namespace Roots](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#namespace-roots)
   * [VM Restarting](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#vm-restarting)
 * [Configuration](https://github.com/arcadia-unity/Arcadia/wiki/Configuration)
+* [project.clj](https://github.com/arcadia-unity/Arcadia/wiki/project.clj)
 * [Stacktraces and Error Reporting](https://github.com/arcadia-unity/Arcadia/wiki/Stacktraces-and-Error-Reporting)
 * [Optimizations](https://github.com/arcadia-unity/Arcadia/wiki/Optimizations)
   * [Improving Startup Times](https://github.com/arcadia-unity/Arcadia/wiki/Optimizations#improving-startup-times)
