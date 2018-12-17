@@ -4,6 +4,10 @@ To determine the final set of configuration settings, Arcadia merges the user-su
 
 Noteworthy configuration options include:
 
+- `:export-namespaces`
+
+  Vector of symbols of namespaces to compile when exporting.
+
 - `:source-paths`
 
   Specify paths to Clojure source Arcadia wouldn't pick up on otherwise.
