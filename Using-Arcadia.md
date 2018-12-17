@@ -315,3 +315,11 @@ Unity will restart the Mono VM at specific times
 - Whenever the editor enters play mode
 
 When this happens, your REPL connection will be interrupted and you will have to reconnect. Any state you had set up in the REPL will be lost and you will have to re-`require` any namespaces you were working with. This is a deep part of Unity's architecture and not something we can meaningfully affect, unfortunately.
+
+#### Exporting
+
+To make your game playable outside of Unity you have to export it. This is a three step process:
+
+1. Declare the Clojure namespaces you intend to include in your exported game in the `:export-namespaces` key in your `configuration.edn` file. The expected syntax is a vector of symbols where each symbol corresponds to a namespace. Each namespace will be compiled along with every namespace it `require`s or `use`s. Make sure not to include namespaces that refer to any types under `UnityEditor` as they will not be usable in export.
+2. Click Arcadia → Prepare for Export. This will compile your Clojure code to `.dll` files that Unity can export. Arcadia is in an indeterminate state after you've done this, so proceed immediately to step 3.
+3. Click File → Build Settings... and [build your Unity game as normal](https://docs.unity3d.com/Manual/PublishingBuilds.html). The compiled Arcadia files will be automatically cleaned up. 
