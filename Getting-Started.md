@@ -26,17 +26,19 @@ Unity creates four folders to manage each project: Temp, Assets, Library, Projec
 
 You now have a new Unity project, almost ready for Arcadia.
 
-### Unity Configuration
+### Mono Runtime Configuration
 
-By default, Unity is configured in a way that does not allow Arcadia to run well.
+There are three settings under Edit → Project Settings → Player that need to be set so that Arcadia runs in the proper Mono environment:
 
-#### Mono Runtime
+* Scripting Runtime: .NET 4.x Equivalent
+* Scripting Backend: Mono
+* Api Compatibility Level: .NET 4.x
 
-Unity 2018.3 uses a Mono 4.x Runtime by default which works great with Arcadia. If you are on 2018.3 or later, you don't need to do anything more to make Arcadia work. If you are on an older version of Unity, read on.
+This varies a bit between versions of Unity, but generally these settings are found in the Player inspector under Other Settings → Configuration. The final inspector should look something like this:
 
-Unity uses an older version of .NET by default that they call "3.5 Equivalent" which prevents any Clojure code from running. To change this to the more current "4.x Equivalent", select from the main menu Edit → Project Settings → Player. This will open the Player inspector in your inspector tab. In the Player inspector, locate Other Settings → Configuration → Scripting Runtime Version and set that to ".NET 4.x Equivalent"
+![](https://i.imgur.com/4dtLPFK.png)
 
-![](https://i.imgur.com/znhOWEz.png)
+You may be asked to restart Unity. This is normal, let Unity do its thing.
 
 ### Cloning Arcadia
 
