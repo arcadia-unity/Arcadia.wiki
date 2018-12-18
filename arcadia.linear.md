@@ -1,4 +1,4 @@
-### [`v2`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L117) 
+### [`v2`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L117) 
 #### Syntax
 `(v2)`  
 `(v2 x)`  
@@ -11,7 +11,7 @@ Constructs a [`Vector2`](https://docs.unity3d.com/ScriptReference/Vector2.html).
 
 ---
 
-### [`v3`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L137) 
+### [`v3`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L137) 
 #### Syntax
 `(v3)`  
 `(v3 x)`  
@@ -24,7 +24,7 @@ Constructs a [`Vector3`](https://docs.unity3d.com/ScriptReference/Vector3.html).
 
 ---
 
-### [`v4`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L157) 
+### [`v4`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L157) 
 #### Syntax
 `(v4)`  
 `(v4 x)`  
@@ -37,7 +37,7 @@ Constructs a [`Vector4`](https://docs.unity3d.com/ScriptReference/Vector4.html).
 
 ---
 
-### [`qt`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L177) 
+### [`qt`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L177) 
 #### Syntax
 `(qt)`  
 `(qt a b c d)`  
@@ -48,7 +48,7 @@ Constructs a [`Quaternion`](https://docs.unity3d.com/ScriptReference/Quaternion.
 
 ---
 
-### [`v2+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L194) 
+### [`v2+`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L194) 
 #### Syntax
 `(v2+ args*)`  
 #### Description
@@ -60,7 +60,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v3+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L206) 
+### [`v3+`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L206) 
 #### Syntax
 `(v3+ args*)`  
 #### Description
@@ -72,7 +72,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v4+`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L218) 
+### [`v4+`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L218) 
 #### Syntax
 `(v4+ args*)`  
 #### Description
@@ -84,7 +84,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v2-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L233) 
+### [`v2-`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L233) 
 #### Syntax
 `(v2- args*)`  
 #### Description
@@ -96,7 +96,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v3-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L244) 
+### [`v3-`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L244) 
 #### Syntax
 `(v3- args*)`  
 #### Description
@@ -108,7 +108,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v4-`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L255) 
+### [`v4-`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L255) 
 #### Syntax
 `(v4- args*)`  
 #### Description
@@ -120,7 +120,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v2*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L268) 
+### [`v2*`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L268) 
 #### Syntax
 `(v2* args*)`  
 #### Description
@@ -132,7 +132,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v3*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L280) 
+### [`v3*`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L280) 
 #### Syntax
 `(v3* args*)`  
 #### Description
@@ -144,7 +144,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v4*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L292) 
+### [`v4*`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L292) 
 #### Syntax
 `(v4* args*)`  
 #### Description
@@ -156,7 +156,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v2div`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L307) 
+### [`v2div`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L307) 
 #### Syntax
 `(v2div args*)`  
 #### Description
@@ -168,7 +168,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v3div`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L318) 
+### [`v3div`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L318) 
 #### Syntax
 `(v3div args*)`  
 #### Description
@@ -180,7 +180,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v4div`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L329) 
+### [`v4div`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L329) 
 #### Syntax
 `(v4div args*)`  
 #### Description
@@ -192,7 +192,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`qq*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L351) 
+### [`qq*`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L351) 
 #### Syntax
 `(qq* args*)`  
 #### Description
@@ -204,7 +204,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`qv*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L365) 
+### [`qv*`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L365) 
 #### Syntax
 `(qv* args*)`  
 #### Description
@@ -214,7 +214,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`q*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L375) 
+### [`q*`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L375) 
 #### Syntax
 `(q* args*)`  
 #### Description
@@ -224,7 +224,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`euler`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L383) 
+### [`euler`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L383) 
 #### Syntax
 `(euler v)`  
 #### Description
@@ -234,7 +234,7 @@ Wraps [`Quaternion/Euler`](https://docs.unity3d.com/ScriptReference/Quaternion.E
 
 ---
 
-### [`euler-angles`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L390) 
+### [`euler-angles`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L390) 
 #### Syntax
 `(euler-angles q)`  
 #### Description
@@ -244,7 +244,7 @@ Wraps the [`Quaternion/eulerAngles`](https://docs.unity3d.com/ScriptReference/Qu
 
 ---
 
-### [`to-angle-axis`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L397) 
+### [`to-angle-axis`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L397) 
 #### Syntax
 `(to-angle-axis q)`  
 #### Description
@@ -254,7 +254,7 @@ Given a [`Quaternion`](https://docs.unity3d.com/ScriptReference/Quaternion.html)
 
 ---
 
-### [`angle-axis`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L404) 
+### [`angle-axis`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L404) 
 #### Syntax
 `(angle-axis angle axis)`  
 #### Description
@@ -264,7 +264,7 @@ Given an angle (float) and an axis ([`Vector3`](https://docs.unity3d.com/ScriptR
 
 ---
 
-### [`qforward`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L411) 
+### [`qforward`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L411) 
 #### Syntax
 `(qforward q)`  
 #### Description
@@ -274,7 +274,7 @@ Given a [`Quaternion`](https://docs.unity3d.com/ScriptReference/Quaternion.html)
 
 ---
 
-### [`aa`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L418) 
+### [`aa`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L418) 
 #### Syntax
 `(aa ang x y z)`  
 #### Description
@@ -284,7 +284,7 @@ Shortcut for angle-axis. `(aa a x y z)` is the same as `(angle-axis a (v3 x y z)
 
 ---
 
-### [`qlookat`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L425) 
+### [`qlookat`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L425) 
 #### Syntax
 `(qlookat here there)`  
 `(qlookat here there up)`  
@@ -295,7 +295,7 @@ Returns a [`Quaternion`](https://docs.unity3d.com/ScriptReference/Quaternion.htm
 
 ---
 
-### [`v2scale`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L444) 
+### [`v2scale`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L444) 
 #### Syntax
 `(v2scale args*)`  
 #### Description
@@ -307,7 +307,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v3scale`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L455) 
+### [`v3scale`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L455) 
 #### Syntax
 `(v3scale args*)`  
 #### Description
@@ -319,7 +319,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`v4scale`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L466) 
+### [`v4scale`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L466) 
 #### Syntax
 `(v4scale args*)`  
 #### Description
@@ -331,7 +331,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`matrix4x4`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L506) 
+### [`matrix4x4`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L506) 
 #### Syntax
 `(matrix4x4)`  
 `(matrix4x4 a)`  
@@ -342,7 +342,7 @@ Constructs a [`Matrix4x4`](https://docs.unity3d.com/ScriptReference/Matrix4x4.ht
 
 ---
 
-### [`m*`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L531) 
+### [`m*`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L531) 
 #### Syntax
 `(m*)`  
 `(m* a)`  
@@ -357,7 +357,7 @@ Calls to this function will be inlined if possible.
 
 ---
 
-### [`determinant`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L550) 
+### [`determinant`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L550) 
 #### Syntax
 `(determinant m)`  
 #### Description
@@ -365,7 +365,7 @@ Wraps [`Matrix4x4/determinant`](https://docs.unity3d.com/ScriptReference/Matrix4
 
 ---
 
-### [`transpose`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L555) 
+### [`transpose`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L555) 
 #### Syntax
 `(transpose m)`  
 #### Description
@@ -373,7 +373,7 @@ Wraps [`Matrix4x4/transpose`](https://docs.unity3d.com/ScriptReference/Matrix4x4
 
 ---
 
-### [`column`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L560) 
+### [`column`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L560) 
 #### Syntax
 `(column m col-inx)`  
 #### Description
@@ -381,7 +381,7 @@ Wraps [`Matrix4x4/GetColumn`](https://docs.unity3d.com/ScriptReference/Matrix4x4
 
 ---
 
-### [`row`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L565) 
+### [`row`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L565) 
 #### Syntax
 `(row m row-inx)`  
 #### Description
@@ -389,7 +389,7 @@ Wraps [`Matrix4x4/GetRow`](https://docs.unity3d.com/ScriptReference/Matrix4x4.Ge
 
 ---
 
-### [`put-column`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L570) 
+### [`put-column`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L570) 
 #### Syntax
 `(put-column m col-inx col)`  
 #### Description
@@ -397,7 +397,7 @@ Sets column number `col-inx` of [`Matrix4x4`](https://docs.unity3d.com/ScriptRef
 
 ---
 
-### [`put-row`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L575) 
+### [`put-row`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L575) 
 #### Syntax
 `(put-row m row-inx row)`  
 #### Description
@@ -405,7 +405,7 @@ Sets row number `row-inx` of [`Matrix4x4`](https://docs.unity3d.com/ScriptRefere
 
 ---
 
-### [`ortho`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L580) 
+### [`ortho`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L580) 
 #### Syntax
 `(ortho left right bottom top znear zfar)`  
 #### Description
@@ -413,7 +413,7 @@ Wraps [`Matrix4x4/Ortho`](https://docs.unity3d.com/ScriptReference/Matrix4x4.Ort
 
 ---
 
-### [`perspective`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L585) 
+### [`perspective`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L585) 
 #### Syntax
 `(perspective fov aspect znear zfar)`  
 #### Description
@@ -421,7 +421,7 @@ Wraps [`Matrix4x4/Perspective`](https://docs.unity3d.com/ScriptReference/Matrix4
 
 ---
 
-### [`inverse`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L590) 
+### [`inverse`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L590) 
 #### Syntax
 `(inverse m)`  
 #### Description
@@ -429,7 +429,7 @@ Wraps [`Matrix4x4/inverse`](https://docs.unity3d.com/ScriptReference/Matrix4x4-i
 
 ---
 
-### [`trs`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/linear.clj#L595) 
+### [`trs`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/linear.clj#L595) 
 #### Syntax
 `(trs t r s)`  
 #### Description
