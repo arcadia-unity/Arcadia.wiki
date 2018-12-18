@@ -732,8 +732,8 @@ Removes dynamic entry `k` from `defmutable` instance `x`.
   single thread (such as Unity's main game thread). These datatypes
   support snapshotting to persistent data via `snapshot`, and
   reconstruction from snapshots via `mutable`; snapshotting and
-  reconstructing are also integrated into `role+`, `state+`,
-  `update-state`, `role`, and `roles`.
+  reconstructing are also integrated into `state`, `state+`,
+  `update-state`, `role`, `role+`, and `roles`.
 
   `defmutable` instances may be mutated in two ways. Their fields may
   be mutated directly using `set!` and dot syntax. Fields may also be
@@ -760,10 +760,10 @@ Removes dynamic entry `k` from `defmutable` instance `x`.
   `defmutable` supports four special options to help define custom
   `snapshot` and `mutable` implementations:
 
-  `:snapshot`          
-  `:mutable`
-  `:snapshot-elements`
-  `:mutable-elements`
+  - `:snapshot`
+  - `:mutable`
+  - `:snapshot-elements`
+  - `:mutable-elements`
 
   `:snapshot` and `:mutable` expect their values to be in the
   following form:
@@ -799,7 +799,7 @@ Removes dynamic entry `k` from `defmutable` instance `x`.
   name of the type, and its expected arguments will be the initial
   values of `fields`, in order.
 
-  For example, given the followind `defmutable` definition:
+  For example, given the following `defmutable` definition:
 
   ```clj
   (defmutable Sheep [wooliness bouyancy])
@@ -829,7 +829,7 @@ Removes dynamic entry `k` from `defmutable` instance `x`.
 
 ---
 
-### [`defmutable-once`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/core.clj#L1531) *macro*
+### [`defmutable-once`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/core.clj#L1530) *macro*
 #### Syntax
 `(defmutable-once & [name :as args])`  
 #### Description
