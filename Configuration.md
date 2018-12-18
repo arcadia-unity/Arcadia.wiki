@@ -1,4 +1,4 @@
-Configuration for Arcadia is done via a user-supplied `configuration.edn` file that should be placed under `Assets` in your Unity project. Options to `configuration.edn` are given in the format of a Clojure map literal, and are documented in [`Arcadia/configuration.edn`](https://github.com/arcadia-unity/Arcadia/blob/develop/configuration.edn), which is also the default configuration file.
+Configuration for Arcadia is done via a user-supplied `configuration.edn` file that should be placed under `Assets` in your Unity project. Options to `configuration.edn` are given in the format of a Clojure map literal, and are documented in [`Arcadia/configuration.edn`](https://github.com/arcadia-unity/Arcadia/blob/master/configuration.edn), which is also the default configuration file.
 
 To determine the final set of configuration settings, Arcadia merges the user-supplied `configuration.edn` under `Assets` with the built-in `Arcadia/configuration.edn`; in other words, user settings overwrite those specified in `Arcadia/configuration.edn`. Please do not modify the default configuration file itself, as it provides the default behavior of Arcadia!
 
@@ -31,4 +31,4 @@ Noteworthy configuration options include:
 
   Specify forms to evaluate along with every form entered into the repl. Useful for things like always having the `clojure.repl` namespace available (ie, `:repl/injections (use 'clojure.repl)`).
 
-See [`Arcadia/configuration.edn`](https://github.com/arcadia-unity/Arcadia/blob/develop/configuration.edn) for more details.
+See [`Arcadia/configuration.edn`](https://github.com/arcadia-unity/Arcadia/blob/master/configuration.edn) for more details.
