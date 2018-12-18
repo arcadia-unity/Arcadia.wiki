@@ -1,4 +1,4 @@
-### [`break`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/debug.clj#L642) *macro*
+### [`break`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/debug.clj#L642) *macro*
 #### Syntax
 `(break & break-args)`  
 #### Description
@@ -65,3 +65,7 @@ breakpoints triggered by Unity events that run on Unity's main
 thread. In fact, if the REPL is also evaluating on the main thread,
 such a breakpoint will almost certainly crash that REPL (since its
 thread is blocked), and effectively crash Unity itself.
+
+
+---
+
