@@ -1,4 +1,4 @@
-### [`methods`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/introspection.clj#L32) 
+### [`methods`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/introspection.clj#L32) 
 #### Syntax
 `(methods t)`  
 `(methods t pattern)`  
@@ -9,7 +9,7 @@ Returns a sequence of `MethodInfo`s sorted by name of all the methods in `t`.
 
 ---
 
-### [`properties`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/introspection.clj#L48) 
+### [`properties`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/introspection.clj#L48) 
 #### Syntax
 `(properties t)`  
 `(properties t pattern)`  
@@ -20,7 +20,7 @@ Returns a sequence of `PropertyInfo`s sorted by name of all the properties in `t
 
 ---
 
-### [`fields`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/introspection.clj#L64) 
+### [`fields`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/introspection.clj#L64) 
 #### Syntax
 `(fields t)`  
 `(fields t pattern)`  
@@ -31,7 +31,7 @@ Returns a sequence of `FieldInfo`s sorted by name of all the fields in `t`.
 
 ---
 
-### [`constructors`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/introspection.clj#L80) 
+### [`constructors`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/introspection.clj#L80) 
 #### Syntax
 `(constructors t)`  
 #### Description
@@ -39,7 +39,7 @@ Returns an array of all the constructors in `t`
 
 ---
 
-### [`members`](https://github.com/arcadia-unity/Arcadia/blob/beta/Source/arcadia/introspection.clj#L85) 
+### [`members`](https://github.com/arcadia-unity/Arcadia/blob/master/Source/arcadia/introspection.clj#L85) 
 #### Syntax
 `(members t)`  
 `(members t sr)`  
