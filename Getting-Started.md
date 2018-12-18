@@ -44,18 +44,13 @@ You may be asked to restart Unity. This is normal, let Unity do its thing.
 
 The only way to use it at the moment is by cloning the git repository. In the future, Arcadia builds will be available from the Unity Asset store, but the repository cloning path will remain useful for developers who need the most bleeding edge features and fixes.
 
-Git clients work differently, but the basic task is to
-
-1. Clone the Arcadia repository at `https://github.com/arcadia-unity/Arcadia.git` into a folder called Arcadia in your Assets folder
-2. Switch to the `develop` branch
+Git clients work differently, but the basic task is to clone the Arcadia repository at `https://github.com/arcadia-unity/Arcadia.git` into a folder called "Arcadia" in the Assets folder of your Unity project.
 
 On OSX/Linux machine, the shell commands are
 
 ```
-$ cd ~/Projects/ArcadiaDocumentation/Assets
+$ cd /path/to/unity/project/Assets
 $ git clone https://github.com/arcadia-unity/Arcadia.git
-$ cd Arcadia/
-$ git checkout develop
 ```
 
 On Windows or using a GUI git client you will have to perform the equivalent operations.
