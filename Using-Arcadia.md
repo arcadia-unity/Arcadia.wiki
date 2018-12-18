@@ -264,9 +264,9 @@ For hooks that serialize and persist, writing code to a file is crucial. At the 
 user=> (require 'game.core)
 user=> (use 'arcadia.core)
 ```
-* In the REPL, attach the var to a GameObject with the appropriate event keyword
+* In the REPL, attach the var to a GameObject with the appropriate event keyword and a role keyword
 ```
-user=> (hook+ (object-named "Main Camera") :update #'game.core/rotate)`
+user=> (hook+ (object-named "Main Camera") :update :rotation #'game.core/rotate)`
 ```
 * Save the scene
 
