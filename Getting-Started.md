@@ -2,29 +2,13 @@ These steps will guide you through the procedure of creating a new Unity project
 
 Getting started with Arcadia involves three steps:
 
-1. [Start a Unity project](#unity-projects)
+1. [Start a Unity project](#start-unity-project)
 2. [Configure Unity to work with Arcadia](#unity-configuration)
 3. [Clone the Arcadia repository into project](#cloning-arcadia)
 
-### Unity Projects
+### Start Unity Project
 
-_These steps are not Arcadia specific._
-
-Arcadia is installed on a per-project basis. It is developed and tested Unity against 2018.1.x
-
-Launch Unity and select _NEW_ to start a new project
-
-![](http://imgur.com/K89L5Z0.png)
-
-Fill out the _Project name_ and _Location_ fields. These determine where on your hard drive the files associated with the project will be created: a subdirectory with named _Project name_ in the folder _Location_. In the following example, the project files will be created in `/Users/nasser/Projects/ArcadiaDocumentation`.
-
-![](http://imgur.com/zxMnABM.png)
-
-Unity creates four folders to manage each project: Temp, Assets, Library, ProjectSettings. The folder that contains these four folders is the project itself. All of your own game assets (e.g. code, sound files, images, and 3D models) go in Assets. Everything else is essentially Unity's business. When version controlling a Unity project do not commit Temp or Library as their contents are often changed by Unity.
-
-![](http://imgur.com/7VY15sZ.png)
-
-You now have a new Unity project, almost ready for Arcadia.
+Create a new Unity project [as you normally would](https://docs.unity3d.com/Manual/GettingStarted.html).
 
 ### Mono Runtime Configuration
 
