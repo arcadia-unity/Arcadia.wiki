@@ -29,7 +29,7 @@ You may be asked to restart Unity. This is normal, let Unity do its thing.
 There are two ways to bring Arcadia into your project: download a release or clone the repository. Downloading a release is best if you want the latest, most stable version of the framework. Cloning the repository is best if you want access to unreleased or experimental features.
 
 #### Download a Release
-Our releases are available on our [GitHub releases page](https://github.com/arcadia-unity/Arcadia/releases). Download the Source Code archive for the version you want (or the latest version if you are not sure) and extract its contents into a folder called `Arcadia` underneath your Unity project's `Assets` folder.
+Our releases are available on our [GitHub releases page](https://github.com/arcadia-unity/Arcadia/releases). Download the Source Code archive for the version you want (or the latest version if you are not sure) and extract its contents into a folder called `Arcadia` within your Unity project's `Assets` folder.
 
 #### Clone the Repository
 Git clients work differently, but the basic task is to clone the Arcadia repository at `https://github.com/arcadia-unity/Arcadia.git` into a folder called `Arcadia` in the `Assets` folder of your Unity project.
