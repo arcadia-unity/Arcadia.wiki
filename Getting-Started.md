@@ -3,8 +3,8 @@ These steps will guide you through the procedure of creating a new Unity project
 Getting started with Arcadia involves three steps:
 
 1. [Start a Unity project](#start-unity-project)
-2. [Configure Unity to work with Arcadia](#unity-configuration)
-3. [Clone the Arcadia repository into project](#cloning-arcadia)
+2. [Configure Unity to work with Arcadia](#mono-runtime-configuration)
+3. [Add Arcadia to the project](#add-arcadia)
 
 ### Start Unity Project
 
@@ -24,11 +24,15 @@ This varies a bit between versions of Unity, but generally these settings are fo
 
 You may be asked to restart Unity. This is normal, let Unity do its thing.
 
-### Cloning Arcadia
+### Add Arcadia
 
-The only way to use it at the moment is by cloning the git repository. In the future, Arcadia builds will be available from the Unity Asset store, but the repository cloning path will remain useful for developers who need the most bleeding edge features and fixes.
+There are two ways to bring Arcadia into your project: download a release or clone the repository. Downloading a release is best if you want the latest, most stable version of the framework. Cloning the repository is best if you want access to unreleased or experimental features.
 
-Git clients work differently, but the basic task is to clone the Arcadia repository at `https://github.com/arcadia-unity/Arcadia.git` into a folder called "Arcadia" in the Assets folder of your Unity project.
+#### Download a Release
+Our releases are available on our [GitHub releases page](https://github.com/arcadia-unity/Arcadia/releases). Grab download the Source Code archive for the version you want (or the latest version if you are not sure) and extract its contents into a folder called `Arcadia` underneath your Unity project's `Assets` folder.
+
+#### Clone the Repository
+Git clients work differently, but the basic task is to clone the Arcadia repository at `https://github.com/arcadia-unity/Arcadia.git` into a folder called `Arcadia` in the `Assets` folder of your Unity project.
 
 On OSX/Linux machine, the shell commands are
 
@@ -39,11 +43,13 @@ $ git clone https://github.com/arcadia-unity/Arcadia.git
 
 On Windows or using a GUI git client you will have to perform the equivalent operations.
 
+### Confirming Installation
+
 Switch back into Unity. It is normal for it to take a moment to load all the new code.
 
 ![](http://imgur.com/CdH3qMi.png)
 
-To confirm Arcadia's installation, check your Unity console. If it is not open, select from the main menu Window → Console. There may be errors and warnings, but if it ends with `Starting REPL` and `Arcadia Started!` you should be set.
+To confirm Arcadia's installation, check your Unity console. If it is not open, select from the main menu Window → Console. There may be errors and warnings, but if it ends with `Arcadia Started!` you should be set.
 
 ![](http://imgur.com/PrWoc0P.png)
 
