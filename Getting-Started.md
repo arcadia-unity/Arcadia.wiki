@@ -53,6 +53,14 @@ To confirm Arcadia's installation, check your Unity console. If it is not open, 
 
 ![](http://imgur.com/PrWoc0P.png)
 
+If you instead get some error along the lines of:
+
+```
+Assets/Arcadia/Helpers/PlayerCallbacks.cs(29,5): error CS0234: The type or namespace name 'Util' does not exist in the namespace 'Arcadia' (are you missing an assembly reference?)
+```
+
+Go back to [Mono Runtime Configuration]() and double check that your settings match.
+
 ### First Compile
 
 From the main menu select Arcadia → AOT Compile to compile all of Arcadia's source code into your project. This will ensure optimal load times.
