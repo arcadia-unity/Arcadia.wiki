@@ -59,7 +59,7 @@ If you instead get some error along the lines of:
 Assets/Arcadia/Helpers/PlayerCallbacks.cs(29,5): error CS0234: The type or namespace name 'Util' does not exist in the namespace 'Arcadia' (are you missing an assembly reference?)
 ```
 
-Go back to [Mono Runtime Configuration]() and double check that your settings match.
+Go back to [Mono Runtime Configuration](#mono-runtime-configuration) and double check that your settings match.
 
 ### First Compile
 
