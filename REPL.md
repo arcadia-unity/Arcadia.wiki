@@ -30,7 +30,6 @@ Some success has been had using [monroe](https://github.com/sanel/monroe), where
 1. Install the [monroe package](https://github.com/sanel/monroe/), making sure to follow all the installation steps.
 2. Use `M-x monroe` and connect to `localhost:3722`.
 3. _(Optional)_ To get `M-.` (jump to source) working, you need to add the following to your `.emacs` or `init.el` file: https://gist.github.com/Saikyun/95c074961580ba39a328482d563a22e3
-3.1 Change the path on line 23 to your own arcadia source path.
 4. _(Optional)_ Change the default host using `M-x customize-group RET monroe RET` to `localhost:3722`
 
 ##### inf-clojure via socket-repl
