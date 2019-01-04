@@ -15,7 +15,7 @@ The nREPL current implementation is very basic and only supports evaluation, so 
 
 #### Emacs
 
-There are (at least) two routes to Emacs integration.
+There are (at least) three routes to Emacs integration.
 
 ##### cider via nREPL
 
@@ -24,13 +24,11 @@ Arcadia's nREPL implementation usable from [cider](https://github.com/clojure-em
 1. [Install cider normally](https://github.com/clojure-emacs/cider#installation).
 2. Follow the instruction to [connect to a running nREPL server](https://github.com/clojure-emacs/cider#connect-to-a-running-nrepl-server), providing `localhost` as the host and 3722 as the port.
 
-##### monroe via nREPL
-Some success has been had using [monroe](https://github.com/sanel/monroe), where all the functionality described in the monroe README works well, such as "describe symbol at point" and even "jump to definition", when using a hack as described below.
+##### Miracle via nREPL
+By using [Miracle](https://github.com/Saikyun/miracle) you gain access to jump to definition and describe var, and more!
 
-1. Install the [monroe package](https://github.com/sanel/monroe/), making sure to follow all the installation steps.
-2. Use `M-x monroe` and connect to `localhost:3722`.
-3. _(Optional)_ To get `M-.` (jump to source) working, you need to add the following to your `.emacs` or `init.el` file: https://gist.github.com/Saikyun/95c074961580ba39a328482d563a22e3
-4. _(Optional)_ Change the default host using `M-x customize-group RET monroe RET` to `localhost:3722`
+1. Install the [miracle package](https://github.com/Saikyun/miracle), making sure to follow all the installation steps.
+2. Use `M-x miracle` and connect to `localhost:3722`.
 
 ##### inf-clojure via socket-repl
 
