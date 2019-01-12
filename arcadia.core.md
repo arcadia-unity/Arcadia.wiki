@@ -287,11 +287,11 @@ Set multiple fields or properties on an object instance `o` simultaneously.
 
   Returns the final set value.
 
-  ```clj
+```clj
 (sets! (.transform some-game-object)
-  position (arcadia.linear/v3 1 2 3)
-  localScale (arcadia.linear/v3 1 2 3))
-  ```
+       position (arcadia.linear/v3 1 2 3)
+       localScale (arcadia.linear/v3 1 2 3))
+```
 
 ---
 
@@ -307,20 +307,20 @@ Access and set a field or property `prop` on object instance
 
   As an example,
 
-  ```clj
-(set-with! (.transform some-game-object) [pos position]
+```clj
+(set-with! (.transform some-game-object)
+  [pos position]
   (arcadia.linear/v3+ pos (arcadia.linear/v3 1 0 0)))
-  ```
+```
 
   is equivalent to
 
-  ```
+```clj
 (let [tr (.transform some-game-object)
       pos (.position tr)]
-  (set!
-    (.position tr)
-    (arcadia.linear/v3+ (.position tr) (arcadia.linear/v3 1 0 0))))
-  ```
+  (set! (.position tr)
+        (arcadia.linear/v3+ (.position tr) (arcadia.linear/v3 1 0 0))))
+```
 
   Since the object is the first argument, multiple such assignments on
   an object may be chained using `doto`. Returns the new value of the
