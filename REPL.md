@@ -55,8 +55,18 @@ By using [Miracle](https://github.com/Saikyun/miracle) you gain access to jump t
 
 ;; hack that disables eldoc for inf-clojure.
 (advice-add 'inf-clojure-eldoc-setup :around #'arcadia-inf-clojure-eldoc-setup-wrapper)
+
 ```
 3. With this in place, type `M-x arcadia-repl` to connect via an `inf-clojure` REPL once Arcadia is running in Unity. Most `inf-clojure` commands should work as normal.
+
+If you don't use inf-clojure for anything other than Arcadia, the following might also be desirable for less spurious error output related to automatic repl detection.  See the docstring for inf-clojure-repl-type for details and another possible approach.
+
+```emacs-lisp
+(defun arcadia-set-repl-type ()
+  (setq-local inf-clojure-repl-type 'clojure))
+
+(add-hook 'inf-clojure-mode-hook #'arcadia-set-repl-type)
+```
 
 #### Vim
 
