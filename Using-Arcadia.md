@@ -266,7 +266,7 @@ user=> (use 'arcadia.core)
 ```
 * In the REPL, attach the var to a GameObject with the appropriate event keyword and a role keyword
 ```
-user=> (hook+ (object-named "Main Camera") :update :rotation #'game.core/rotate)`
+user=> (hook+ (object-named "Main Camera") :update :rotation #'game.core/rotate)
 ```
 * Save the scene
 
