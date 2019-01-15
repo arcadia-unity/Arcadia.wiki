@@ -41,7 +41,7 @@ For example, Unity's [Update event](https://docs.unity3d.com/ScriptReference/Mon
     :log-name
     ;; `obj` will be the `the-object`, `role-key` will be `:log-name`
     (fn [obj role-key]
-      (log (.name go)))))
+      (log (.name the-object)))))
 ```
 
 Unity's [OnCollisionEnter event](https://docs.unity3d.com/ScriptReference/Collider.OnCollisionEnter.html) provides a single argument of type [`Collision`](https://docs.unity3d.com/ScriptReference/Collision.html) that describes the collision that occurred, an `:on-collision-enter` hook would take three arguments:
