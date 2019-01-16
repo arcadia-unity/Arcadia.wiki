@@ -34,28 +34,33 @@ Hooks are functions (anything that implements `clojure.lang.IFn`). When their co
 For example, Unity's [Update event](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html) provides no additional arguments, so an `:update` hook would take two arguments 
 
 ```clj
+(defn log-name [obj role-key]
+  (log (.name obj)))
+
 (let [the-object (new UnityEngine.GameObject "some object")]
   (hook+
     the-object
     :update
     :log-name
-    ;; `obj` will be the `the-object`, `role-key` will be `:log-name`
-    (fn [obj role-key]
-      (log (.name obj)))))
+    ;; in log-name `obj` will be the `the-object`, `role-key` will be `:log-name`
+    #'log-name))
 ```
 
 Unity's [OnCollisionEnter event](https://docs.unity3d.com/ScriptReference/Collider.OnCollisionEnter.html) provides a single argument of type [`Collision`](https://docs.unity3d.com/ScriptReference/Collision.html) that describes the collision that occurred, an `:on-collision-enter` hook would take three arguments:
 
 ```clj
+(defn log-collision [obj role-key collision] 
+  (log "just bumped into" (.. collision gameObject name)))
+
 (let [the-object (new UnityEngine.GameObject "some object")]
   (hook+
     the-object
     :on-collision-enter
     :log-collision
-    ;; `obj` will be the `the-object`, `role-key` will be `:log-collision`,
-    ;; `collision` will be the Collision instance provided by Unity
-    (fn [obj role-key collision] 
-      (log "just bumped into" (.. collision gameObject name)))))
+    ;; in log-collision `obj` will be the `the-object`, `role-key` will be
+    ;; `:log-collision`, `collision` will be the Collision instance provided
+    ;; by Unity
+    #'log-collision))
 ```
 
 ##### defmutable
