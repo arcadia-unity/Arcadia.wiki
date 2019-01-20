@@ -6,7 +6,7 @@ Unity will notify GameObjects when particular events occur, such as collisions w
 
 In C# Unity development, you specify how to respond to events by implementing [Component](https://docs.unity3d.com/Manual/CreatingComponents.html) classes implementing event methods, and attaching instances of these classes to GameObjects.
 
-Arcadia provides a simple and consistent associative (key-based) interface into Unity's event system. Users can process the scene graph as data, transparently converting events and state to Clojure persistent maps and back. Rather than defining Component classes, Arcadia users associate callback functions (referred to as _hooks_) with GameObjects and Unity events.
+Arcadia provides a simple and consistent associative (key-based) interface into Unity's event system. Users can process the scene graph as data and transparently converting events and state to Clojure's persistent maps and back. Rather than defining Component classes, Arcadia users associate callback functions (referred to as _hooks_) with GameObjects and Unity events.
 
 This comprises a system of related functions:
 
