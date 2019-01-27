@@ -248,6 +248,31 @@ This arrangement will serialize correctly.
 
 Clojure developers often look for a "main" function or an "entry point" that they can use to kick off their code. Unity does not have such a thing. _All_ code at runtime is triggered through Messages, meaning _all code at runtime is triggered by Components attached to GameObjects_. If your game logic would benefit from an entry point, you will have to add an empty GameObject to the scene with a `:start` hook associated with the function you want to run at startup.
 
+#### Resources/Load during serialization
+
+It's good to know is that any code loaded by a hook attached to a game object will be run during deserialization. This means that if you refer to a namespace that runs `Resources/Load` when it's loaded, e.g. by using `def`: `(def x (Resources/Load "x"))`, then you will get this error: `UnityException: Load is not allowed to be called during serialization, call it from Awake or Start instead. Called from MonoBehaviour 'AwakeHook' on game object 'keyboard'.`
+The way to solve this is to only call `Resources/Load` in `:start`, `:update`, `:awake` or similar hooks. One way to do this is to create an init-function which gets called in a `:start`-hook, and that in turn runs the required `Resources/Load`s. E.g.
+```
+(def x nil)
+
+(defn init
+  []
+  (def x (Resources/Load "x")))
+```
+This might not look that pretty, but it works. You could also do something like having a resources map, and update it:
+```
+(def resources (atom {}))
+
+(defn add-res!
+  [res]
+  (swap! resources assoc res (Resources/Load res)))
+
+(init
+  []
+  (add-res! "x"))
+```
+A bit prettier, but more code.
+
 ##### Workflow
 
 For hooks that serialize and persist, writing code to a file is crucial. At the same time, the UI for adding hooks is not finished yet, so the REPL is still needed. A good workflow is the following:
