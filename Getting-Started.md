@@ -67,4 +67,4 @@ From the main menu select Arcadia → AOT Compile to compile all of Arcadia's so
 
 ### Next Steps
 
-Once Arcadia is up and running in your Unity project what's left is to [start live coding by connecting to the Arcadia REPL](https://github.com/arcadia-unity/Arcadia/wiki/REPL) and [develop your game in Clojure](https://github.com/arcadia-unity/Arcadia/wiki/Programming).
+Once Arcadia is up and running in your Unity project what's left is to [start live coding by connecting to the Arcadia REPL](https://github.com/arcadia-unity/Arcadia/wiki/REPL) and [develop your game in Clojure](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia).
