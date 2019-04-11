@@ -14,6 +14,7 @@
   * [Multithreading](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#multithreading)
   * [Namespace Roots](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#namespace-roots)
   * [VM Restarting](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#vm-restarting)
+  * [Exporting](https://github.com/arcadia-unity/Arcadia/wiki/Using-Arcadia#exporting)
 * [Configuration](https://github.com/arcadia-unity/Arcadia/wiki/Configuration)
 * [project.clj](https://github.com/arcadia-unity/Arcadia/wiki/project.clj)
 * [Stacktraces and Error Reporting](https://github.com/arcadia-unity/Arcadia/wiki/Stacktraces-and-Error-Reporting)
