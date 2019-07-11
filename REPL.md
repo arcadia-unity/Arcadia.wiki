@@ -89,8 +89,9 @@ Arcadia's nREPL implementation is usable from [proto-repl](https://atom.io/packa
 
 Arcadia's nREPL implementation is usable with the https://notabug.org/selfsame/arcadia-repl package:
 
+0. Start a Unity project that contains Arcadia (see [Getting Started](https://github.com/arcadia-unity/Arcadia/wiki/Getting-Started)).
 1. Open Sublime's User packages directory, clone the `arcadia-repl` package.
-2. Right Click and select `Start Arcadia NREPL` from context menu
+2. Right Click and select `Start Arcadia NREPL` from context menu.
 3. `Alt+Enter` to evaluate top level forms, full [key list here](https://github.com/selfsame/arcadia-repl/blob/master/Default%20(Windows).sublime-keymap).
 
 #### Command Line
