@@ -21,17 +21,21 @@ There are (at least) three routes to Emacs integration.
 
 Arcadia's nREPL implementation usable from [cider](https://github.com/clojure-emacs/cider), though many of the more advanced IDE-like features are not yet supported. 
 
+0. Start a Unity project that contains Arcadia (see [Getting Started](https://github.com/arcadia-unity/Arcadia/wiki/Getting-Started)).
 1. [Install cider normally](https://github.com/clojure-emacs/cider#installation).
 2. Follow the instruction to [connect to a running nREPL server](https://github.com/clojure-emacs/cider#connect-to-a-running-nrepl-server), providing `localhost` as the host and 3722 as the port.
 
 ##### Miracle via nREPL
 By using [Miracle](https://github.com/Saikyun/miracle) you gain access to jump to definition and describe var, and more!
 
+
+0. Start a Unity project that contains Arcadia (see [Getting Started](https://github.com/arcadia-unity/Arcadia/wiki/Getting-Started)).
 1. Install the [miracle package](https://github.com/Saikyun/miracle), making sure to follow all the installation steps.
 2. Use `M-x miracle` and connect to `localhost:3722`.
 
 ##### inf-clojure via socket-repl
 
+0. Start a Unity project that contains Arcadia (see [Getting Started](https://github.com/arcadia-unity/Arcadia/wiki/Getting-Started)).
 1. Install the [inf-clojure package](https://github.com/clojure-emacs/inf-clojure), and follow the instructions on its repo for activating it for Clojure files.
 2. Place the following snippet in your `.emacs` file, `.init` file, or wherever else it's likely to be evaluated on Emacs startup.
 
@@ -72,6 +76,7 @@ If you don't use inf-clojure for anything other than Arcadia, the following migh
 
 Arcadia's nREPL implementation is usable from [vim-fireplace](https://github.com/tpope/vim-fireplace)
 
+0. Start a Unity project that contains Arcadia (see [Getting Started](https://github.com/arcadia-unity/Arcadia/wiki/Getting-Started)).
 1. [Install vim-fireplace](https://github.com/tpope/vim-fireplace#installation), skipping the setup of cider-nrepl
 2. Start editing a Clojure file
 3. Use the `:Connect` command and provide `localhost` as the host and 3722 as the port
@@ -80,6 +85,8 @@ Arcadia's nREPL implementation is usable from [vim-fireplace](https://github.com
 
 Arcadia's nREPL implementation is usable from [proto-repl](https://atom.io/packages/proto-repl). 
 
+
+0. Start a Unity project that contains Arcadia (see [Getting Started](https://github.com/arcadia-unity/Arcadia/wiki/Getting-Started)).
 1. Install the [`proto-repl`](https://atom.io/packages/proto-repl) and [`ink`](https://atom.io/packages/ink) packages.
 2. In the `proto-repl` settings, uncheck Enable Completions and Refresh On Repl Start. These do not work with Arcadia yet.
 3. Restart Atom for the changes to take effect
