@@ -15,7 +15,7 @@ Create a new Unity project [as you normally would](https://docs.unity3d.com/Manu
 There are three settings under Edit → Project Settings → Player that need to be set so that Arcadia runs in the proper Mono environment:
 
 * Scripting Runtime: .NET 4.x Equivalent
-** This option is only needed in Unity older than 2019.2.1f1
+  * This option is only needed in Unity older than 2019.2.1f1
 * Scripting Backend: Mono
 * Api Compatibility Level: .NET 4.x
 
