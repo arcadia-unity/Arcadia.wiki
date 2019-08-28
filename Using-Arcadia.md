@@ -34,6 +34,8 @@ Hooks are functions (anything that implements `clojure.lang.IFn`). When their co
 For example, Unity's [Update event](https://docs.unity3d.com/ScriptReference/MonoBehaviour.Update.html) provides no additional arguments, so an `:update` hook would take two arguments 
 
 ```clj
+(use 'arcadia.core)
+
 (defn log-name [obj role-key]
   (log (.name obj)))
 
