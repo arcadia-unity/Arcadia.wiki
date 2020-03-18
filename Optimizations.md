@@ -9,11 +9,13 @@ The [MAGIC project](https://github.com/nasser/magic) is a Clojure compiler libra
 
 You will need to clone into your Assets folder the [MAGIC library](https://github.com/nasser/magic) as well as the [MAGE](https://github.com/nasser/mage) and [tools.analyzer](https://github.com/clojure/tools.analyzer.git) libraries on which it depends.
 
+At the moment [#105](https://github.com/nasser/magic/issues/105) will prevent Magic compiling in Unity. As a work-around, use the `unity` branch on timsgardner's fork of Magic instead, as shown below.
+
 ```
 cd your/project/Assets
 git clone https://github.com/clojure/tools.analyzer.git
 git clone https://github.com/nasser/mage.git
-git clone https://github.com/nasser/magic.git
+git clone --branch unity git@github.com:timsgardner/magic.git
 ```
 
 #### Usage
