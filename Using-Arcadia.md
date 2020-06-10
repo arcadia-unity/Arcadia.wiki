@@ -275,7 +275,7 @@ This might not look that pretty, but it works. You could also do something like 
 ```
 A bit prettier, but more code.
 
-##### Workflow
+#### Storing a `Start`-hook in the scene
 
 For hooks that serialize and persist, writing code to a file is crucial. At the same time, the UI for adding hooks is not finished yet, so the REPL is still needed. A good workflow is the following:
 
