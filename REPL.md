@@ -7,7 +7,7 @@ One of Arcadia's most exciting features is its ability to livecode Unity. This i
 
 The evaluated code can be as large as a whole file, or as small as an individual expression. The REPL is used to incrementally sculpt your game while developing it, to query the state of things while debugging, to put on livecoding performances, and much more.
 
-Arcadia includes two REPL servers: [Clojure's standard socket server](https://clojure.org/reference/repl_and_main#_launching_a_socket_server) provided by the `clojure.core.server` namespace listening on port 37220, and a basic implementation of an [nREPL server](https://nrepl.xyz/nrepl/index.html) listening on port 3722. The socket server is simple and easy to integrate into new environments while nREPL is somewhat more involved but has more tooling built for it in the Clojure ecosystem.
+Arcadia includes two REPL servers: [Clojure's standard socket server](https://clojure.org/reference/repl_and_main#_launching_a_socket_server) provided by the `clojure.core.server` namespace listening on port 37220, and a basic implementation of an [nREPL server](https://nrepl.org/nrepl/index.html) listening on port 3722. The socket server is simple and easy to integrate into new environments while nREPL is somewhat more involved but has more tooling built for it in the Clojure ecosystem.
 
 The nREPL current implementation is very basic and only supports evaluation, so the IDE-like features of e.g. [cider](https://github.com/clojure-emacs/cider) will not work. Furthermore, Arcadia's breakpoint system currently only works with the socket server REPL and not nREPL.
 
