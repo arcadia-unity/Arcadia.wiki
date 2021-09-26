@@ -1,3 +1,5 @@
+_An example project to get started, if anyone has any feedback for improvements please create an issue!: https://github.com/Folcon/arcadia-example-project_
+
 ### GETTING AUTOCOMPLETE WORKING
 
 #### GIVEN...
