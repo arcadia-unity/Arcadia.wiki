@@ -10,6 +10,8 @@
 
 #### Intellij+Cursive
 * [Using-IntelliJ-Cursive-with-Arcadia](Using-IntelliJ-Cursive-with-Arcadia)
+* An example project to get started, if anyone has any feedback for improvements please create an issue!
+  * https://github.com/Folcon/arcadia-example-project
 
 ## Tutorials
 
