@@ -33,6 +33,9 @@ By using [Miracle](https://github.com/Saikyun/miracle) you gain access to jump t
 1. Install the [miracle package](https://github.com/Saikyun/miracle), making sure to follow all the installation steps.
 2. Use `M-x miracle` and connect to `localhost:3722`.
 
+##### Cursive via nREPL
+An [example project](https://github.com/Folcon/arcadia-example-project) to get started, if anyone has any feedback for improvements please create an issue!
+
 ##### inf-clojure via socket-repl
 
 0. Start a Unity project that contains Arcadia (see [Getting Started](https://github.com/arcadia-unity/Arcadia/wiki/Getting-Started)).
