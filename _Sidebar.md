@@ -26,6 +26,7 @@
 * [Gotchas](https://github.com/arcadia-unity/Arcadia/wiki/Gotchas)
 * [Limitations](https://github.com/arcadia-unity/Arcadia/wiki/Limitations)
 * [Resources](https://github.com/arcadia-unity/Arcadia/wiki/Resources)
+* [Recipes and Common Patterns](https://github.com/arcadia-unity/Arcadia/wiki/Recipes-and-common-patterns)
 * [FAQ from Gitter](https://github.com/arcadia-unity/Arcadia/wiki/FAQ-from-gitter)
 * [Debugging](https://github.com/arcadia-unity/Arcadia/wiki/Debugging)
 
