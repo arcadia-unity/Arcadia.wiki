@@ -1,6 +1,8 @@
-# Recipes and common patterns
+## Recipes
 
-## Spawn a cube 3 units in front of the `MainCamera`
+Some basic ideas, procedures, building blocks to empower and get the creative juices flowing. Maybe you're new to Arcadia and you just want to play around and wield the raw power or live-coding reality before digging deep into docs. Even when you're not new to Unity or Clojure, maybe Arcadia programming is a casual art-code activity, it can be challenging to dip back into the unique headspace of conjuring magical digital objects atop this crazy stack of turtles.
+
+### Spawn a cube 3 units in front of the `MainCamera`
 
 ```
 (use 'arcadia.core 'arcadia.linear)
@@ -11,3 +13,7 @@
         (v3+ (. tr-cam position) 
              (v3* (. tr-cam forward) 3))))
 ```
+
+## Patterns
+
+It has been said that a poorly timed garbage collection can really disturb one's well-being in VR. With great power comes great responsibility to prevent VR sickness. That aside, Arcadia is a niche environment whose idioms are yet to be discovered. There many ways to accomplish one's goals. Some are more legible but produce a ton of garbage.
