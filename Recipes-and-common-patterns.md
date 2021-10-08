@@ -4,7 +4,7 @@ Some basic ideas, procedures, building blocks to empower and get the creative ju
 
 ### Spawn a cube 3 units in front of the `MainCamera`
 
-```
+```clj
 (use 'arcadia.core 'arcadia.linear)
 
 (let [cube (create-primitive :cube "Nice Cube")
