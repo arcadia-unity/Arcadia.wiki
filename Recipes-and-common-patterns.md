@@ -26,6 +26,16 @@ Use this when you have a Unity or other C# function that gives you a callback an
   @thing-coll)
 ```
 
+### Introspecting methods and properties of an instance
+If you're at the REPL and have an instance of something and are trying to work out how to use it, try the snippet below. It provides a nicely readable table of output.
+
+```clj
+(require '[clojure.reflect :as r])
+(r/reflect Thing)
+
+(use '[clojure.pprint :only [print-table]])
+(print-table (:members (r/reflect Thing)))
+```
 
 
 ## Patterns
