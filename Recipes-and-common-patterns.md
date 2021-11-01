@@ -14,6 +14,18 @@ Some basic ideas, procedures, building blocks to empower and get the creative ju
              (v3* (. tr-cam forward) 3))))
 ```
 
+### Working with side-effecting Unity code
+
+```clj
+(let [things (fn-that-gives-things)
+      thing-coll (atom [])]
+  (.FuncCallThatReturnsVoid (wrapped-fn things)
+    (fn [thing] (swap! thing-coll conj thing)))
+  @thing-coll)
+```
+
+
+
 ## Patterns
 
 It has been said that a poorly timed garbage collection can really disturb one's well-being in VR. With great power comes great responsibility to prevent VR sickness. That aside, Arcadia is a niche environment whose idioms are yet to be discovered. There are many ways to accomplish one's goals. Some are more legible but produce a ton of garbage.
