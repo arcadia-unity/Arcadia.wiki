@@ -16,6 +16,8 @@ Some basic ideas, procedures, building blocks to empower and get the creative ju
 
 ### Working with side-effecting Unity code
 
+Use this when you have a Unity or other C# function that gives you a callback and returns `void`, it's an easy way to wrap that to convert it to a function that takes in an input and just returns an output. However be careful if the `FuncCallThatReturnsVoid` is async.
+
 ```clj
 (let [things (fn-that-gives-things)
       thing-coll (atom [])]
