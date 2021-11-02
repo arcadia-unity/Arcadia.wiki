@@ -14,6 +14,17 @@ Some basic ideas, procedures, building blocks to empower and get the creative ju
              (v3* (. tr-cam forward) 3))))
 ```
 
+### Spawn a prefab
+
+Create a `Resources` folder inside your `Assets` and put your prefabs in there.
+
+```clj
+(import '[UnityEngine GameObject Resources])
+(GameObject/Instantiate (Resources/Load "Path/To/Prefab/With/No/Extension"))
+```
+
+Remember don't use an `.prefab` extension with referencing the prefab.
+
 ### Working with side-effecting Unity code
 
 Use this when you have a Unity or other C# function that gives you a callback and returns `void`, it's an easy way to wrap that to convert it to a function that takes in an input and just returns an output. However be careful if the `FuncCallThatReturnsVoid` is async.
