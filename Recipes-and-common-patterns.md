@@ -37,6 +37,17 @@ Use this when you have a Unity or other C# function that gives you a callback an
   @thing-coll)
 ```
 
+### Converting Clojure Collections to C# collections
+There will be times when you need to give Unity functions C# collections, in those instances knowing how to make collections like shown below will be useful. Use the [Specifying Types](https://github.com/clojure/clojure-clr/wiki/Specifying-types) segment of the clr wiki to help know what types will look like.
+
+```clj
+(defn coll->c#list [v]
+  (let [xs (|System.Collections.Generic.List`1[System.String]|.)]
+    (doseq [e v]
+      (.Add xs e))
+    xs))
+```
+
 ### Introspecting methods and properties of an instance
 If you're at the REPL and have an instance of something and are trying to work out how to use it, try the snippet below. It provides a nicely readable table of output.
 
