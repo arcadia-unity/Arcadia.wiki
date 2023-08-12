@@ -8,7 +8,7 @@ Getting started with Arcadia involves three steps:
 
 ### Start Unity Project
 
-Create a new Unity project [as you normally would](https://docs.unity3d.com/Manual/GettingStarted.html).
+Create a new Unity project [as you normally would](https://docs.unity3d.com/Manual/PlatformSpecific.html).
 
 ### Mono Runtime Configuration
 
