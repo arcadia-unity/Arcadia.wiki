@@ -18,6 +18,7 @@ There are three settings under Edit → Project Settings → Player that need to
   * This option is only needed in Unity older than 2019.2.1f1
 * Scripting Backend: Mono
 * Api Compatibility Level: .NET 4.x
+  * This option becomes just ".NET Framework" in later versions
 
 This varies a bit between versions of Unity, but generally these settings are found in the Player inspector under Other Settings → Configuration. The final inspector should look something like this:
 
